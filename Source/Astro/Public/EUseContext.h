@@ -72,5 +72,8 @@ enum class EUseContext : uint8 {
     UC_Open,
     UC_Close,
     UC_ClaimReward,
+    UC_Reclaim,
+    UC_ViewPerkData,
+    UC_ViewCaseData,
 };
 

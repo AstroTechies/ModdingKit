@@ -63,6 +63,9 @@ bool UAstroCheatManager::ServerResetResearchPoints_Validate() {
 void UAstroCheatManager::ServerPrinterSimplifyMegastructureRecipe_Implementation(int32 Mode) {
 }
 
+void UAstroCheatManager::ServerPrinterFulfillRecipe_Implementation(const AActor* hitActor) {
+}
+
 void UAstroCheatManager::ServerPlayOutroCinematic_Implementation() const {
 }
 bool UAstroCheatManager::ServerPlayOutroCinematic_Validate() {
@@ -79,6 +82,9 @@ void UAstroCheatManager::ServerGrantResearchPoints_Implementation(int32 numResea
 }
 bool UAstroCheatManager::ServerGrantResearchPoints_Validate(int32 numResearchPoints) {
     return true;
+}
+
+void UAstroCheatManager::ServerFillBiodomesWithSeeds_Implementation(const FString& seedPath) {
 }
 
 void UAstroCheatManager::OverrideEventData(const FString& titleData) {
@@ -153,7 +159,13 @@ void UAstroCheatManager::AstroResetEarnedItemDrivePhysicalRewards() {
 void UAstroCheatManager::AstroRemovePlayerSegment(const FString& SegmentId) {
 }
 
+void UAstroCheatManager::AstroPrintIMTStates(bool logChannelA, bool logChannelB, bool logChannelC, int32 targetPlanet) {
+}
+
 void UAstroCheatManager::AstroPrinterSimplifyMegastructureRecipe(int32 Mode) {
+}
+
+void UAstroCheatManager::AstroPrinterFulfillRecipe() {
 }
 
 void UAstroCheatManager::AstroPlayOutroCinematic() const {
@@ -198,7 +210,16 @@ void UAstroCheatManager::AstroFindClosestStorm() {
 void UAstroCheatManager::AstroFindActorsWithTag(FName Tag) {
 }
 
+void UAstroCheatManager::AstroFillBiodomesWithSeeds(const FString& seedPath) {
+}
+
+void UAstroCheatManager::AstroDisplayMuseumCollectionPerks(bool Display) {
+}
+
 void UAstroCheatManager::AstroDebugFakeDeadlockAndCrash() {
+}
+
+void UAstroCheatManager::AstroDebugDrawStormStates(bool Display) {
 }
 
 void UAstroCheatManager::AstroDebugDisableMultiplayer() {

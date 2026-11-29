@@ -15,6 +15,9 @@ void AControlPanelButton::SetButtonEnabled(bool Enabled) {
 void AControlPanelButton::SetButtonArmed(bool Armed) {
 }
 
+void AControlPanelButton::ServerForceReleaseButton_Implementation() {
+}
+
 bool AControlPanelButton::GetButtonEnabled() {
     return false;
 }
@@ -29,7 +32,11 @@ void AControlPanelButton::DoUnHoverButton() {
 void AControlPanelButton::DoHoverButton() {
 }
 
+void AControlPanelButton::DoButtonRelease() {
+}
+
 void AControlPanelButton::DoButtonPress() {
 }
+
 
 

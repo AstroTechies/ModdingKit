@@ -13,9 +13,6 @@ public:
     FText Name;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FText AllCapsName;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FText TooltipSubtitle;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -26,6 +23,9 @@ public:
     
     UControlSymbol();
 
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FText GetNameAllCaps() const;
+    
     UFUNCTION(BlueprintCallable)
     void ApplyToIconActor(AActor* Actor);
     

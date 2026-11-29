@@ -43,6 +43,15 @@ void AAstroCustomGameManager::TruncateModifiersForSwitch(FAstroCustomGameSetting
 void AAstroCustomGameManager::SortCacheByMetaData(FAstroCustomGameConfigurationCache& cache) {
 }
 
+void AAstroCustomGameManager::SetVendingMachineRecipeCostScalar(float recipeCostMultiplier) {
+}
+
+void AAstroCustomGameManager::SetVendingMachinePrintSpeed(float PrintSpeed) {
+}
+
+void AAstroCustomGameManager::SetVendingMachineMaxIngredientTypes(int32 maxIngredientTypes) {
+}
+
 void AAstroCustomGameManager::SetStartingUtilitySlotItem(EAstroStartingSlotItem Item, int32 SlotIndex) {
 }
 
@@ -79,10 +88,43 @@ void AAstroCustomGameManager::SetPlayerRespawnTokenCount(const FString& PlayerId
 void AAstroCustomGameManager::SetOxygenSettings(const FAstroCustomOxygenSettings& newSettings) {
 }
 
+void AAstroCustomGameManager::SetOrbitalPlatformTFPMaxChainLength(int32 maxChainLength) {
+}
+
+void AAstroCustomGameManager::SetOrbitalPlatformGravity(float Gravity) {
+}
+
 void AAstroCustomGameManager::SetNoStartingShelter(bool NoStartingShelter) {
 }
 
+void AAstroCustomGameManager::SetMuseumSeedMilestoneGoal(int32 milestoneIndex, int64 Goal) {
+}
+
+void AAstroCustomGameManager::SetMuseumResourceMilestoneGoal(int32 milestoneIndex, int64 Goal) {
+}
+
+void AAstroCustomGameManager::SetMuseumPowerMilestoneGoal(int32 milestoneIndex, int64 Goal) {
+}
+
+void AAstroCustomGameManager::SetMuseumByteMilestoneGoal(int32 milestoneIndex, int64 Goal) {
+}
+
 void AAstroCustomGameManager::SetMultiToolSettings(const FAstroCustomMultiToolSettings& newSettings) {
+}
+
+void AAstroCustomGameManager::SetMegastrucutureSettings(const FAstroCustomMegastructureSettings& newSettings) {
+}
+
+void AAstroCustomGameManager::SetMegaPrinterRecipeCostScalar(float recipeCostMultiplier) {
+}
+
+void AAstroCustomGameManager::SetMegaPrinterPrintSpeed(float PrintSpeed) {
+}
+
+void AAstroCustomGameManager::SetMegaPrinterMaxIngredientTypes(int32 maxIngredientTypes) {
+}
+
+void AAstroCustomGameManager::SetLogisticsComplexInfiniteFuel(bool bInfiniteFuel) {
 }
 
 void AAstroCustomGameManager::SetIsCustomGame(bool customGameState) {
@@ -92,6 +134,15 @@ void AAstroCustomGameManager::SetGlitchWalkerSettings(const FAstroCustomGlitchWa
 }
 
 void AAstroCustomGameManager::SetCustomGameName(const FString& newCustomGameName) {
+}
+
+void AAstroCustomGameManager::SetBiodomeTimeToWilt(int32 timeToWilt) {
+}
+
+void AAstroCustomGameManager::SetBiodomeTimeToDie(int32 timeToDie) {
+}
+
+void AAstroCustomGameManager::SetBiodomeGrowthRate(float growthRate) {
 }
 
 //FAstroCGMLibraryConfigEntryMetaData AAstroCustomGameManager::SaveConfigLocallyFromGameState() {

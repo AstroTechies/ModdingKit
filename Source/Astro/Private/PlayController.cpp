@@ -214,6 +214,15 @@ void APlayController::SetCameraZoom(float Zoom) {
 void APlayController::ServerUnpackAnchor_Implementation(UDeployableAnchorComponent* DeployableAnchorComponent) {
 }
 
+void APlayController::ServerTestCompleteMission_Implementation(const FName missionId, UWorld* World) {
+}
+
+void APlayController::ServerTestActivateMission_Implementation(const FName missionId, UWorld* World) {
+}
+
+void APlayController::ServerSyncMegaPrinterDroneAnimStates_Implementation(UMegaPrinterDroneAnimComponent* droneAnimComponent) {
+}
+
 void APlayController::ServerSpawnResourceNuggetDebug_Implementation(UClass* ObjClass) {
 }
 bool APlayController::ServerSpawnResourceNuggetDebug_Validate(UClass* ObjClass) {
@@ -242,6 +251,9 @@ void APlayController::ServerSetToolLocation_Implementation(UControlComponent* Co
 }
 bool APlayController::ServerSetToolLocation_Validate(UControlComponent* ControlComponent, FTransform Transform) {
     return true;
+}
+
+void APlayController::ServerPressMuseumButton_Implementation(AMuseum* inMuseumActor, const ESinkType inSinkType, const bool bRelease) {
 }
 
 void APlayController::ServerPlayerCharacterSelectionLaunch_Implementation() {
@@ -293,6 +305,9 @@ void APlayController::ServerHandleAnchorLoadUnload_Implementation(AWreck* Wreck,
 }
 bool APlayController::ServerHandleAnchorLoadUnload_Validate(AWreck* Wreck, const FString& inButtonPressedName) {
     return true;
+}
+
+void APlayController::ServerForceReleaseButton_Implementation(AControlPanelButton* inButtonActor) {
 }
 
 void APlayController::ServerEjectOrbitalPlatformAnchor_Implementation(AWreck* Wreck) {
@@ -701,6 +716,9 @@ void APlayController::CloseAllSelectionWheels() {
 }
 
 void APlayController::CloseActionWheel() {
+}
+
+void APlayController::ClientSyncMegaPrinterDroneAnimStates_Implementation(UMegaPrinterDroneAnimComponent* droneAnimComponent, const EMegaPrinterDroneAnimMode& AnimMode, const EMegaPrinterDroneAnimState& AnimState, const FProgressionDroneAnimData& ProgressData, AMegaPrinterDrone* dronePrinter) {
 }
 
 void APlayController::ClientSetTimeDilation_Implementation(float inNewSpeed) {

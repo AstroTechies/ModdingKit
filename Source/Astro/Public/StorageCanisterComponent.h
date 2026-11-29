@@ -57,6 +57,9 @@ public:
     UStorageCanisterComponent(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintCallable)
+    void SetWantsDispensedItems(const bool bWantsDispensedItems);
+    
+    UFUNCTION(BlueprintCallable)
     void SetManuallyDisabled(const bool bInIsDisabled);
     
 protected:
@@ -82,6 +85,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetIsDispensing() const;
     
+    UFUNCTION(BlueprintCallable)
+    void DisableOutputRule(const bool bInIsDisabled);
+    
 protected:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanMoveItems() const;
@@ -90,6 +96,9 @@ protected:
     void AuthoritySetIsDispensing(bool isDispensing);
     
 public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthoritySetIsAlwaysFull(const bool bInIsAlwaysFull, const TSubclassOf<UItemType>& inItemType);
+    
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityQueueStopDispensingWhenItemComplete();
     

@@ -49,7 +49,7 @@ void ARailNetwork::HandleQueryClickable(UClickQuery* Query) {
 void ARailNetwork::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
-    DOREPLIFETIME(ARailNetwork, RailConnections);
+    DOREPLIFETIME(ARailNetwork, ReplicatedRailConnections);
 }
 
 

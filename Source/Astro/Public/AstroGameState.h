@@ -3,6 +3,7 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
+#include "UObject/NoExportTypes.h"
 #include "GameFramework/GameState.h"
 #include "CreativePaintMaterialMapping.h"
 #include "DeformationParamsT2.h"
@@ -15,6 +16,7 @@
 #include "DebugLocation.h"
 #include "EAchievementProgressionState.h"
 #include "EAstroAchievementKeys.h"
+#include "EAstroDlcName.h"
 #include "ECollectionReward.h"
 #include "EDonationReward.h"
 #include "EPlanetIdentifier.h"
@@ -48,6 +50,7 @@
 class AActor;
 class AAstroCharacter;
 class AAstroCustomGameManager;
+class AAstroDisplayCaseBuffManager;
 class AAstroMissionsManager;
 class AAstroPlanet;
 class AAstroPlayerController;
@@ -56,6 +59,7 @@ class AAstroStormSpawnLocationCandidate;
 class ALevelSequenceActor;
 class APhysicalItem;
 class ARailNetwork;
+class AReclaimableItemManager;
 class AShuttle;
 class ASolarBody;
 class ASplineNetwork;
@@ -68,6 +72,7 @@ class UAstropediaAssetManager;
 class UItemType;
 class ULevelSequencePlayer;
 class UMegastructureManager;
+class UObject;
 class UParticleSystem;
 class URewardState;
 class URewardSystem;
@@ -174,6 +179,9 @@ public:
     FSignal OnMissionsManagerCreated;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FSignal OnDisplayCaseBuffManagerCreated;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal OnCustomGameManagerCreated;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -202,6 +210,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<FString, UActorClassList*> MissionIdToObjectPlacementMap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<APhysicalItem> ResourceNuggetBaseClass;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVirusProtectionStateUpdated OnVirusProtectionStateUpdated;
@@ -319,8 +330,14 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UMegastructureManager* MegastructureManager;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_DisplayCaseBuffManager, meta=(AllowPrivateAccess=true))
+    AAstroDisplayCaseBuffManager* DisplayCaseBuffManager;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_MissionsManager, meta=(AllowPrivateAccess=true))
     AAstroMissionsManager* MissionsManager;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    AReclaimableItemManager* ReclaimableItemManager;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     AAstroCustomGameManager* CustomGameManager;
@@ -373,8 +390,11 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     bool IsInExpansionEnvironment;
     
-    UPROPERTY(EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     uint32 ActiveDLCEntitlements;
+    
+    UPROPERTY(EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    uint32 REP_ServerOwnedDlc;
     
     AAstroGameState(const FObjectInitializer& ObjectInitializer);
 
@@ -497,6 +517,9 @@ private:
     
 protected:
     UFUNCTION(BlueprintCallable)
+    void OnRep_DisplayCaseBuffManager(AAstroDisplayCaseBuffManager* previousValue);
+    
+    UFUNCTION(BlueprintCallable)
     void OnRep_CustomGameManager(AAstroCustomGameManager* previousValue);
     
     UFUNCTION(BlueprintCallable)
@@ -588,6 +611,9 @@ public:
     bool IsDonationRewardActive(const EDonationReward inDonationReward) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsDLCActive(EAstroDlcName Dlc) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsCreativeModeActive() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -646,6 +672,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     URewardState* GetRewardState() const;
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    AReclaimableItemManager* GetReclaimableItemManager() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetPreviousSaveVersionInt32() const;
+    
     UFUNCTION(BlueprintCallable)
     bool GetPreventCompletedMissionPlacements() const;
     
@@ -698,6 +730,9 @@ public:
     TArray<TSubclassOf<UItemType>> GetHackedItemTypes() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    AAstroDisplayCaseBuffManager* GetDisplayCaseBuffManager() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     AAstroCustomGameManager* GetCustomGameManager() const;
     
     UFUNCTION(BlueprintCallable)
@@ -730,6 +765,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void EnableEXOVaultByName(FName Name);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool DoesServerOwnDLC(const EAstroDlcName Dlc) const;
+    
     UFUNCTION(BlueprintCallable)
     void DoDeformation(FDeformationParamsT2 params, bool shouldThrottle);
     
@@ -759,6 +797,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void BroadcastHackedItemsChanged();
     
+    UFUNCTION(BlueprintCallable)
+    void AuthorityUpdateServerOwnedDLC();
+    
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     bool AuthorityTrySubmitStormData(EPlanetIdentifier planetID, int32 StormID);
     
@@ -780,8 +821,14 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     EWandererRealityTearOpenState AuthorityGetWandererRealityTearOpenState() const;
     
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static void AuthorityForceUnburyWithoutVoxelDeformation(const UObject* WorldContextObject, const FDeformationParamsT2& params, const FRotator& Rotator);
+    
     UFUNCTION(BlueprintCallable)
     bool AuthorityAddStormSpawnLocationCandidate(AAstroStormSpawnLocationCandidate* candidate);
+    
+    UFUNCTION(BlueprintCallable)
+    void AuthorityAddServerOwnedDLC(EAstroDlcName Dlc);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool ArePlayerNamesVisible() const;

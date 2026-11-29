@@ -16,6 +16,12 @@ AMiniPlanet::AMiniPlanet(const FObjectInitializer& ObjectInitializer) : Super(Ob
     this->bIsPendingDeletion = false;
 }
 
+void AMiniPlanet::SetRealVisibility(bool bNewVisibility) const {
+}
+
+void AMiniPlanet::OnProxyMeshCreated(UTerrain2ProceduralMeshComponent* proxyMesh) {
+}
+
 void AMiniPlanet::OnDeformationComplete(const FDeformationParamsT2& params) {
 }
 

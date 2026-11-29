@@ -3,7 +3,7 @@
 UMuseumBuffDefinitions::UMuseumBuffDefinitions() {
     this->BackpackPowerRechargeMultiplier = 1.30f;
     this->BackpackOxygenCapacityMultiplier = 1.20f;
-    this->BackpackPowerCapacityMultiplier = 1.15f;
+    this->SnailTimeMultiplier = 1.30f;
     this->DrillSpeedMultiplier = 1.20f;
     this->JumpHeightMultiplier = 1.30f;
     this->SoilEfficiencyMultiplier = 0.85f;

@@ -66,19 +66,12 @@ private:
     UFUNCTION(BlueprintCallable)
     void UpdateCharacterDrivingState();
     
-public:
-    UFUNCTION(BlueprintCallable, Reliable, Server)
-    void ServerTurnOn();
-    
-    UFUNCTION(BlueprintCallable, Reliable, Server)
-    void ServerTurnOff();
-    
-    UFUNCTION(BlueprintCallable, Reliable, Server)
-    void ServerToggleEnabledState();
-    
 protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void PlayTetherPlacedSFX();
+    
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void PlayTetherEnabledSFX(bool bIsEnabled);
     
 private:
     UFUNCTION(BlueprintCallable)
@@ -87,6 +80,11 @@ private:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void Multicast_PlayTetherPlacedSFX();
     
+public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthorityToggleEnabledState();
+    
+private:
     UFUNCTION(BlueprintCallable)
     void AuthorityHandleReleasedFromSlot(bool NewOwner);
     

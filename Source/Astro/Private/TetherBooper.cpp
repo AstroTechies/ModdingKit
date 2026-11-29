@@ -21,20 +21,15 @@ ATetherBooper::ATetherBooper(const FObjectInitializer& ObjectInitializer) : Supe
 void ATetherBooper::UpdateCharacterDrivingState() {
 }
 
-void ATetherBooper::ServerTurnOn_Implementation() {
-}
-
-void ATetherBooper::ServerTurnOff_Implementation() {
-}
-
-void ATetherBooper::ServerToggleEnabledState_Implementation() {
-}
 
 
 void ATetherBooper::OnRep_OnEnableStateChanged() {
 }
 
 void ATetherBooper::Multicast_PlayTetherPlacedSFX_Implementation() {
+}
+
+void ATetherBooper::AuthorityToggleEnabledState() {
 }
 
 void ATetherBooper::AuthorityHandleReleasedFromSlot(bool NewOwner) {

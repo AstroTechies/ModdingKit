@@ -94,7 +94,7 @@ FTimerHandle UAstroStatics::SetTimerFromFunctionWithDelay(UObject* Object, const
 void UAstroStatics::SetStateFirstAvailableSaveSlot(UObject* WorldContextObject) {
 }
 
-APlayController* UAstroStatics::SetSolarSelection_PlanetOnly(UObject* WorldContextObject, const bool bInEnabled) {
+APlayController* UAstroStatics::SetSolarSelection_PlanetOnly(UObject* WorldContextObject, const bool bInEnabled, const bool bAutoRemoveHUD) {
     return NULL;
 }
 
@@ -166,6 +166,14 @@ void UAstroStatics::SetActorCollisionEnabled(AActor* Actor, bool Enabled) {
 void UAstroStatics::SetActiveSaveFileForCustomGame(UObject* WorldContextObject, const FString& Name) {
 }
 
+int32 UAstroStatics::SaveVersionU42() {
+    return 0;
+}
+
+int32 UAstroStatics::SaveVersionMissionPOISpawnFix() {
+    return 0;
+}
+
 void UAstroStatics::SaveGameNoCloudSave(UObject* WorldContextObject, const FString& Name, FOnAstroSaveCompletedDynamic OnCompletedDelegate) {
 }
 
@@ -210,13 +218,16 @@ bool UAstroStatics::PredictIfActiveSaveFileIsTooLargeToSave(UObject* WorldContex
     return false;
 }
 
+void UAstroStatics::PopulateSpawnableObjectsPlayerFacingNames(UPanelWidget* Widget, const FString& nameFilter) {
+}
+
 void UAstroStatics::PopulateSpawnableObjects(UPanelWidget* Widget, const FString& nameFilter) {
 }
 
 void UAstroStatics::PopulateSaveGames(UPanelWidget* Widget) {
 }
 
-void UAstroStatics::PopulateResourceTypes(UPanelWidget* Widget) {
+void UAstroStatics::PopulateResourceTypes(UPanelWidget* Widget, const FString& nameFilter) {
 }
 
 void UAstroStatics::PopulateLoadablePresets(UPanelWidget* Widget) {
@@ -391,6 +402,10 @@ bool UAstroStatics::IsAnalyticsEnabled(UObject* WorldContextObject) {
     return false;
 }
 
+bool UAstroStatics::IsActorNewlySpawned(const AActor* Actor) {
+    return false;
+}
+
 float UAstroStatics::InterpToRange(float Min, float Max, float CurrentValue, float TargetLerp, float DeltaTime, float Speed) {
     return 0.0f;
 }
@@ -421,6 +436,10 @@ UPrimitiveComponent* UAstroStatics::HitImpactComponent(const FHitResult& Hit) {
 
 AActor* UAstroStatics::HitImpactActor(const FHitResult& Hit) {
     return NULL;
+}
+
+bool UAstroStatics::HasPS4SaveDataOnPS5(UObject* WorldContextObject) {
+    return false;
 }
 
 bool UAstroStatics::HasOnlineFeatures(const UObject* WorldContextObject, const APlayerController* Controller) {
@@ -457,6 +476,10 @@ float UAstroStatics::GetSkeletalMeshPlaybackRatio(const USkeletalMeshComponent* 
 
 FIntPoint UAstroStatics::GetScreenResolution() {
     return FIntPoint{};
+}
+
+AReclaimableItemManager* UAstroStatics::GetReclaimableItemManager(const UObject* WorldContextObject) {
+    return NULL;
 }
 
 float UAstroStatics::GetPostProcessVignetting(const FPostProcessSettings& Settings) {
@@ -636,6 +659,10 @@ TArray<USceneComponent*> UAstroStatics::GetComponentParentHierarchy(USceneCompon
 }
 
 void UAstroStatics::GetChildrenRecursive(AActor* Actor, TArray<AActor*>& OutActors, bool Inclusive) {
+}
+
+bool UAstroStatics::GetChangelistAndBranch(FString& changelist, FString& branch) {
+    return false;
 }
 
 FString UAstroStatics::GetBuildVersionWithFlavor() {

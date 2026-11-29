@@ -13,6 +13,7 @@ FAstroMissionData::FAstroMissionData() {
     this->bAutoActivate = false;
     this->bAutoCompleteOnExistingGames = false;
     this->bSuppressActivationNotification = false;
+    this->bSuppressCompletionNotification = false;
     this->bReclaimableReward = false;
     this->bDestroyKeyItemOnMissionComplete = false;
     this->DeliveryType = EAstroMissionRewardDeliveryType::SupplyDrop;

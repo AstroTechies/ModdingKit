@@ -3,6 +3,7 @@
 //#include "FAstroCGMLibraryConfigEntryType.h"
 #include "CustomGameModifierCollection.h"
 #include "AstroCustomGlitchWalkerSettings.h"
+#include "AstroCustomMegastructureSettings.h"
 #include "AstroCustomMultiToolSettings.h"
 #include "AstroCustomOxygenSettings.h"
 #include "AstroCustomPowerSettings.h"
@@ -71,6 +72,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     FAstroCustomGlitchWalkerSettings GlitchWalkerSettings;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    FAstroCustomMegastructureSettings MegastructureSettings;
     
     ASTRO_API FAstroCustomGameSettings();
 };

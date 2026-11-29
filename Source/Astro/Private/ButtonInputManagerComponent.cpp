@@ -17,7 +17,7 @@ void UButtonInputManagerComponent::Confirm() {
 void UButtonInputManagerComponent::Cancel() {
 }
 
-void UButtonInputManagerComponent::AddButton(UButtonComponent* Button, TEnumAsByte<EButtonInput> InputType) {
+void UButtonInputManagerComponent::AddButton(UButtonComponent* Button, TEnumAsByte<EButtonInput> inputType) {
 }
 
 

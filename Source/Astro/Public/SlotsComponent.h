@@ -38,6 +38,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_SlotTransitions, meta=(AllowPrivateAccess=true))
     TArray<FSlotTransition> SlotTransitions;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<TSubclassOf<APhysicalItem>, float> CustomIndicatorScale;
+    
 private:
     UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_SlotClickability, meta=(AllowPrivateAccess=true))
     TArray<uint32> ReplicatedSlotClickability;

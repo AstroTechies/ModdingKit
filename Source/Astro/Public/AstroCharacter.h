@@ -94,6 +94,9 @@ public:
     bool SwappingItem;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    uint8 bIsSelectingPlanet: 1;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     AActor* DrivingActor;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -374,8 +377,11 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     uint8 bOnHoverboard: 1;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     float OxygenUseMultiplier;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float OxygenUseMultiplierOffset;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     float FatigueLevel;
@@ -636,6 +642,9 @@ public:
     void CancelIdle();
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthoritySetOxygenUseMultiplier(float newMultiplier, bool bApplyStoredOffset);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthoritySetOnHoverboard(bool bNewOnHoverboard);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
@@ -661,6 +670,9 @@ public:
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthoritySetCharacterCustomization(const FAstroCharacterCustomization& Customization);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthorityOffsetOxygenUseMultiplier(float multiplierOffset);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, BlueprintImplementableEvent)
     void AuthorityForceKillAstro();

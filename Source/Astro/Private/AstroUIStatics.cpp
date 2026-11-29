@@ -52,6 +52,14 @@ float UAstroUIStatics::GetAnimationDuration(const UWidgetAnimation* InAnimation)
     return 0.0f;
 }
 
+int32 UAstroUIStatics::EnforceTextAsNumberClampAdjacent(const FText& currText, const TArray<int32>& prevValues, const int32 Index, const int32 MinValue, const int32 MaxValue, FText& OutText) {
+    return 0;
+}
+
+int32 UAstroUIStatics::EnforceTextAsNumber(const FText& currText, const int32 prevValue, const int32 MinValue, const int32 MaxValue, FText& OutText) {
+    return 0;
+}
+
 void UAstroUIStatics::DisplayPopupBadgeForItemPing(AActor* OwningActor, TSubclassOf<UItemType> ItemType) {
 }
 

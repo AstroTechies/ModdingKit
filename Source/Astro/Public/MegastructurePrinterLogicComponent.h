@@ -9,6 +9,7 @@
 #include "MegastructurePrinterLogicComponent.generated.h"
 
 class AActor;
+class AAstroCustomGameManager;
 class AMegaStructure;
 class APhysicalItem;
 class UItemType;
@@ -42,11 +43,17 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_IsInMegastructureProductionMode, meta=(AllowPrivateAccess=true))
     uint8 REP_bIsMegastructureProductionModeEnabled: 1;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
+    uint8 REP_bUseOldOrientation: 1;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UItemType* MegastructureItemTypeCDO;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FIndicatorInfo> Indicators;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    AAstroCustomGameManager* CustomGameManager;
     
 public:
     UMegastructurePrinterLogicComponent(const FObjectInitializer& ObjectInitializer);
@@ -54,6 +61,9 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 protected:
+    UFUNCTION(BlueprintCallable)
+    void SetResourceSlotsUnclickable(bool bUnclickable);
+    
     UFUNCTION(BlueprintCallable)
     void OnSlotEvent(APhysicalItem* inItem);
     
@@ -82,15 +92,18 @@ protected:
     TArray<int32> GetTotalItemAmounts();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    FString GetDebugString() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<int32> GetConsumedItemAmounts();
     
+public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityToggleMegastructureProductionMode();
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthoritySetMegastructureProductionMode(bool bEnabled);
     
-public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthoritySetMegastructureItemType(TSubclassOf<UItemType> ItemType);
     

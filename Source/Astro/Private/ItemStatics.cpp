@@ -108,8 +108,20 @@ FText UItemStatics::GetUseContextVerb(EUseContext Context) {
     return FText::GetEmpty();
 }
 
+int32 UItemStatics::GetSmallGasCanisterCapacity() {
+    return 0;
+}
+
 TSubclassOf<APhysicalItem> UItemStatics::GetPackageTypeForItem(APhysicalItem* ItemToPackage) {
     return NULL;
+}
+
+int32 UItemStatics::GetMediumCanisterCapacity() {
+    return 0;
+}
+
+int32 UItemStatics::GetLargeCanisterCapacity() {
+    return 0;
 }
 
 FText UItemStatics::GetExamineVerb() {

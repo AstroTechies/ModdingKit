@@ -4,6 +4,7 @@ AAstroHUD::AAstroHUD(const FObjectInitializer& ObjectInitializer) : Super(Object
     this->DebugDisplay.AddDefaulted(1);
     this->PlayWidget = NULL;
     this->CreativeDroneOverlayClass = NULL;
+    this->PlanetSelectionHUD = NULL;
 //    this->StoreWidgetClass = NULL;
     this->AstropediaWidgetClass = NULL;
     this->ReconnectWidgetClass = NULL;
@@ -13,6 +14,7 @@ AAstroHUD::AAstroHUD(const FObjectInitializer& ObjectInitializer) : Super(Object
     this->StoreIsLoading = false;
     this->PlayWidgetInstance = NULL;
     this->CreativeDroneOverlayInstance = NULL;
+    this->PlanetSelectionHUDInstance = NULL;
     this->ReconnectWidgetInstance = NULL;
     this->MOTDBackgroundTexture = NULL;
     this->FullscreenMOTDBackgroundTexture = NULL;

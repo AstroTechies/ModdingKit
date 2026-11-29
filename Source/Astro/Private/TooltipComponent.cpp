@@ -117,9 +117,6 @@ void UTooltipComponent::OnOwnerItemTypeChanged() {
 void UTooltipComponent::OnInteractionActivated(FName ActionName) {
 }
 
-void UTooltipComponent::OnInputUnhandled(TEnumAsByte<EInputEvent> InputType, FName ActionName) {
-}
-
 void UTooltipComponent::OnActionInputReleased(FName ActionName) {
 }
 

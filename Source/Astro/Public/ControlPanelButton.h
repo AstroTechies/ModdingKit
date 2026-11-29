@@ -16,6 +16,9 @@ public:
     FButtonEvent OnButtonPressed;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FButtonEvent OnButtonReleased;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FButtonState OnButtonArmedChanged;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -55,6 +58,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetButtonArmed(bool Armed);
     
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+    void ServerForceReleaseButton();
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetButtonEnabled();
     
@@ -68,7 +74,13 @@ public:
     void DoHoverButton();
     
     UFUNCTION(BlueprintCallable)
+    void DoButtonRelease();
+    
+    UFUNCTION(BlueprintCallable)
     void DoButtonPress();
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, BlueprintImplementableEvent)
+    void AuthorityEventForceReleaseButton();
     
 };
 

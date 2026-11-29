@@ -5,6 +5,7 @@
 #include "Components/ActorComponent.h"
 #include "Engine/EngineTypes.h"
 #include "ActuateDelegateDelegate.h"
+#include "ActuatorCableLightReplicatedState.h"
 #include "ActuatorCableLocalState.h"
 #include "ActuatorConnections.h"
 #include "ActuatorConnectorLocalState.h"
@@ -51,6 +52,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FActuatorConnections PreviousConnections;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_LightState, meta=(AllowPrivateAccess=true))
+    FActuatorCableLightReplicatedState REP_LightState;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<int32, FActuatorCableLocalState> CableLocalState;
@@ -106,6 +110,9 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnRerouteNodeEndCursorOver(UPrimitiveComponent* TouchedComponent);
     
+    UFUNCTION(BlueprintCallable)
+    void OnRep_LightState();
+    
 protected:
     UFUNCTION(BlueprintCallable)
     void OnRep_Connections();
@@ -113,10 +120,6 @@ protected:
 public:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void MulticastPlayConnectionAudio(const FString& AudioEvent, FVector Location, FRotator Rotation);
-    
-protected:
-    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
-    void MulticastOnActuate(EFullnessActuatorEventType EventType);
     
 private:
     UFUNCTION(BlueprintCallable)

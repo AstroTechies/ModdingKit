@@ -59,8 +59,11 @@ public:
     UFUNCTION(BlueprintCallable)
     static void PlaySurfaceFoley(const FString& SoundEvent, USceneComponent* AttachToComponent, FName AttachPointName, bool bStopWhenAttachedToDestroyed);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool OverlapSafety(AActor* actorToCheck, const UPrimitiveComponent* actorCollisionComponent);
+    
     UFUNCTION(BlueprintCallable)
-    static bool MoveToSafety(AActor* actorToMove, UPrimitiveComponent* actorCollisionComponent, FVector testConstellationUpVector, float testGrowthIncrement);
+    static bool MoveToSafety(AActor* actorToMove, UPrimitiveComponent* actorCollisionComponent, FVector testConstellationUpVector, float testGrowthIncrement, const FVector directionalMultiplier);
     
     UFUNCTION(BlueprintCallable)
     static void LocalClick(UPrimitiveComponent* Primitive);

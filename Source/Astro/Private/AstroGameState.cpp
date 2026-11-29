@@ -20,6 +20,7 @@ AAstroGameState::AAstroGameState(const FObjectInitializer& ObjectInitializer) : 
     this->SaveGamePermitted = false;
     this->WindValue = 0.00f;
     this->NonPersistantActorClasses = NULL;
+    this->ResourceNuggetBaseClass = NULL;
     this->bIsMultiplayerEnabled = false;
     this->bIsOutroCinematicActive = false;
     this->EntityLinkComponent = CreateDefaultSubobject<UActorEntityLinkComponent>(TEXT("EntityLink"));
@@ -44,7 +45,9 @@ AAstroGameState::AAstroGameState(const FObjectInitializer& ObjectInitializer) : 
     this->RewardSystem = CreateDefaultSubobject<URewardSystem>(TEXT("PrimaryRewardSystem"));
     this->RewardState = CreateDefaultSubobject<URewardState>(TEXT("GameRewardState"));
     this->MegastructureManager = CreateDefaultSubobject<UMegastructureManager>(TEXT("MegastructureManager"));
+    this->DisplayCaseBuffManager = NULL;
     this->MissionsManager = NULL;
+    this->ReclaimableItemManager = NULL;
     this->CustomGameManager = NULL;
     this->PreventCompletedMissionPlacements = false;
     this->InstalledRootKitCount = 0;
@@ -54,6 +57,7 @@ AAstroGameState::AAstroGameState(const FObjectInitializer& ObjectInitializer) : 
     this->EnabledCollectionRewards = 0;
     this->IsInExpansionEnvironment = false;
     this->ActiveDLCEntitlements = 0;
+    this->REP_ServerOwnedDlc = 0;
 }
 
 void AAstroGameState::UpdateStormStates(float dt) {
@@ -170,6 +174,9 @@ void AAstroGameState::OnRep_IsOutroCinematicActive() {
 void AAstroGameState::OnRep_DonationRewardsUpdated() {
 }
 
+void AAstroGameState::OnRep_DisplayCaseBuffManager(AAstroDisplayCaseBuffManager* previousValue) {
+}
+
 void AAstroGameState::OnRep_CustomGameManager(AAstroCustomGameManager* previousValue) {
 }
 
@@ -266,6 +273,10 @@ bool AAstroGameState::IsDonationRewardActive(const EDonationReward inDonationRew
     return false;
 }
 
+bool AAstroGameState::IsDLCActive(EAstroDlcName Dlc) const {
+    return false;
+}
+
 bool AAstroGameState::IsCreativeModeActive() const {
     return false;
 }
@@ -338,6 +349,14 @@ URewardState* AAstroGameState::GetRewardState() const {
     return NULL;
 }
 
+AReclaimableItemManager* AAstroGameState::GetReclaimableItemManager() const {
+    return NULL;
+}
+
+int32 AAstroGameState::GetPreviousSaveVersionInt32() const {
+    return 0;
+}
+
 bool AAstroGameState::GetPreventCompletedMissionPlacements() const {
     return false;
 }
@@ -406,6 +425,10 @@ TArray<TSubclassOf<UItemType>> AAstroGameState::GetHackedItemTypes() const {
     return TArray<TSubclassOf<UItemType>>();
 }
 
+AAstroDisplayCaseBuffManager* AAstroGameState::GetDisplayCaseBuffManager() const {
+    return NULL;
+}
+
 AAstroCustomGameManager* AAstroGameState::GetCustomGameManager() const {
     return NULL;
 }
@@ -449,6 +472,10 @@ EAchievementProgressionState AAstroGameState::GetAchievementProgressionState() c
 void AAstroGameState::EnableEXOVaultByName(FName Name) {
 }
 
+bool AAstroGameState::DoesServerOwnDLC(const EAstroDlcName Dlc) const {
+    return false;
+}
+
 void AAstroGameState::DoDeformation(FDeformationParamsT2 params, bool shouldThrottle) {
 }
 
@@ -476,6 +503,9 @@ void AAstroGameState::BroadcastKnownItemsChanged() {
 void AAstroGameState::BroadcastHackedItemsChanged() {
 }
 
+void AAstroGameState::AuthorityUpdateServerOwnedDLC() {
+}
+
 bool AAstroGameState::AuthorityTrySubmitStormData(EPlanetIdentifier planetID, int32 StormID) {
     return false;
 }
@@ -501,8 +531,14 @@ EWandererRealityTearOpenState AAstroGameState::AuthorityGetWandererRealityTearOp
     return EWandererRealityTearOpenState::Closed;
 }
 
+void AAstroGameState::AuthorityForceUnburyWithoutVoxelDeformation(const UObject* WorldContextObject, const FDeformationParamsT2& params, const FRotator& Rotator) {
+}
+
 bool AAstroGameState::AuthorityAddStormSpawnLocationCandidate(AAstroStormSpawnLocationCandidate* candidate) {
     return false;
+}
+
+void AAstroGameState::AuthorityAddServerOwnedDLC(EAstroDlcName Dlc) {
 }
 
 bool AAstroGameState::ArePlayerNamesVisible() const {
@@ -551,6 +587,7 @@ void AAstroGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     DOREPLIFETIME(AAstroGameState, bCreativeFreeFuelOn);
     DOREPLIFETIME(AAstroGameState, RailNetwork);
     DOREPLIFETIME(AAstroGameState, SplineNetwork);
+    DOREPLIFETIME(AAstroGameState, DisplayCaseBuffManager);
     DOREPLIFETIME(AAstroGameState, MissionsManager);
     DOREPLIFETIME(AAstroGameState, PerPlanetStormStates);
     DOREPLIFETIME(AAstroGameState, PlanetVirusProtectionStates);
@@ -561,6 +598,8 @@ void AAstroGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     DOREPLIFETIME(AAstroGameState, EnabledDonationRewards);
     DOREPLIFETIME(AAstroGameState, EnabledCollectionRewards);
     DOREPLIFETIME(AAstroGameState, IsInExpansionEnvironment);
+    DOREPLIFETIME(AAstroGameState, ActiveDLCEntitlements);
+    DOREPLIFETIME(AAstroGameState, REP_ServerOwnedDlc);
 }
 
 

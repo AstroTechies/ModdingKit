@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "GameplayTagContainer.h"
+#include "MegastructureTags.h"
 #include "AstroCustomGameSettingsTags.generated.h"
 
 UCLASS(Blueprintable)
@@ -49,6 +50,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FGameplayTag OxygenConsumption;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FMegastructureTags MegastructureTags;
     
     UAstroCustomGameSettingsTags();
 

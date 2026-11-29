@@ -50,6 +50,9 @@ void ABackpack::OnRep_Catalog() {
 void ABackpack::OnMuseumPowerSatisfactionChanged(const float inPowerSatisfaction) {
 }
 
+void ABackpack::OnMegastructureNumChanged(int32 inMegastructureNumber, EMegastructureType inMegastructureType) {
+}
+
 void ABackpack::OnLeftAuxReleased() {
 }
 

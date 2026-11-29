@@ -17,16 +17,16 @@ AGateStation::AGateStation(const FObjectInitializer& ObjectInitializer) : Super(
     this->ClickableComponent = CreateDefaultSubobject<UClickableComponent>(TEXT("clickable"));
     this->TooltipComponent = CreateDefaultSubobject<UTooltipComponent>(TEXT("ToolTip"));
     this->ClickCollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("ClickCollisionSphere"));
-    this->ProxyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ProxyMesh"));
+    this->proxyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("proxyMesh"));
     this->ProxyRoot = CreateDefaultSubobject<USceneComponent>(TEXT("ProxyRoot"));
     this->ProxyMeshScale = 10.00f;
     this->GateObjectComponent = CreateDefaultSubobject<UActorGateObjectComponent>(TEXT("GateObject"));
     this->EntityLinkComponent = CreateDefaultSubobject<UActorEntityLinkComponent>(TEXT("ActorEntityLink"));
     this->StationIndicatorDefinitions = NULL;
-    this->ClickCollisionSphere->SetupAttachment(ProxyMesh);
-    this->ProxyMesh->SetupAttachment(ProxyRoot);
+    this->ClickCollisionSphere->SetupAttachment(proxyMesh);
     this->ProxyRoot->SetupAttachment(RootComponent);
     this->TeleporterPositioningComponent->SetupAttachment(RootComponent);
+    this->proxyMesh->SetupAttachment(ProxyRoot);
 }
 
 void AGateStation::OnOutroCinematicStarted() {

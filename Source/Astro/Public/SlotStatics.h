@@ -190,7 +190,7 @@ public:
     static int32 SlotArrayEmptyCount(const TArray<FSlotReference>& Slots);
     
     UFUNCTION(BlueprintCallable)
-    static bool MoveItemFromCurrentSlotToSlotArray(APhysicalItem* Item, const TArray<FSlotReference>& Slots, const bool bInShouldFillAllSlots);
+    static bool MoveItemFromCurrentSlotToSlotArray(APhysicalItem* Item, const TArray<FSlotReference>& Slots, const TArray<FSlotReference>& inExcludedSlots, const bool bInShouldFillAllSlots);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsSlotReserved(const FSlotReference& SlotRef);

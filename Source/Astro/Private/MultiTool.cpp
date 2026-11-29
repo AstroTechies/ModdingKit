@@ -35,6 +35,7 @@ UMultiTool::UMultiTool(const FObjectInitializer& ObjectInitializer) : Super(Obje
     this->FocusedTooltipInputComponent = CreateDefaultSubobject<UInputComponent>(TEXT("FocusedTooltipInputComponent"));
     this->CharacterControlActivator = NULL;
     this->m_currentSelection = NULL;
+    this->m_currentPrimitiveSelection = NULL;
     this->PreviousRepSelection = NULL;
     this->ToolActive = CreateDefaultSubobject<UActivation>(TEXT("usingTool"));
     this->CurrentSelectionComponent = NULL;
@@ -167,7 +168,7 @@ bool UMultiTool::ServerClearSlotEmplacement_Validate(APhysicalItem* Item) {
     return true;
 }
 
-void UMultiTool::RouteWidgetUseUnhandled(TEnumAsByte<EInputEvent> InputType) {
+void UMultiTool::RouteWidgetUseUnhandled(TEnumAsByte<EInputEvent> inputType) {
 }
 
 void UMultiTool::RouteInteractionWidgetUseRepeat() {
@@ -200,10 +201,13 @@ void UMultiTool::RouteInteractionDrivingAux1Press() {
 void UMultiTool::RouteInteractionCatalogActivated() {
 }
 
+void UMultiTool::RouteFocusedTooltipInteractionEnded(const FName ActionName) {
+}
+
 void UMultiTool::RouteFocusedTooltipInteractionActivated(FName ActionName) {
 }
 
-void UMultiTool::RouteFocusedTooltipInputUnhandled(TEnumAsByte<EInputEvent> InputType, FName ActionName) {
+void UMultiTool::RouteFocusedTooltipInputUnhandled(TEnumAsByte<EInputEvent> inputType, FName ActionName) {
 }
 
 void UMultiTool::RouteDrivingUseInteraction() {
@@ -212,7 +216,7 @@ void UMultiTool::RouteDrivingUseInteraction() {
 void UMultiTool::RouteDrivingTooltipInteractionActivated(FName ActionName) {
 }
 
-void UMultiTool::RouteDrivingTooltipInputUnhandled(TEnumAsByte<EInputEvent> InputType, FName ActionName) {
+void UMultiTool::RouteDrivingTooltipInputUnhandled(TEnumAsByte<EInputEvent> inputType, FName ActionName) {
 }
 
 void UMultiTool::ResetSuppressClickables() {

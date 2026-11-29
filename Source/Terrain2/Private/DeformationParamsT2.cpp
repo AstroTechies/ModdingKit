@@ -13,6 +13,7 @@ FDeformationParamsT2::FDeformationParamsT2() {
     this->CreativeModeNoResourceCollection = false;
     this->bUseAlternatePolygonization = false;
     this->bEasyUnbury = false;
+    this->bForceUnburyWithNoDeformationEvent = false;
     this->AutoCreateResourceEfficiency = 0.00f;
 }
 

@@ -19,6 +19,12 @@ UAstroGameSingleton::UAstroGameSingleton() {
     this->DestructionDefinitionTable = NULL;
     this->ScrapItemType = NULL;
     this->SedimentItemType = NULL;
+    this->MediumResourceCanisterItemType = NULL;
+    this->LargeResourceCanisterItemType = NULL;
+    this->ExtraLargeResourceCanisterItemType = NULL;
+    this->MediumGasCanisterItemType = NULL;
+    this->LargeGasCanisterItemType = NULL;
+    this->ExtraLargeGasCanisterItemType = NULL;
     this->NuggetBaseClass = NULL;
     this->ScrapConversionTable = NULL;
     this->SoilConversionTable = NULL;
@@ -38,6 +44,10 @@ UAstroGameSingleton::UAstroGameSingleton() {
     this->RailNetworkType = NULL;
     this->SplineNetworkType = NULL;
     this->BuffDefinitions = NULL;
+    this->ByteMilestones = NULL;
+    this->PowerMilestones = NULL;
+    this->ResourceMilestones = NULL;
+    this->SeedMilestones = NULL;
 //    this->WindowsSpecificCustomizationContent = NULL;
 //    this->XboxSpecificCustomizationContent = NULL;
 //    this->PS4SpecificCustomizationContent = NULL;
@@ -94,6 +104,8 @@ UAstroGameSingleton::UAstroGameSingleton() {
     this->CreativeModePaintSpecialPaletteIndex = 4294967295;
     this->ActuatorConnection = NULL;
     this->CurrentLTERocket = NULL;
+    this->ReclaimItemDespawnVFX = NULL;
+    this->ReclaimItemSpawnVFX = NULL;
     this->AstroLightBarDatabase = NULL;
     this->AstroWwiseDatabase = NULL;
     this->AstroPSActivitiesDatabase = NULL;

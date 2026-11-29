@@ -197,6 +197,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool SanitizeCompletedMissionPlacements;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool SanitizePartialNuggets;
+    
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool LoadingMenuAfterKickedFromSession;
@@ -235,6 +238,9 @@ private:
 public:
     UAstroGameInstance();
 
+    UFUNCTION(BlueprintCallable)
+    void SetSanitizePartialNuggets(bool Sanitize);
+    
     UFUNCTION(BlueprintCallable)
     void SetSanitizeNonPersistentPlacements(bool Sanitize);
     
@@ -365,6 +371,9 @@ private:
 //    FAstroPlayFabTitleData GetTitleData();
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetSanitizePartialNuggets() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetSanitizeNonPersistentPlacements() const;
     

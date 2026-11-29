@@ -5,6 +5,7 @@
 #include "TrueFlatPlatform.generated.h"
 
 class UObject;
+class UTerrain2ProceduralMeshComponent;
 class UVoxelVolumeComponent;
 
 UCLASS(Blueprintable)
@@ -21,9 +22,19 @@ protected:
 public:
     ATrueFlatPlatform(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable)
+    void OnProxyMeshCreated(UTerrain2ProceduralMeshComponent* proxyMesh);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnOrbitalPlatformLoadedOrReplicated();
+    
 private:
     UFUNCTION(BlueprintCallable)
     void OnDeformationComplete(const FDeformationParamsT2& params);
+    
+public:
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void MulticastOnAddedToOrbitalPlatform();
     
 };
 

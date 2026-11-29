@@ -46,7 +46,7 @@ void AMegaStructureDeconstructor::GetLifetimeReplicatedProps(TArray<FLifetimePro
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(AMegaStructureDeconstructor, DeconstructorTargetState);
-    DOREPLIFETIME(AMegaStructureDeconstructor, DeconstructableItems);
+    DOREPLIFETIME(AMegaStructureDeconstructor, DeconstructableActors);
 }
 
 

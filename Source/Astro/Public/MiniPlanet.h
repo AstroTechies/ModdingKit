@@ -7,6 +7,7 @@
 #include "MiniPlanet.generated.h"
 
 class UObject;
+class UTerrain2ProceduralMeshComponent;
 class UVoxelVolumeComponent;
 
 UCLASS(Blueprintable)
@@ -53,6 +54,12 @@ protected:
 public:
     AMiniPlanet(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable, BlueprintPure=false)
+    void SetRealVisibility(bool bNewVisibility) const;
+    
+    UFUNCTION(BlueprintCallable)
+    void OnProxyMeshCreated(UTerrain2ProceduralMeshComponent* proxyMesh);
+    
 private:
     UFUNCTION(BlueprintCallable)
     void OnDeformationComplete(const FDeformationParamsT2& params);

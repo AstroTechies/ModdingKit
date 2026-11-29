@@ -78,7 +78,7 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable)
-    void HandleIsAttachedToTerrainChanged();
+    void HandleIsAttachedToTerrainChanged(bool bIsAttachedToTerrain);
     
 protected:
     UFUNCTION(BlueprintCallable)

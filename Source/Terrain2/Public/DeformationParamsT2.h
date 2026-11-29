@@ -58,6 +58,9 @@ public:
     uint8 bEasyUnbury: 1;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    uint8 bForceUnburyWithNoDeformationEvent: 1;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float AutoCreateResourceEfficiency;
     
     TERRAIN2_API FDeformationParamsT2();

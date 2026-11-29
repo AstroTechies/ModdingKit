@@ -5,6 +5,7 @@ UTerrainPhysicsComponent::UTerrainPhysicsComponent(const FObjectInitializer& Obj
     this->AutoBlockCamera = false;
     this->CanUnbury = true;
     this->Buried = false;
+    this->bIsAttachedToTerrain = false;
 }
 
 void UTerrainPhysicsComponent::SetWorldPhysics() {
@@ -14,6 +15,9 @@ void UTerrainPhysicsComponent::SetPickupPhysics() {
 }
 
 void UTerrainPhysicsComponent::SetIsBuried(bool NewIsBuried) {
+}
+
+void UTerrainPhysicsComponent::SetIsAttachedToTerrain(const bool NewBIsAttachedToTerrain) {
 }
 
 void UTerrainPhysicsComponent::SetBuryPhysics() {

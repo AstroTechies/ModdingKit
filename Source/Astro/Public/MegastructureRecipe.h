@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
 #include "Engine/DataAsset.h"
 #include "EMegastructure.h"
 #include "EMegastructureAppendageType.h"
@@ -25,6 +26,9 @@ public:
     UMegastructureRecipe();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool ShouldUseStructureBaseForTransform() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsSingleRecipe() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -35,6 +39,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetNumRecipes() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FTransform GetMegastructureOffset() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FMegastructureAppendageInfo GetFirstAppendageOfType(TEnumAsByte<EMegastructureAppendageType> Type, int32& outTierCorrespondence) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<FMegastructureAppendageInfo> GetAppendagesAtTier(int32 Tier) const;

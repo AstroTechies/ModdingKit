@@ -65,10 +65,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     TWeakObjectPtr<AActor> TargetOPSpawnPlanetActor;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_OPPlanetIdChanged, meta=(AllowPrivateAccess=true))
-    EPlanetIdentifier OPPlanetId;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<FString, bool> AnchorsToRestock;
     
 public:
@@ -99,9 +96,6 @@ public:
     
 protected:
     UFUNCTION(BlueprintCallable)
-    void OnRep_OPPlanetIdChanged();
-    
-    UFUNCTION(BlueprintCallable)
     void OnRep_DestinationLandingPadChanged() const;
     
     UFUNCTION(BlueprintCallable)
@@ -111,6 +105,9 @@ protected:
     void OnOPSpawned();
     
 public:
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void MulticastHandleOrbitalPlatformSpawn_Internal(EPlanetIdentifier planetID);
+    
     UFUNCTION(BlueprintCallable)
     void LaunchAnchor(APhysicalItem* inDestinationLandingPad);
     

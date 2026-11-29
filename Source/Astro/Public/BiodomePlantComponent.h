@@ -3,6 +3,7 @@
 #include "Components/ActorComponent.h"
 #include "EPlantLifeStage.h"
 #include "OnGrowBonusChangedDelegate.h"
+#include "OnPlantDiedDelegate.h"
 #include "PlantDropList.h"
 #include "SignalDelegate.h"
 #include "SlotReference.h"
@@ -29,11 +30,14 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     FSlotReference SlotReference;
     
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPlantDied OnPlantDied;
+    
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_LifeStageChanged, meta=(AllowPrivateAccess=true))
     EPlantLifeStage CurrentLifeStage;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_PlantedInBiodomeChanged, meta=(AllowPrivateAccess=true))
     uint8 bPlantedInBiodome: 1;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
@@ -42,14 +46,14 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     uint8 bIsGrowBonusActive: 1;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_TimeToFullyGrowSet, meta=(AllowPrivateAccess=true))
     float TimeToFullyGrow;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float TimeToWilt;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    float timeToWilt;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float TimeToDie;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    float timeToDie;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float EmoteBonus;
@@ -62,6 +66,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     float CurrentGrowRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
+    float ModifiedGrowthRate;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal OnPlantHarvested;
@@ -87,6 +94,12 @@ public:
     void ResourcesDropped(TArray<APhysicalItem*> physicalItems);
     
 protected:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_TimeToFullyGrowSet();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_PlantedInBiodomeChanged();
+    
     UFUNCTION(BlueprintCallable)
     void OnRep_LifeStageChanged();
     
@@ -120,6 +133,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     bool AuthoritySetPlantedInBiodome(const bool bIsInBiodome);
+    
+    UFUNCTION(BlueprintCallable)
+    void AuthoritySetModifiedGrowthRate(float newGrowthRate);
     
     UFUNCTION(BlueprintCallable)
     void AuthoritySetLifeStage(EPlantLifeStage newLifeStage);

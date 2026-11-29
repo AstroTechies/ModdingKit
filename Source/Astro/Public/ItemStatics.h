@@ -104,7 +104,16 @@ public:
     static FText GetUseContextVerb(EUseContext Context);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 GetSmallGasCanisterCapacity();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static TSubclassOf<APhysicalItem> GetPackageTypeForItem(APhysicalItem* ItemToPackage);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 GetMediumCanisterCapacity();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 GetLargeCanisterCapacity();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FText GetExamineVerb();

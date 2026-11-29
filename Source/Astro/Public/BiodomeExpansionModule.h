@@ -5,6 +5,8 @@
 #include "SlotReference.h"
 #include "BiodomeExpansionModule.generated.h"
 
+class UPrimitiveComponent;
+
 UCLASS(Blueprintable)
 class ASTRO_API ABiodomeExpansionModule : public ABiodomeModule {
     GENERATED_BODY()
@@ -19,8 +21,11 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FBiodomeSection BiodomeSection;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_IsLocked, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_IsLocked, meta=(AllowPrivateAccess=true))
     bool bIsLocked;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_IsExpanded, meta=(AllowPrivateAccess=true))
+    bool bIsExpanded;
     
 public:
     ABiodomeExpansionModule(const FObjectInitializer& ObjectInitializer);
@@ -37,8 +42,18 @@ protected:
     UFUNCTION(BlueprintCallable)
     void OnRep_IsLocked();
     
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void OnRep_IsExpanded();
+    
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityToggleLock();
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthoritySetIsExpanded(bool isExpanded);
+    
+public:
+    UFUNCTION(BlueprintCallable)
+    void AssignCanopyToBiodomeSection(UPrimitiveComponent* canopyCollision);
     
 };
 

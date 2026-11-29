@@ -9,5 +9,9 @@ enum class ESinkType : uint8 {
     Byte,
     Power = 4,
     Seed = 8,
+    BytePlus = 16,
+    ByteSub = 32,
+    PowerPlus = 64,
+    PowerSub = 128,
 };
 

@@ -4,6 +4,9 @@
 UStorageCanisterOrganizationRule::UStorageCanisterOrganizationRule() {
 }
 
+void UStorageCanisterOrganizationRule::SetWantsDispensedItems(bool wants) {
+}
+
 void UStorageCanisterOrganizationRule::SetStoredItemTypeWhitelist(TArray<TSubclassOf<UItemType>> itemTypes) {
 }
 
@@ -17,6 +20,10 @@ void UStorageCanisterOrganizationRule::SetCurrentStoredItemType(TSubclassOf<UIte
 }
 
 void UStorageCanisterOrganizationRule::OnSlottedItemDrainedOrFilled() {
+}
+
+bool UStorageCanisterOrganizationRule::GetWantsDispensedItems() const {
+    return false;
 }
 
 

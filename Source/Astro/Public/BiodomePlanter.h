@@ -70,6 +70,12 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 protected:
+    UFUNCTION(BlueprintCallable)
+    void SetOutputSlotRef(const FSlotReference& SlotRef);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetInputSlotRef(const FSlotReference& SlotRef);
+    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void PlaySeedFiredEffects();
     

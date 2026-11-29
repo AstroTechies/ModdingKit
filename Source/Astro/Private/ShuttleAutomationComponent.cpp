@@ -1,4 +1,5 @@
 #include "ShuttleAutomationComponent.h"
+#include "Net/UnrealNetwork.h"
 
 UShuttleAutomationComponent::UShuttleAutomationComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->bIsAutomatedShuttle = false;
@@ -55,6 +56,12 @@ void UShuttleAutomationComponent::BeginAutomationSequence() {
 }
 
 void UShuttleAutomationComponent::AuthoritySetParentStorageChassisOverride(UStorageChassisComponent* InParentStorageChassisComponent, const bool bInCanNest) {
+}
+
+void UShuttleAutomationComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    
+    DOREPLIFETIME(UShuttleAutomationComponent, bIsAutomatedShuttle);
 }
 
 

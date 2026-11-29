@@ -7,5 +7,6 @@ FMegastructureAppendageInfo::FMegastructureAppendageInfo() {
     this->SkeletalMesh = NULL;
     this->Actor = NULL;
     this->ItemType = NULL;
+    this->bUseStructureBaseForIndicatorTransform = false;
 }
 

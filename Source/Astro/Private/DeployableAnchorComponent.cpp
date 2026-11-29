@@ -6,7 +6,6 @@ UDeployableAnchorComponent::UDeployableAnchorComponent(const FObjectInitializer&
     this->platformPreviewIndicatorSlotWrapper = NULL;
     this->terrainPreviewIndicatorSlotWrapper_MS = NULL;
     this->terrainPreviewIndicatorSlotWrapper_DBP = NULL;
-    this->bCanDeploy = false;
     this->bIsPlaced = false;
     this->bCanShowPreview = true;
     this->Offset = 0.00f;
@@ -52,6 +51,9 @@ void UDeployableAnchorComponent::SetTerrainPreviewIndicatorSlotWrapperDBP(UScene
 void UDeployableAnchorComponent::SetStoredItemType(const TSubclassOf<UItemType>& inItemType) {
 }
 
+void UDeployableAnchorComponent::SetPositionAnchor(USceneComponent* inComponent) {
+}
+
 void UDeployableAnchorComponent::SetPlatformSlot(const FSlotReference& NewPlatformSlot) {
 }
 
@@ -74,9 +76,6 @@ void UDeployableAnchorComponent::SetInvalidPlacementMaterial(UMaterialInterface*
 }
 
 void UDeployableAnchorComponent::SetCanShowPreview(const bool inCanShowPreview) {
-}
-
-void UDeployableAnchorComponent::SetCanDeploy(const bool inCanDeploy) {
 }
 
 void UDeployableAnchorComponent::Moved(bool bFromTool) {
@@ -113,7 +112,6 @@ void UDeployableAnchorComponent::AnchorEmplacedInSlot() {
 void UDeployableAnchorComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
-    DOREPLIFETIME(UDeployableAnchorComponent, bCanDeploy);
     DOREPLIFETIME(UDeployableAnchorComponent, bIsPlaced);
     DOREPLIFETIME(UDeployableAnchorComponent, bCanShowPreview);
 }

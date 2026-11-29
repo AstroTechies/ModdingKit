@@ -26,7 +26,7 @@ UAstroGameUserSettings::UAstroGameUserSettings() {
     this->MaxPlayers = 4;
     this->NumTimesCreativeTutorialShown = 3;
     this->NumTimesAdventureTutorialShown = 25;
-    this->NumTimesGlitchwalkersTutorialShown = 3;
+    this->NumTimesGlitchwalkersTutorialShown = 4;
     this->AllowInitialPlanetSelection = false;
     this->FOVOffset = 0;
     this->HQTerrain = false;
@@ -39,7 +39,7 @@ UAstroGameUserSettings::UAstroGameUserSettings() {
     this->CompassCameraTilt = 25.00f;
     this->CompassScale = 1.00f;
     this->StormsDisabled = false;
-    this->bCableSnapWarning = false;
+    this->bCableSnapWarning = true;
     this->IgnoreBindingKeys.AddDefaulted(11);
 }
 

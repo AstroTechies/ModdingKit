@@ -3,7 +3,7 @@
 UDeconstructorTargetComponent::UDeconstructorTargetComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
 }
 
-void UDeconstructorTargetComponent::AddDeconstructableItem(APhysicalItem* PhysicalItem) {
+void UDeconstructorTargetComponent::AddDeconstructableActor(AActor* deconstructableActor) {
 }
 
 

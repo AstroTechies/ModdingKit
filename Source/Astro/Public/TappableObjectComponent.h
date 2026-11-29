@@ -34,6 +34,9 @@ public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void RegisterTapperSlot(FSlotReference tapperSlot);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FText GetResourceName(const bool allCaps) const;
+    
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, BlueprintPure)
     float GetCurrentTappingEfficiency();
     

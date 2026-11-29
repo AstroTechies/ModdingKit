@@ -41,6 +41,9 @@ private:
     void OnRep_LogistcsComplexSetupComplete() const;
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void LogIMTState(bool logChannelA, bool logChannelB, bool logChannelC);
+    
     UFUNCTION(BlueprintCallable)
     static EPlanetIdentifier IncrementSelectedPlanetIndex_Helper(const int32 inCurrentIndex, const TArray<bool>& inPlanetsWithLogisticsComplex, const TArray<EPlanetIdentifier>& inPlanetIdentifierList);
     

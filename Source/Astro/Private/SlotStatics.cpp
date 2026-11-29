@@ -223,7 +223,7 @@ int32 USlotStatics::SlotArrayEmptyCount(const TArray<FSlotReference>& Slots) {
     return 0;
 }
 
-bool USlotStatics::MoveItemFromCurrentSlotToSlotArray(APhysicalItem* Item, const TArray<FSlotReference>& Slots, const bool bInShouldFillAllSlots) {
+bool USlotStatics::MoveItemFromCurrentSlotToSlotArray(APhysicalItem* Item, const TArray<FSlotReference>& Slots, const TArray<FSlotReference>& inExcludedSlots, const bool bInShouldFillAllSlots) {
     return false;
 }
 

@@ -39,6 +39,9 @@ void AMuseum::SetResourceSlotFromRef(const FSlotReference& inSlotRef) {
 void AMuseum::SendEventToServerToClearButton() {
 }
 
+void AMuseum::PressButton(const ESinkType inSinkType, const bool bRelease) {
+}
+
 void AMuseum::PresentToastNotificationForMilestone(const FText inTitle) {
 }
 
@@ -108,6 +111,10 @@ int64 AMuseum::GetTotalByteConsumption() const {
     return 0;
 }
 
+float AMuseum::GetPowerSatisfaction() const {
+    return 0.0f;
+}
+
 float AMuseum::GetPowerRequiredForBuffs() const {
     return 0.0f;
 }
@@ -136,7 +143,7 @@ uint8 AMuseum::GetNextByteMilestone() const {
     return 0;
 }
 
-UMuseumSinkMilestones* AMuseum::GetMilestoneData(const ESinkType inSinkType) {
+UMuseumSinkMilestones* AMuseum::GetMilestoneData(const ESinkType inSinkType) const {
     return NULL;
 }
 

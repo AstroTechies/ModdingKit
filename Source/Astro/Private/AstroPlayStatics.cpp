@@ -27,7 +27,11 @@ bool UAstroPlayStatics::RaycastVoxels(ASolarBody* SolarBody, const FVector& RayS
 void UAstroPlayStatics::PlaySurfaceFoley(const FString& SoundEvent, USceneComponent* AttachToComponent, FName AttachPointName, bool bStopWhenAttachedToDestroyed) {
 }
 
-bool UAstroPlayStatics::MoveToSafety(AActor* actorToMove, UPrimitiveComponent* actorCollisionComponent, FVector testConstellationUpVector, float testGrowthIncrement) {
+bool UAstroPlayStatics::OverlapSafety(AActor* actorToCheck, const UPrimitiveComponent* actorCollisionComponent) {
+    return false;
+}
+
+bool UAstroPlayStatics::MoveToSafety(AActor* actorToMove, UPrimitiveComponent* actorCollisionComponent, FVector testConstellationUpVector, float testGrowthIncrement, const FVector directionalMultiplier) {
     return false;
 }
 

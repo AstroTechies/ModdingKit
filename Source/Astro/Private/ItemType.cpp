@@ -33,6 +33,10 @@ UItemType::UItemType() {
     this->WidgetIcon = NULL;
 }
 
+FRecipe UItemType::GetVendingMachineRecipe(UObject* WorldContextObject) const {
+    return FRecipe{};
+}
+
 UMegastructureRecipe* UItemType::GetMegastructureRecipe() const {
     return NULL;
 }

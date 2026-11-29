@@ -14,6 +14,7 @@ URailPostComponent::URailPostComponent(const FObjectInitializer& ObjectInitializ
     this->bIsMovable = true;
     this->bShouldStopOnArrival = false;
     this->bHasBeenInitialized = false;
+    this->NetLookupID = 0;
 }
 
 void URailPostComponent::ServerSetIsSnappedToRail_Implementation() {
@@ -51,7 +52,7 @@ void URailPostComponent::HandlePowerChanged(const FStreamingPowerNodeVisualizati
 void URailPostComponent::HandlePickedUp(bool isPhysicalMovement) {
 }
 
-void URailPostComponent::HandleIsAttachedToTerrainChanged() {
+void URailPostComponent::HandleIsAttachedToTerrainChanged(bool bIsAttachedToTerrain) {
 }
 
 void URailPostComponent::HandleDroppedDelayed() {
@@ -85,6 +86,7 @@ void URailPostComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME(URailPostComponent, CalledCarState);
     DOREPLIFETIME(URailPostComponent, bIsMovable);
     DOREPLIFETIME(URailPostComponent, bShouldStopOnArrival);
+    DOREPLIFETIME(URailPostComponent, NetLookupID);
 }
 
 

@@ -11,6 +11,7 @@ void ALogisticsComplex::RecallLostShuttle(const ULandingPadComponent* inLandingP
 void ALogisticsComplex::OnRep_LogistcsComplexSetupComplete() const {
 }
 
+
 EPlanetIdentifier ALogisticsComplex::IncrementSelectedPlanetIndex_Helper(const int32 inCurrentIndex, const TArray<bool>& inPlanetsWithLogisticsComplex, const TArray<EPlanetIdentifier>& inPlanetIdentifierList) {
     return EPlanetIdentifier::None;
 }

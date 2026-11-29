@@ -4,7 +4,7 @@
 #include "SignalDelegate.h"
 #include "DeconstructorTargetComponent.generated.h"
 
-class APhysicalItem;
+class AActor;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UDeconstructorTargetComponent : public UActorComponent {
@@ -15,14 +15,14 @@ public:
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<APhysicalItem*> DeconstructableItems;
+    TArray<AActor*> DeconstructableActors;
     
 public:
     UDeconstructorTargetComponent(const FObjectInitializer& ObjectInitializer);
 
 protected:
     UFUNCTION(BlueprintCallable)
-    void AddDeconstructableItem(APhysicalItem* PhysicalItem);
+    void AddDeconstructableActor(AActor* deconstructableActor);
     
 };
 

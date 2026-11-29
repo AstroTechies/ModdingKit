@@ -36,6 +36,9 @@ void UClickQuery::ResetClickResultExceptForSecondary(AActor* Actor) {
 void UClickQuery::ResetClickResultExceptForHoverComponent() {
 }
 
+void UClickQuery::ResetClickResultAndOverrideClickCaptured(const bool bClickCaptured) {
+}
+
 void UClickQuery::ResetClickResult() {
 }
 

@@ -19,9 +19,6 @@ public:
     bool IsValidMilestoneIndex(const uint8 inIndex) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    uint8 GetNumberOfMilestones() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
     FMuseumMilestone GetMilestoneAtIndex(const uint8 inIndex) const;
     
 };

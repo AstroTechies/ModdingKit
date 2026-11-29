@@ -4,7 +4,6 @@
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "Engine/EngineTypes.h"
-#include "Engine/EngineBaseTypes.h"
 #include "Engine/EngineTypes.h"
 #include "ETooltipArchetype.h"
 #include "ETooltipProximityState.h"
@@ -12,7 +11,6 @@
 #include "ETooltipVisibilityControl.h"
 #include "EUseContext.h"
 #include "SignalDelegate.h"
-#include "TooltipInputUnhandledDelegateDelegate.h"
 #include "TooltipInteractionActiveDelegateDelegate.h"
 #include "TooltipProximityBadgeVisibilityData.h"
 #include "TooltipWidgetDisplayData.h"
@@ -34,11 +32,11 @@ UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UTooltipComponent : public UActorComponent {
     GENERATED_BODY()
 public:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FTooltipInteractionActiveDelegate InteractionActivated;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FTooltipInputUnhandledDelegate InputUnhandled;
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FTooltipInteractionActiveDelegate InteractionEnded;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal OnOverrideChanged;
@@ -211,9 +209,6 @@ protected:
     
     UFUNCTION(BlueprintCallable)
     void OnInteractionActivated(FName ActionName);
-    
-    UFUNCTION(BlueprintCallable)
-    void OnInputUnhandled(TEnumAsByte<EInputEvent> InputType, FName ActionName);
     
 public:
     UFUNCTION(BlueprintCallable)

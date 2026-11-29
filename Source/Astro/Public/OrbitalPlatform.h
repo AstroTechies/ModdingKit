@@ -13,10 +13,13 @@
 #include "OrbitalPlatform.generated.h"
 
 class AActor;
+class AAstroCustomGameManager;
 class AMiniPlanet;
 class APhysicalItem;
 class ATrueFlatPlatform;
 class UClickableComponent;
+class UOrbitalPlatformTeleportHandlerComponent;
+class UPrimitiveComponent;
 class USceneComponent;
 class USphereComponent;
 class UStaticMeshComponent;
@@ -64,10 +67,19 @@ protected:
     USphereComponent* ClickCollisionSphere;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    UStaticMeshComponent* ProxyMesh;
+    UStaticMeshComponent* proxyMesh;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     USceneComponent* ProxyRoot;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UOrbitalPlatformTeleportHandlerComponent* TeleportHandlerComponent;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UPrimitiveComponent* BoundingBoxComponent;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    USceneComponent* DropLocationComponent;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<TSubclassOf<APhysicalItem>> VendingMachineBlueprints;
@@ -96,7 +108,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_StageChanged, meta=(AllowPrivateAccess=true))
     int32 REP_Stage;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_MiniPlanetClassUpdated, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     TSubclassOf<AMiniPlanet> REP_MiniPlanetClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
@@ -105,11 +117,17 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     AMiniPlanet* PendingDeleteMiniPlanetRef;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 TrueFlatPlatformMaxChainLength;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     TArray<ATrueFlatPlatform*> TrueFlatPlatforms;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_CloudsEnabledUpdated, meta=(AllowPrivateAccess=true))
     uint8 REP_bCloudsEnabled: 1;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    AAstroCustomGameManager* CustomGameManager;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
@@ -129,9 +147,6 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetMeshVisibility(bool bIsVisible);
     
-    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    bool RemoveTrueFlatPlatform(ATrueFlatPlatform* inTFP);
-    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void ReceiveActualVisibilityChanged(bool bIsVisible);
     
@@ -145,9 +160,6 @@ public:
     void OnRep_OrbitingPlanetUpdated();
     
     UFUNCTION(BlueprintCallable)
-    void OnRep_MiniPlanetClassUpdated();
-    
-    UFUNCTION(BlueprintCallable)
     void OnRep_CloudsEnabledUpdated();
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
@@ -156,9 +168,15 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnClickedInSolarView(AActor* TouchedActor, FKey ButtonPressed);
     
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void MulticastMiniPlanetUpdated(TSubclassOf<AMiniPlanet> MiniPlanetClass);
+    
 private:
     UFUNCTION(BlueprintCallable)
     void K2_MiniPlanetVFXOpened();
+    
+    UFUNCTION(BlueprintCallable)
+    void K2_MiniPlanetVFXFullscreenFaded();
     
     UFUNCTION(BlueprintCallable)
     void K2_MiniPlanetVFXEnclosed();
@@ -166,6 +184,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<ATrueFlatPlatform*> GetTrueFlatPlatfroms() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetTrueFlatPlatformMaxChainLength() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FVector GetTerrainNormal(const FVector& Location);
@@ -190,13 +211,16 @@ private:
     
 public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    bool AuthorityRemoveTrueFlatPlatform(ATrueFlatPlatform* inTFP);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityMoveOrbitalPlatformToOtherPlanet(const EPlanetIdentifier inPlanetIdentifier);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityIncrementStage();
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void AddTrueFlatPlatform(ATrueFlatPlatform* inTFP);
+    void AuthorityAddTrueFlatPlatform(ATrueFlatPlatform* inTFP);
     
 
     // Fix for true pure virtual functions not being implemented

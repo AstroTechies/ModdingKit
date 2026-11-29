@@ -52,6 +52,7 @@ class AAstroPlayerController;
 class APawn;
 class APlayController;
 class APlayerController;
+class AReclaimableItemManager;
 class UActorComponent;
 //class UAstroDlcManager;
 class UAstroEmoteDefinition;
@@ -159,7 +160,7 @@ public:
     static void SetStateFirstAvailableSaveSlot(UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-    static APlayController* SetSolarSelection_PlanetOnly(UObject* WorldContextObject, const bool bInEnabled);
+    static APlayController* SetSolarSelection_PlanetOnly(UObject* WorldContextObject, const bool bInEnabled, const bool bAutoRemoveHUD);
     
     UFUNCTION(BlueprintCallable)
     static void SetSkeletalMeshPlaybackRatio(USkeletalMeshComponent* Mesh, float PlaybackRatio, bool bFireNotifies);
@@ -227,6 +228,12 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SetActiveSaveFileForCustomGame(UObject* WorldContextObject, const FString& Name);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 SaveVersionU42();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 SaveVersionMissionPOISpawnFix();
+    
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SaveGameNoCloudSave(UObject* WorldContextObject, const FString& Name, FOnAstroSaveCompletedDynamic OnCompletedDelegate);
     
@@ -264,13 +271,16 @@ public:
     static bool PredictIfActiveSaveFileIsTooLargeToSave(UObject* WorldContextObject, FString& outSaveName, int32& outSaveSize);
     
     UFUNCTION(BlueprintCallable)
+    static void PopulateSpawnableObjectsPlayerFacingNames(UPanelWidget* Widget, const FString& nameFilter);
+    
+    UFUNCTION(BlueprintCallable)
     static void PopulateSpawnableObjects(UPanelWidget* Widget, const FString& nameFilter);
     
     UFUNCTION(BlueprintCallable)
     static void PopulateSaveGames(UPanelWidget* Widget);
     
     UFUNCTION(BlueprintCallable)
-    static void PopulateResourceTypes(UPanelWidget* Widget);
+    static void PopulateResourceTypes(UPanelWidget* Widget, const FString& nameFilter);
     
     UFUNCTION(BlueprintCallable)
     static void PopulateLoadablePresets(UPanelWidget* Widget);
@@ -407,6 +417,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool IsAnalyticsEnabled(UObject* WorldContextObject);
     
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, BlueprintPure)
+    static bool IsActorNewlySpawned(const AActor* Actor);
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static float InterpToRange(float Min, float Max, float CurrentValue, float TargetLerp, float DeltaTime, float Speed);
     
@@ -430,6 +443,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static AActor* HitImpactActor(const FHitResult& Hit);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool HasPS4SaveDataOnPS5(UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool HasOnlineFeatures(const UObject* WorldContextObject, const APlayerController* Controller);
@@ -457,6 +473,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     static FIntPoint GetScreenResolution();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static AReclaimableItemManager* GetReclaimableItemManager(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static float GetPostProcessVignetting(const FPostProcessSettings& Settings);
@@ -595,6 +614,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static void GetChildrenRecursive(AActor* Actor, TArray<AActor*>& OutActors, bool Inclusive);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool GetChangelistAndBranch(FString& changelist, FString& branch);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FString GetBuildVersionWithFlavor();

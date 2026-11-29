@@ -61,6 +61,7 @@ class UObject;
 class UPersistentLocalPlayerData;
 class UPrimitiveComponent;
 class UPrinterComponent;
+class USlotsComponent;
 class UUserWidget;
 class UVoxelVolumeComponent;
 
@@ -113,6 +114,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     bool HasGlitchwalkersEntitlement;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    bool HasMegatechEntitlement;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -283,6 +287,9 @@ private:
     
 public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerRequestSyncRailConnections();
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void ServerRequestOrbitalPlatformSeed();
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
@@ -294,11 +301,17 @@ public:
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerRemote(const FString& consoleCommand);
     
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerRelease(UPrimitiveComponent* Primitive);
+    
 private:
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerRedeemPlayerTicket(const FString& Ticket);
     
 public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerReclaimActors(const TArray<TSubclassOf<AActor>>& ActorClasses, const USlotsComponent* SlotsComponent, const FVector& fallbackSpawnPoint);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerPointItem(TSubclassOf<UItemType> ItemType, TSubclassOf<UControlSymbol> PingSymbol, const FVector& Location, const FVector_NetQuantizeNormal& Normal);
     
@@ -341,6 +354,9 @@ private:
     void ServerDoControlSystemInput(FVector_NetQuantize10 Input, FVector_NetQuantizeNormal cameraForward);
     
 public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerCustomOnInputAction(AActor* Actor, FName Action, EInputEvent KeyEvent, EUseType useType);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerCreateProxySessionResult(FGuid sessionGUID, bool success);
     

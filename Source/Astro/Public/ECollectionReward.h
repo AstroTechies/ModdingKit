@@ -4,7 +4,6 @@
 
 UENUM(BlueprintType)
 enum class ECollectionReward : uint8 {
-    None,
     SoilEfficiencyIncrease,
     HardTerrainEffectivenessIncrease,
     RunSpeedIncrease,
@@ -12,6 +11,7 @@ enum class ECollectionReward : uint8 {
     ResearchSpeedIncrease,
     RoverSpeedIncrease,
     PrintSpeedIncrease,
-    MAX = 32,
+    Count,
+    None,
 };
 

@@ -35,6 +35,7 @@ UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class TERRAIN2_API UVoxelVolumeComponent : public USceneComponent, public IDeformableInterfaceT2 {
     GENERATED_BODY()
 public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnProxyMeshCreated, UTerrain2ProceduralMeshComponent*, proxyMesh);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDeformationT2CompleteEvent, const FDeformationParamsT2&, params);
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))

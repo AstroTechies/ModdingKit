@@ -8,18 +8,25 @@ UBiodomePlantComponent::UBiodomePlantComponent(const FObjectInitializer& ObjectI
     this->bTimerActive = false;
     this->bIsGrowBonusActive = false;
     this->TimeToFullyGrow = 0.00f;
-    this->TimeToWilt = 0.00f;
-    this->TimeToDie = 0.00f;
+    this->timeToWilt = 0.00f;
+    this->timeToDie = 0.00f;
     this->EmoteBonus = 5.00f;
     this->TimeElapsed = 0.00f;
     this->TimeToUse = 0.00f;
     this->CurrentGrowRate = 1.00f;
+    this->ModifiedGrowthRate = 1.00f;
 }
 
 void UBiodomePlantComponent::SetTimeToFullyGrow(const int32 newTimeToFullyGrow) {
 }
 
 void UBiodomePlantComponent::ResourcesDropped(TArray<APhysicalItem*> physicalItems) {
+}
+
+void UBiodomePlantComponent::OnRep_TimeToFullyGrowSet() {
+}
+
+void UBiodomePlantComponent::OnRep_PlantedInBiodomeChanged() {
 }
 
 void UBiodomePlantComponent::OnRep_LifeStageChanged() {
@@ -64,6 +71,9 @@ bool UBiodomePlantComponent::AuthoritySetPlantedInBiodome(const bool bIsInBiodom
     return false;
 }
 
+void UBiodomePlantComponent::AuthoritySetModifiedGrowthRate(float newGrowthRate) {
+}
+
 void UBiodomePlantComponent::AuthoritySetLifeStage(EPlantLifeStage newLifeStage) {
 }
 
@@ -80,7 +90,11 @@ void UBiodomePlantComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
     DOREPLIFETIME(UBiodomePlantComponent, CurrentLifeStage);
     DOREPLIFETIME(UBiodomePlantComponent, bPlantedInBiodome);
     DOREPLIFETIME(UBiodomePlantComponent, bIsGrowBonusActive);
+    DOREPLIFETIME(UBiodomePlantComponent, TimeToFullyGrow);
+    DOREPLIFETIME(UBiodomePlantComponent, timeToWilt);
+    DOREPLIFETIME(UBiodomePlantComponent, timeToDie);
     DOREPLIFETIME(UBiodomePlantComponent, CurrentGrowRate);
+    DOREPLIFETIME(UBiodomePlantComponent, ModifiedGrowthRate);
 }
 
 

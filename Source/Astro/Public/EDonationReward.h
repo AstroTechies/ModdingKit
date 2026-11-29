@@ -4,11 +4,10 @@
 
 UENUM(BlueprintType)
 enum class EDonationReward : uint8 {
-    None,
-    BackpackBatteryCapacity,
+    ExtendSnailTime,
     BackpackOxygenTankCapacity,
     BackpackBatteryRechargeSpeed,
     DrillSpeedIncrease,
-    MAX = 32,
+    None,
 };
 

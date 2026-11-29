@@ -6,5 +6,7 @@ FRailConnection::FRailConnection() {
     this->bIsValid = false;
     this->bIsPostInternal = false;
     this->bHasOxygen = false;
+    this->PostOneNetLookupID = 0;
+    this->PostTwoNetLookupID = 0;
 }
 

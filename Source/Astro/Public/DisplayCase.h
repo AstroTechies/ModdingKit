@@ -11,6 +11,7 @@
 class ADisplayCaseShelf;
 class UDisplayCaseDataAsset;
 class UItemType;
+class UPowerComponent;
 
 UCLASS(Blueprintable)
 class ASTRO_API ADisplayCase : public APhysicalItem {
@@ -28,17 +29,29 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal OnDisplayDataChanged;
     
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FSignal OnBuffContributionChanged;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_BuffContribution, meta=(AllowPrivateAccess=true))
+    float REP_BuffContribution;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    float REP_PowerSatisfaction;
+    
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UDisplayCaseDataAsset* DisplayCaseDataAsset;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_CurrentDisplayData, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UPowerComponent* PowerComponent;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_CurrentDisplayData, meta=(AllowPrivateAccess=true))
     FCollectionData CurrentDisplayData;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_UniqueSlottedItems, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_UniqueSlottedItems, meta=(AllowPrivateAccess=true))
     TArray<TSubclassOf<UItemType>> UniqueSlottedItems;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_UniqueSlottedItems, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_UniqueSlottedItems, meta=(AllowPrivateAccess=true))
     TArray<ELRDType> UniqueSlottedLRDTypes;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -47,6 +60,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     uint8 MaxNumOfShelves;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    uint8 bIsCollectionComplete: 1;
+    
 public:
     ADisplayCase(const FObjectInitializer& ObjectInitializer);
 
@@ -54,10 +70,18 @@ public:
 
 private:
     UFUNCTION(BlueprintCallable)
-    void OnRep_UniqueSlottedItems() const;
+    void OnShelfBegunPlay(ADisplayCaseShelf* inShelf);
     
     UFUNCTION(BlueprintCallable)
+    void OnRep_UniqueSlottedItems() const;
+    
+public:
+    UFUNCTION(BlueprintCallable)
     void OnRep_CurrentDisplayData() const;
+    
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_BuffContribution() const;
     
     UFUNCTION(BlueprintCallable)
     void OnItemSetInShelf(APhysicalItem* inItem, ADisplayCaseShelf* inShelf);
@@ -73,6 +97,23 @@ public:
     TArray<TSubclassOf<UItemType>> GetUniqueSlottedItems() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    ECollectionReward GetPreviousCollectionReward() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetPowerSatisfaction() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UPowerComponent* GetPowerComponent() const;
+    
+private:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<FText> GetMissingCollectionHeaders_Helper() const;
+    
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetIsCollectionComplete() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     ECollectionReward GetCurrentCollectionReward() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -81,9 +122,6 @@ public:
 private:
     UFUNCTION(BlueprintCallable)
     bool CheckIfMuseumIsOnCurrentPlanet();
-    
-    UFUNCTION(BlueprintCallable)
-    void AuthorityTrySetBuffRewardInactive();
     
     UFUNCTION(BlueprintCallable)
     void AuthorityToggleBuffRewardActive();

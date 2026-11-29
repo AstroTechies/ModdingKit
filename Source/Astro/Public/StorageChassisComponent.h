@@ -76,7 +76,7 @@ protected:
     TArray<UStorageChassisComponent*> ChildStorageChassis;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Export, SaveGame, meta=(AllowPrivateAccess=true))
-    TWeakObjectPtr<UStorageChassisComponent> OverrideParentStorage;
+    TWeakObjectPtr<UStorageChassisComponent> overrideParentStorage;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     TArray<UStorageChassisComponent*> OverrideChildStorageChassis;
@@ -170,6 +170,12 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void CalculateItemReservesInConnectedSlotNetwork(TSubclassOf<UItemType> ItemType, int32& outCurrentStoredItemAmount, int32& outMaxStorageSize);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthoritySetOverrideParent(UStorageChassisComponent* NewOverrideParentStorage);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthoritySetCanNest(bool canNest);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     bool AuthorityPlaceItemInLocalStorage(APhysicalItem* Item);

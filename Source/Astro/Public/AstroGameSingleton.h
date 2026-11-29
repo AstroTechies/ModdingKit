@@ -56,6 +56,8 @@ class UMaterialInstance;
 class UMaterialInterface;
 class UMessageOfTheDay;
 class UMuseumBuffDefinitions;
+class UMuseumSinkMilestones;
+class UParticleSystem;
 class UResearchProgressionTable;
 class URewardTable;
 class UScrapConversionTable;
@@ -127,6 +129,24 @@ public:
     TSubclassOf<UItemType> SedimentItemType;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> MediumResourceCanisterItemType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> LargeResourceCanisterItemType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> ExtraLargeResourceCanisterItemType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> MediumGasCanisterItemType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> LargeGasCanisterItemType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> ExtraLargeGasCanisterItemType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<APhysicalItem> NuggetBaseClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -185,6 +205,18 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UMuseumBuffDefinitions* BuffDefinitions;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UMuseumSinkMilestones* ByteMilestones;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UMuseumSinkMilestones* PowerMilestones;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UMuseumSinkMilestones* ResourceMilestones;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UMuseumSinkMilestones* SeedMilestones;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EAstroGameMenuTutoriaSlideCardKey, EAstroGameMenuTutoriaSlideCardKey> TutorialSlideDeckGlitchWalkerRedirectionTable;
@@ -421,6 +453,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<AActor> CurrentLTERocket;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UParticleSystem* ReclaimItemDespawnVFX;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UParticleSystem* ReclaimItemSpawnVFX;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UAstroLightBarDatabase* AstroLightBarDatabase;

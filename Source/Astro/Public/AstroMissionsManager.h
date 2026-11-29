@@ -10,6 +10,7 @@
 #include "AstroMissionRewardClaimedDelegateDelegate.h"
 #include "AstroMissionState.h"
 #include "AstroMissionUpdatedDelegateDelegate.h"
+#include "AstroRaisedMissionEvent.h"
 #include "EAstroDlcName.h"
 #include "EAstroMissionObjectiveType.h"
 #include "EPlanetIdentifier.h"
@@ -36,6 +37,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_ActiveMissions, meta=(AllowPrivateAccess=true))
     TArray<FAstroMissionState> ActiveMissions;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    TArray<FAstroRaisedMissionEvent> PreRaisedMissionEvents;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     TArray<FString> CompletedCustomTags;
@@ -67,6 +71,9 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FAstroMissionUpdatedDelegate OnMissionUpdated;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FSignal OnGameplayStarted;
     
     AAstroMissionsManager(const FObjectInitializer& ObjectInitializer);
 
@@ -202,6 +209,9 @@ public:
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityRaiseMissionEvent(const EAstroMissionObjectiveType ObjectiveType, const TSubclassOf<UItemType> TargetType, const TSubclassOf<UItemType> SecondaryTargetType, const float Count, const EPlanetIdentifier Planet, const FString& CustomTag);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthorityPreRaiseMissionEvent(const EAstroMissionObjectiveType ObjectiveType, const TSubclassOf<UItemType> TargetType, const TSubclassOf<UItemType> SecondaryTargetType, const float Count, const EPlanetIdentifier Planet, const FString& CustomTag);
     
     UFUNCTION(BlueprintCallable)
     void AuthorityNotifyKeyItemCreated(FName missionId, APhysicalItem* Item);

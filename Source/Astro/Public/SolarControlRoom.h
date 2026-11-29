@@ -47,7 +47,7 @@ protected:
     USphereComponent* ClickCollisionSphere;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    UStaticMeshComponent* ProxyMesh;
+    UStaticMeshComponent* proxyMesh;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     USceneComponent* ProxyRoot;

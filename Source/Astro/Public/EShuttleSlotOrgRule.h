@@ -6,5 +6,6 @@ UENUM(BlueprintType)
 enum class EShuttleSlotOrgRule : uint8 {
     Empty,
     Full,
+    Inert,
 };
 

@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "BiodomeSection.h"
 #include "MegaStructure.h"
+#include "OnAlivePlantsChangedDelegate.h"
 #include "SignalDelegate.h"
 #include "SlotReference.h"
 #include "Biodome.generated.h"
@@ -23,6 +24,15 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal OnGrowBonusChanged;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnAlivePlantsChanged OnAlivePlantsChanged;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 BiodomePlantSlotsCount;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    TArray<FSlotReference> AlivePlants;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -108,6 +118,10 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnPlantHarvested(UBiodomePlantComponent* plant, TArray<APhysicalItem*> Resources);
     
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnPlantDied(const FSlotReference& SlotRef);
+    
 protected:
     UFUNCTION(BlueprintCallable)
     void OnItemUnemplacedInSlot(APhysicalItem* Item);
@@ -139,7 +153,10 @@ public:
     
 protected:
     UFUNCTION(BlueprintCallable)
-    void AddSlotToBiodomeSection(int32 SectionIndex, FSlotReference Slot, USceneComponent* SectionMidpoint, UPrimitiveComponent* canopyCollision);
+    void AssignCanopyToBiodomeSection(USceneComponent* SectionMidpoint, UPrimitiveComponent* canopyCollision);
+    
+    UFUNCTION(BlueprintCallable)
+    void AddSlotToBiodomeSection(int32 SectionIndex, FSlotReference Slot, USceneComponent* SectionMidpoint);
     
 public:
     UFUNCTION(BlueprintCallable)

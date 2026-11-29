@@ -2,7 +2,9 @@
 
 UTierOrganizationRule::UTierOrganizationRule() {
     this->RequestedItemTier = 1;
-    this->bShouldAllowLowerTiers = false;
+}
+
+void UTierOrganizationRule::AuthoritySetExcludeSlots(const TArray<FSlotReference>& inExcludeSlots) {
 }
 
 

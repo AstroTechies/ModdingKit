@@ -48,7 +48,10 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void UpdateTooltipDataForInteractionPromptsWithoutChangingLayout(FTooltipWidgetDisplayData NewTooltipWidgetDisplayData);
+    void UpdateTooltipDataWithoutChangingLayout(FTooltipWidgetDisplayData newTooltipWidgetDisplayData);
+    
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void UpdateTooltipDataForInteractionPromptsWithoutChangingLayout(FTooltipWidgetDisplayData newTooltipWidgetDisplayData);
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void UpdateTooltipAnimation();

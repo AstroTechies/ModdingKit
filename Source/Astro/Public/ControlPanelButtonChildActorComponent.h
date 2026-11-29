@@ -16,6 +16,9 @@ public:
     FSignal OnButtonPressed;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FSignal OnButtonReleased;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FEnableSignal OnButtonArmedChanged;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -35,6 +38,9 @@ public:
     void SetEnabled(bool Enabled);
     
 protected:
+    UFUNCTION(BlueprintCallable)
+    void RerouteOnReleased(AControlPanelButton* Actor);
+    
     UFUNCTION(BlueprintCallable)
     void RerouteOnPressed(AControlPanelButton* Actor);
     

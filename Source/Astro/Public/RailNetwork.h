@@ -6,6 +6,7 @@
 #include "IndicatorHoloColors.h"
 #include "RailConnection.h"
 #include "RailConnectionLocalData.h"
+#include "ReplicatedRailConnectionsArray.h"
 #include "RailNetwork.generated.h"
 
 class UCapsuleComponent;
@@ -123,8 +124,11 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     int32 NextRailConnectionID;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_RailConnections, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     TArray<FRailConnection> RailConnections;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_RailConnections, meta=(AllowPrivateAccess=true))
+    FReplicatedRailConnectionsArray ReplicatedRailConnections;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<int32, FRailConnectionLocalData> RailConnectionLocalData;

@@ -13,7 +13,9 @@ ABiodomeFertiliser::ABiodomeFertiliser(const FObjectInitializer& ObjectInitializ
     this->REP_bHasResources = false;
     this->REP_bIsAttached = false;
     this->CurrentState = EBiodomeFertiliserState::Inactive;
+    this->PrevEnabledState = EBiodomeFertiliserState::Inactive;
     this->FertiliserParticle = NULL;
+    this->bIsEnabled = true;
 }
 
 void ABiodomeFertiliser::SetSprinkleParticle(UParticleSystemComponent* Particle) {
@@ -25,7 +27,13 @@ void ABiodomeFertiliser::SetResourcesSlotRef(const FSlotReference& SlotRef) {
 void ABiodomeFertiliser::SetParticleState(bool NewState) {
 }
 
+void ABiodomeFertiliser::OnRep_OnEnableStateChanged() {
+}
+
 void ABiodomeFertiliser::OnRep_OnCurrentStateChanged() {
+}
+
+void ABiodomeFertiliser::AuthorityToggleIsEnabled() {
 }
 
 void ABiodomeFertiliser::AuthorityOnSetResourceInSlot(APhysicalItem* slottedItem) {
@@ -44,6 +52,7 @@ void ABiodomeFertiliser::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME(ABiodomeFertiliser, REP_bHasResources);
     DOREPLIFETIME(ABiodomeFertiliser, REP_bIsAttached);
     DOREPLIFETIME(ABiodomeFertiliser, CurrentState);
+    DOREPLIFETIME(ABiodomeFertiliser, bIsEnabled);
 }
 
 

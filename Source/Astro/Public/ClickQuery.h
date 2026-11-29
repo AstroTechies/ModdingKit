@@ -57,6 +57,9 @@ public:
     void ResetClickResultExceptForHoverComponent();
     
     UFUNCTION(BlueprintCallable)
+    void ResetClickResultAndOverrideClickCaptured(const bool bClickCaptured);
+    
+    UFUNCTION(BlueprintCallable)
     void ResetClickResult();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

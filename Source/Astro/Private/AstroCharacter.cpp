@@ -15,6 +15,7 @@ AAstroCharacter::AAstroCharacter(const FObjectInitializer& ObjectInitializer) : 
     this->Dying = false;
     this->Walking = false;
     this->SwappingItem = false;
+    this->bIsSelectingPlanet = false;
     this->DrivingActor = NULL;
     this->AttachOwner = NULL;
     this->Jumped = false;
@@ -75,6 +76,7 @@ AAstroCharacter::AAstroCharacter(const FObjectInitializer& ObjectInitializer) : 
     this->bFreeOxygen = false;
     this->bOnHoverboard = false;
     this->OxygenUseMultiplier = 1.00f;
+    this->OxygenUseMultiplierOffset = 0.00f;
     this->FatigueLevel = 1.00f;
     this->OxygenLevel = 0.00f;
     this->Health = 1.00f;
@@ -297,6 +299,9 @@ bool AAstroCharacter::DataLogEntrySeen(const FName dataEntryID) const {
 
 
 
+void AAstroCharacter::AuthoritySetOxygenUseMultiplier(float newMultiplier, bool bApplyStoredOffset) {
+}
+
 void AAstroCharacter::AuthoritySetOnHoverboard(bool bNewOnHoverboard) {
 }
 
@@ -322,6 +327,9 @@ void AAstroCharacter::AuthoritySetCharacterHat(UAstroCharacterHat* Hat, ECharact
 }
 
 void AAstroCharacter::AuthoritySetCharacterCustomization(const FAstroCharacterCustomization& Customization) {
+}
+
+void AAstroCharacter::AuthorityOffsetOxygenUseMultiplier(float multiplierOffset) {
 }
 
 
@@ -359,6 +367,7 @@ void AAstroCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     DOREPLIFETIME(AAstroCharacter, bSimulationStarted);
     DOREPLIFETIME(AAstroCharacter, bFreeOxygen);
     DOREPLIFETIME(AAstroCharacter, bOnHoverboard);
+    DOREPLIFETIME(AAstroCharacter, OxygenUseMultiplier);
     DOREPLIFETIME(AAstroCharacter, FatigueLevel);
     DOREPLIFETIME(AAstroCharacter, OxygenLevel);
     DOREPLIFETIME(AAstroCharacter, Health);

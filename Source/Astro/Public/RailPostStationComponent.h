@@ -36,6 +36,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_StationSettings, meta=(AllowPrivateAccess=true))
     EStationTierState CurrentTierMode;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_StationSettings, meta=(AllowPrivateAccess=true))
+    uint8 breakerActive: 1;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     int32 CurrentInternalConnectionID;
     
@@ -61,6 +64,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     EStationLoadingState GetCurrentLoadMode();
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetCurrentBreakerActive() const;
+    
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthoritySetTierMode(EStationTierState newTierMode);
     
@@ -69,6 +75,9 @@ public:
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthoritySetLoadMode(EStationLoadingState Mode);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthoritySetBreakerActive(bool NewBreakerActive);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AuthorityDispatchStoppedCar(bool bToLeft);

@@ -23,6 +23,7 @@ ASolarBody::ASolarBody(const FObjectInitializer& ObjectInitializer) : Super(Obje
     this->OrbitAngle = 20.00f;
     this->SunExposureModifier = 1.00f;
     this->bAllowsCreativeFlight = false;
+    this->bAllowsSplines = true;
     this->Seed = -1;
     this->bRandomizeSeedForBuild = true;
     this->bRandomizeSeedForPIE = false;

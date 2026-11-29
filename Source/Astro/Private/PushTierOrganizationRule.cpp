@@ -1,8 +1,10 @@
 #include "PushTierOrganizationRule.h"
 
 UPushTierOrganizationRule::UPushTierOrganizationRule() {
-    this->RequestedItemTier = 1;
-    this->bShouldAllowLowerTiers = false;
+    this->RequestedItemTier = 3;
+}
+
+void UPushTierOrganizationRule::AuthoritySetExcludeSlots(const TArray<FSlotReference>& inExcludeSlots) {
 }
 
 

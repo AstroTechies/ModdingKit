@@ -20,6 +20,8 @@
 #include "EClickBehavior.h"
 #include "EEmoteType.h"
 #include "EHandState.h"
+#include "EMegaPrinterDroneAnimMode.h"
+#include "EMegaPrinterDroneAnimState.h"
 #include "EMegastructureType.h"
 #include "EPlanetIdentifier.h"
 #include "ESinkType.h"
@@ -30,6 +32,7 @@
 #include "OnPlanetSelectionEndedDelegate.h"
 #include "PendingInGameItemRewards.h"
 #include "PlayerEmoteSignalDelegate.h"
+#include "ProgressionDroneAnimData.h"
 #include "SelectionWheelOption.h"
 #include "SelectionWheelSignalDelegate.h"
 #include "SignalDelegate.h"
@@ -45,6 +48,8 @@ class AAstroPlanet;
 class ACameraRigActor;
 class ACheatPlinthBase;
 class ACompassActor;
+class AControlPanelButton;
+class AMegaPrinterDrone;
 class AMuseum;
 class AOrbitalPlatform;
 class APhysicalItem;
@@ -69,6 +74,7 @@ class UGameMenuPopoutCameraContext;
 class UItemType;
 class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
+class UMegaPrinterDroneAnimComponent;
 class UMultiTool;
 class UPrimitiveComponent;
 class USceneComponent;
@@ -77,6 +83,7 @@ class UStorageChassisComponent;
 class UStoreMenuCameraContext;
 class UTooltipManager;
 class UVirtualCursor;
+class UWorld;
 
 UCLASS(Blueprintable)
 class ASTRO_API APlayController : public AAstroPlayerController {
@@ -541,6 +548,15 @@ public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void ServerUnpackAnchor(UDeployableAnchorComponent* DeployableAnchorComponent);
     
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerTestCompleteMission(const FName missionId, UWorld* World);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerTestActivateMission(const FName missionId, UWorld* World);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerSyncMegaPrinterDroneAnimStates(UMegaPrinterDroneAnimComponent* droneAnimComponent);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerSpawnResourceNuggetDebug(UClass* ObjClass);
     
@@ -555,6 +571,9 @@ public:
     
     UFUNCTION(BlueprintCallable, Server, Unreliable, WithValidation)
     void ServerSetToolLocation(UControlComponent* ControlComponent, FTransform Transform);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerPressMuseumButton(AMuseum* inMuseumActor, const ESinkType inSinkType, const bool bRelease);
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerPlayerCharacterSelectionLaunch();
@@ -587,6 +606,9 @@ public:
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerHandleAnchorLoadUnload(AWreck* Wreck, const FString& inButtonPressedName);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerForceReleaseButton(AControlPanelButton* inButtonActor);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void ServerEjectOrbitalPlatformAnchor(AWreck* Wreck);
@@ -952,6 +974,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void CloseActionWheel();
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void ClientSyncMegaPrinterDroneAnimStates(UMegaPrinterDroneAnimComponent* droneAnimComponent, const EMegaPrinterDroneAnimMode& AnimMode, const EMegaPrinterDroneAnimState& AnimState, const FProgressionDroneAnimData& ProgressData, AMegaPrinterDrone* dronePrinter);
     
     UFUNCTION(BlueprintCallable, Client, Reliable, WithValidation)
     void ClientSetTimeDilation(float inNewSpeed);

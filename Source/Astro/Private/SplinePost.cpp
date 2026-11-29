@@ -33,7 +33,7 @@ void USplinePost::HandlePowerChanged(const FStreamingPowerNodeVisualizationData&
 void USplinePost::HandlePickedUp(bool isPhysicalMovement) {
 }
 
-void USplinePost::HandleIsAttachedToTerrainChanged() {
+void USplinePost::HandleIsAttachedToTerrainChanged(bool bIsAttachedToTerrain) {
 }
 
 void USplinePost::HandleDroppedDelayed() {

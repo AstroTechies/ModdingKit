@@ -4,6 +4,7 @@
 #include "EPlanetIdentifier.h"
 #include "AstroCheatManager.generated.h"
 
+class AActor;
 class UObject;
 
 UCLASS(Blueprintable, Within=PlayController)
@@ -58,6 +59,9 @@ protected:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void ServerPrinterSimplifyMegastructureRecipe(int32 Mode);
     
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerPrinterFulfillRecipe(const AActor* hitActor);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerPlayOutroCinematic() const;
     
@@ -66,6 +70,9 @@ protected:
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
     void ServerGrantResearchPoints(int32 numResearchPoints) const;
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void ServerFillBiodomesWithSeeds(const FString& seedPath);
     
 public:
     UFUNCTION(BlueprintCallable, Exec)
@@ -143,7 +150,13 @@ public:
     void AstroRemovePlayerSegment(const FString& SegmentId);
     
     UFUNCTION(BlueprintCallable, Exec)
+    void AstroPrintIMTStates(bool logChannelA, bool logChannelB, bool logChannelC, int32 targetPlanet);
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void AstroPrinterSimplifyMegastructureRecipe(int32 Mode);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void AstroPrinterFulfillRecipe();
     
     UFUNCTION(BlueprintCallable, Exec)
     void AstroPlayOutroCinematic() const;
@@ -188,7 +201,16 @@ public:
     void AstroFindActorsWithTag(FName Tag);
     
     UFUNCTION(BlueprintCallable, Exec)
+    void AstroFillBiodomesWithSeeds(const FString& seedPath);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void AstroDisplayMuseumCollectionPerks(bool Display);
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void AstroDebugFakeDeadlockAndCrash();
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void AstroDebugDrawStormStates(bool Display);
     
     UFUNCTION(BlueprintCallable, Exec)
     void AstroDebugDisableMultiplayer();

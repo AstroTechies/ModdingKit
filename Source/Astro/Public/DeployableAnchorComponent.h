@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
+#include "DeformationParamsT2.h"
 #include "PreviewData.h"
 #include "PreviewDisplayComponent.h"
 #include "SlotReference.h"
@@ -24,6 +25,9 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FPackagedItemDeployedEvent OnDeployedItemSpawned;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FDeformationParamsT2 DeformDefaultParams;
+    
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FMegaStructureSet OnMegaStructureSet;
     
@@ -44,9 +48,6 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     USceneComponent* terrainPreviewIndicatorSlotWrapper_DBP;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
-    uint8 bCanDeploy: 1;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
     uint8 bIsPlaced: 1;
@@ -99,6 +100,9 @@ private:
     FVector BuildingPlatformLocation;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FVector MegaStructureOffset;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float MegaStructurePreviewRadius;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -145,6 +149,9 @@ public:
     void SetStoredItemType(const TSubclassOf<UItemType>& inItemType);
     
     UFUNCTION(BlueprintCallable)
+    void SetPositionAnchor(USceneComponent* inComponent);
+    
+    UFUNCTION(BlueprintCallable)
     void SetPlatformSlot(const FSlotReference& NewPlatformSlot);
     
     UFUNCTION(BlueprintCallable)
@@ -167,9 +174,6 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetCanShowPreview(const bool inCanShowPreview);
-    
-    UFUNCTION(BlueprintCallable)
-    void SetCanDeploy(const bool inCanDeploy);
     
 private:
     UFUNCTION(BlueprintCallable)

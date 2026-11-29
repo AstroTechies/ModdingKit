@@ -127,6 +127,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_CurrentSelection, meta=(AllowPrivateAccess=true))
     APhysicalItem* m_currentSelection;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UPrimitiveComponent* m_currentPrimitiveSelection;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     APhysicalItem* PreviousRepSelection;
     
@@ -249,7 +252,7 @@ public:
     
 protected:
     UFUNCTION(BlueprintCallable)
-    void RouteWidgetUseUnhandled(TEnumAsByte<EInputEvent> InputType);
+    void RouteWidgetUseUnhandled(TEnumAsByte<EInputEvent> inputType);
     
     UFUNCTION(BlueprintCallable)
     void RouteInteractionWidgetUseRepeat();
@@ -282,10 +285,13 @@ protected:
     void RouteInteractionCatalogActivated();
     
     UFUNCTION(BlueprintCallable)
+    void RouteFocusedTooltipInteractionEnded(const FName ActionName);
+    
+    UFUNCTION(BlueprintCallable)
     void RouteFocusedTooltipInteractionActivated(FName ActionName);
     
     UFUNCTION(BlueprintCallable)
-    void RouteFocusedTooltipInputUnhandled(TEnumAsByte<EInputEvent> InputType, FName ActionName);
+    void RouteFocusedTooltipInputUnhandled(TEnumAsByte<EInputEvent> inputType, FName ActionName);
     
     UFUNCTION(BlueprintCallable)
     void RouteDrivingUseInteraction();
@@ -294,7 +300,7 @@ protected:
     void RouteDrivingTooltipInteractionActivated(FName ActionName);
     
     UFUNCTION(BlueprintCallable)
-    void RouteDrivingTooltipInputUnhandled(TEnumAsByte<EInputEvent> InputType, FName ActionName);
+    void RouteDrivingTooltipInputUnhandled(TEnumAsByte<EInputEvent> inputType, FName ActionName);
     
 public:
     UFUNCTION(BlueprintCallable)

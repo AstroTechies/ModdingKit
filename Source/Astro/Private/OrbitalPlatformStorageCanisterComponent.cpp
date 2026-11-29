@@ -4,6 +4,7 @@
 UOrbitalPlatformStorageCanisterComponent::UOrbitalPlatformStorageCanisterComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->REP_StoredFuel = 0;
     this->AmountDrained = 0;
+    this->MaxAllowedFuel = 400;
     this->AcceptedItemType = NULL;
 }
 

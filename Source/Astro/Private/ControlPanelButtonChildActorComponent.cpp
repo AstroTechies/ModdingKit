@@ -11,6 +11,9 @@ void UControlPanelButtonChildActorComponent::SpoofButtonPress() {
 void UControlPanelButtonChildActorComponent::SetEnabled(bool Enabled) {
 }
 
+void UControlPanelButtonChildActorComponent::RerouteOnReleased(AControlPanelButton* Actor) {
+}
+
 void UControlPanelButtonChildActorComponent::RerouteOnPressed(AControlPanelButton* Actor) {
 }
 

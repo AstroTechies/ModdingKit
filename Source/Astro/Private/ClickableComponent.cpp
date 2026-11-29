@@ -32,6 +32,7 @@ UClickableComponent::UClickableComponent(const FObjectInitializer& ObjectInitial
     this->UseActionRequriesHold = true;
     this->bUseOverridePivotOffset = false;
     this->bClientCanOverrideAtRuntime = false;
+    this->bCheckFromBounds = false;
     this->SecondaryInteractionTime = 0.33f;
     this->DefaultUseContext = EUseContext::UC_Use;
 }

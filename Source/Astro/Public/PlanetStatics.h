@@ -25,7 +25,7 @@ public:
     UPlanetStatics();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static FVector ToPlanet(AAstroPlanet* Planet, AActor* Actor);
+    static FVector ToPlanet(const AAstroPlanet* Planet, const AActor* Actor);
     
     UFUNCTION(BlueprintCallable)
     static FVector TargetVelocity(FVector Velocity, AActor* Actor, float Time);
@@ -37,31 +37,34 @@ public:
     static void TargetBody(ASolarBody* Body, AActor* Actor, float AccelTime, float TimeToSurface, float MinVelocity, float MaxVelocity, float RotationTorque, float DistanceBuffer);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static FVector SunDirectionRelativeToSolarBody(UObject* WorldContextObject, const ASolarBody* centerBody, const FVector& WorldPosition);
+    static FVector SunDirectionRelativeToSolarBody(const UObject* WorldContextObject, const ASolarBody* centerBody, const FVector& WorldPosition);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static FVector SunDirection(UObject* WorldContextObject, const FVector& WorldPosition);
+    static FVector SunDirection(const UObject* WorldContextObject, const FVector& WorldPosition);
     
     UFUNCTION(BlueprintCallable)
     static void SoftLanding(AAstroPlanet* Planet, AActor* Actor, float AccelTime, float TimeToSurface, float MinVelocity, float MaxVelocity, float RotationTorque, float DistanceBuffer);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static FVector PlanetUpComponent(USceneComponent* Component);
+    static FVector PlanetUpComponent(const USceneComponent* Component);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static FVector PlanetUp(const UObject* WorldContextObject, const FVector& WorldPosition);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static bool PlanetTrace(AActor* Actor, FHitResult& OutHit);
+    static bool PlanetTrace(const AActor* Actor, FHitResult& OutHit);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static bool IsTerrainReadyAtLocation(UObject* WorldContextObject, const FVector& Location);
+    static bool IsTerrainReadyAtLocation(const UObject* WorldContextObject, const FVector& Location, const bool waitForPlacements);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool IsTerrainPhysicsAvailableForActor(const AActor* Actor, uint8 MaxAllowedLOD, bool exemptForNoManifold);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FVector GravityUp(const AActor* Actor);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static ASun* GetSun(UObject* WorldContextObject);
+    static ASun* GetSun(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static ESolarBodyIdentifier GetSolarBodyIdentifier(const AActor* Actor);
@@ -70,37 +73,37 @@ public:
     static ASolarBody* GetSolarBodyByLocation(const UObject* WorldContextObject, FVector Location, bool bDoBoundsCheck, bool bVisitableByPlayerOnly);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static ASolarBody* GetSolarBody(AActor* Actor, bool bBoundsCheck);
+    static ASolarBody* GetSolarBody(const AActor* Actor, bool bBoundsCheck);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static TArray<ASolarBody*> GetSolarBodies(UObject* WorldContextObject);
+    static TArray<ASolarBody*> GetSolarBodies(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static TArray<AAstroPlanet*> GetPlanets(UObject* WorldContextObject);
+    static TArray<AAstroPlanet*> GetPlanets(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static EPlanetIdentifier GetPlanetIdentifier(AActor* Actor);
+    static EPlanetIdentifier GetPlanetIdentifier(const AActor* Actor);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static AAstroPlanet* GetPlanetByLocation(const UObject* WorldContextObject, FVector Position, bool boundsCheck, bool locationIsSolar);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static AAstroPlanet* GetPlanetByID(UObject* WorldContextObject, EPlanetIdentifier ID);
+    static AAstroPlanet* GetPlanetByID(const UObject* WorldContextObject, EPlanetIdentifier ID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static AAstroPlanet* GetPlanet(AActor* Actor, bool bBoundsCheck);
+    static AAstroPlanet* GetPlanet(const AActor* Actor, bool bBoundsCheck);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static EPlanetIdentifier GetOrbitalPlatformAndPlanetIdentifier(AActor* Actor);
+    static EPlanetIdentifier GetOrbitalPlatformAndPlanetIdentifier(const AActor* Actor);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static AOrbitalPlatform* GetOrbitalPlatform(UObject* WorldContextObject);
+    static AOrbitalPlatform* GetOrbitalPlatform(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static AMiniPlanet* GetMiniPlanet(UObject* WorldContextObject);
+    static AMiniPlanet* GetMiniPlanet(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static AGateStation* GetGateStation(UObject* WorldContextObject);
+    static AGateStation* GetGateStation(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static AAstroPlanet* GetClosestPlanet(const AActor* Actor);
@@ -115,13 +118,13 @@ public:
     static void GeneratePlanetGravitySources(UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static FVector FromPlanet(AAstroPlanet* Planet, AActor* Actor);
+    static FVector FromPlanet(const AAstroPlanet* Planet, const AActor* Actor);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static bool EscapedBodyByLocation(ASolarBody* Body, const FVector& Location, float Scale, float Distance, bool locationIsSolar);
+    static bool EscapedBodyByLocation(const ASolarBody* Body, const FVector& Location, float Scale, float Distance, bool locationIsSolar);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static bool EscapedBody(ASolarBody* Body, AActor* Actor, float Scale, float Distance);
+    static bool EscapedBody(const ASolarBody* Body, const AActor* Actor, float Scale, float Distance);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool AreAtmosphericResourcesEqual(const FAtmosphericResource& resourceA, const FAtmosphericResource& resourceB);

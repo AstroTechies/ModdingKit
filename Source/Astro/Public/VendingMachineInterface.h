@@ -15,6 +15,9 @@ class IVendingMachineInterface : public IInterface {
     GENERATED_BODY()
 public:
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+    float GetVendingMachineSpeed() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     TArray<TSubclassOf<APhysicalItem>> GetVendingMachineBlueprints() const;
     
 };

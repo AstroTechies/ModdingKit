@@ -50,11 +50,18 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_OnCurrentStateChanged, meta=(AllowPrivateAccess=true))
     EBiodomeFertiliserState CurrentState;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    EBiodomeFertiliserState PrevEnabledState;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UParticleSystemComponent* FertiliserParticle;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSlotReference ResourcesSlotRef;
+    
+private:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_OnEnableStateChanged, meta=(AllowPrivateAccess=true))
+    uint8 bIsEnabled: 1;
     
 public:
     ABiodomeFertiliser(const FObjectInitializer& ObjectInitializer);
@@ -70,9 +77,16 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetParticleState(bool NewState);
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_OnEnableStateChanged();
+    
 protected:
     UFUNCTION(BlueprintCallable)
     void OnRep_OnCurrentStateChanged();
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AuthorityToggleIsEnabled();
     
     UFUNCTION(BlueprintCallable)
     void AuthorityOnSetResourceInSlot(APhysicalItem* slottedItem);

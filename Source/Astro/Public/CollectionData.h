@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "ECollectionReward.h"
+#include "RequiredItemAlternatives.h"
 #include "Templates/SubclassOf.h"
 #include "CollectionData.generated.h"
 
@@ -12,6 +13,9 @@ struct FCollectionData {
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<TSubclassOf<UItemType>> RequiredItems;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FRequiredItemAlternatives> RequiredItemAlternatives;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     ECollectionReward rewardType;

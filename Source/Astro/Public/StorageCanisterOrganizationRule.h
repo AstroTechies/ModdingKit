@@ -13,6 +13,9 @@ public:
     UStorageCanisterOrganizationRule();
 
     UFUNCTION(BlueprintCallable)
+    void SetWantsDispensedItems(bool wants);
+    
+    UFUNCTION(BlueprintCallable)
     void SetStoredItemTypeWhitelist(TArray<TSubclassOf<UItemType>> itemTypes);
     
     UFUNCTION(BlueprintCallable)
@@ -26,6 +29,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void OnSlottedItemDrainedOrFilled();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetWantsDispensedItems() const;
     
 };
 

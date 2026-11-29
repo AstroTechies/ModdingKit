@@ -36,8 +36,17 @@ void ASnailItem::OnRep_OnSnailIsInteractableChanged() {
 void ASnailItem::OnPlayerEmotePlayed(EEmoteType EmoteType, APlayController* Player) {
 }
 
+void ASnailItem::OnMuseumPowerSatisfactionChanged(const float inPowerSatisfaction) {
+}
+
+void ASnailItem::OnMegastructureNumChanged(int32 inMegastructureNumber, EMegastructureType inMegastructureType) {
+}
+
 
 void ASnailItem::OnEffectRelevanceChanged(bool IsInRelevancy) {
+}
+
+void ASnailItem::OnDonationRewardsChanged(const EDonationReward rewardTypeChanged) {
 }
 
 void ASnailItem::OnChildActorInputActionUse() {

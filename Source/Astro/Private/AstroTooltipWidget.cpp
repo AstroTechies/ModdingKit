@@ -17,6 +17,7 @@ UAstroTooltipWidget::UAstroTooltipWidget() {
 
 
 
+
 bool UAstroTooltipWidget::HasValidInteractionPromptInArray(const TArray<FInteractionPromptEntryData>& InteractionPromptData) {
     return false;
 }

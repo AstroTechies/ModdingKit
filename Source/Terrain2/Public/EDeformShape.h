@@ -5,5 +5,6 @@
 UENUM(BlueprintType)
 enum class EDeformShape : uint8 {
     Sphere,
+    Box,
 };
 

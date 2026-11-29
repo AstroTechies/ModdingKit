@@ -93,6 +93,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     uint8 bHasBeenInitialized: 1;
     
+    UPROPERTY(EditAnywhere, Replicated, SaveGame, meta=(AllowPrivateAccess=true))
+    uint32 NetLookupID;
+    
 public:
     URailPostComponent(const FObjectInitializer& ObjectInitializer);
 
@@ -138,7 +141,7 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable)
-    void HandleIsAttachedToTerrainChanged();
+    void HandleIsAttachedToTerrainChanged(bool bIsAttachedToTerrain);
     
 protected:
     UFUNCTION(BlueprintCallable)

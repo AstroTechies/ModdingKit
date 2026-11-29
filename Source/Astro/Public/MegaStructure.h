@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "EMegastructureType.h"
 #include "OnMegastructureStageChangedDelegate.h"
 #include "PhysicalItem.h"
 #include "Templates/SubclassOf.h"
@@ -29,6 +30,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<TSubclassOf<APhysicalItem>> VendingMachineBlueprints;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float VendingMachineSpeed;
+    
 public:
     AMegaStructure(const FObjectInitializer& ObjectInitializer);
 
@@ -44,6 +48,9 @@ protected:
 public:
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void HandlePostSpawn();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    EMegastructureType GetMegastructureType() const;
     
 
     // Fix for true pure virtual functions not being implemented

@@ -152,6 +152,9 @@ void AAstroMissionsManager::AuthoritySetReclaimableRewardClaimed(AAstroPlayerCon
 void AAstroMissionsManager::AuthorityRaiseMissionEvent(const EAstroMissionObjectiveType ObjectiveType, const TSubclassOf<UItemType> TargetType, const TSubclassOf<UItemType> SecondaryTargetType, const float Count, const EPlanetIdentifier Planet, const FString& CustomTag) {
 }
 
+void AAstroMissionsManager::AuthorityPreRaiseMissionEvent(const EAstroMissionObjectiveType ObjectiveType, const TSubclassOf<UItemType> TargetType, const TSubclassOf<UItemType> SecondaryTargetType, const float Count, const EPlanetIdentifier Planet, const FString& CustomTag) {
+}
+
 void AAstroMissionsManager::AuthorityNotifyKeyItemCreated(FName missionId, APhysicalItem* Item) {
 }
 

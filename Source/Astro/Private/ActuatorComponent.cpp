@@ -19,13 +19,13 @@ UActuatorComponent::UActuatorComponent(const FObjectInitializer& ObjectInitializ
 void UActuatorComponent::OnRerouteNodeEndCursorOver(UPrimitiveComponent* TouchedComponent) {
 }
 
+void UActuatorComponent::OnRep_LightState() {
+}
+
 void UActuatorComponent::OnRep_Connections() {
 }
 
 void UActuatorComponent::MulticastPlayConnectionAudio_Implementation(const FString& AudioEvent, FVector Location, FRotator Rotation) {
-}
-
-void UActuatorComponent::MulticastOnActuate_Implementation(EFullnessActuatorEventType EventType) {
 }
 
 void UActuatorComponent::LocalUseRerouteNode() {
@@ -63,6 +63,7 @@ void UActuatorComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(UActuatorComponent, Connections);
+    DOREPLIFETIME(UActuatorComponent, REP_LightState);
 }
 
 

@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "DeformableInterfaceT2.h"
 #include "DeformationParamsT2.h"
+#include "IsAttachedToTerrainChangedEventDelegate.h"
 #include "IsBuriedChangedEventDelegate.h"
 #include "PhysicsComponent.h"
 #include "SignalDelegate.h"
@@ -22,6 +23,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_Buried, meta=(AllowPrivateAccess=true))
     uint8 Buried: 1;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    uint8 bIsAttachedToTerrain: 1;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal OnSetBuryPhysics;
     
@@ -29,7 +33,13 @@ public:
     FSignal OnSetWorldPhysics;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FSignal OnForceUnburyItem;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FIsBuriedChangedEvent OnIsBuriedChanged;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FIsAttachedToTerrainChangedEvent OnIsAttachedToTerrainChanged;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName OverrideWorldPhysicsProfile;
@@ -49,6 +59,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetIsBuried(bool NewIsBuried);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetIsAttachedToTerrain(const bool NewBIsAttachedToTerrain);
     
     UFUNCTION(BlueprintCallable)
     void SetBuryPhysics();

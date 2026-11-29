@@ -9,6 +9,7 @@
 #include "AstroCustomGameSettings.h"
 #include "AstroCustomGameState.h"
 #include "AstroCustomGlitchWalkerSettings.h"
+#include "AstroCustomMegastructureSettings.h"
 #include "AstroCustomMultiToolSettings.h"
 #include "AstroCustomOxygenSettings.h"
 #include "AstroCustomPowerSettings.h"
@@ -154,6 +155,15 @@ public:
     void SortCacheByMetaData(FAstroCustomGameConfigurationCache& cache);
     
     UFUNCTION(BlueprintCallable)
+    void SetVendingMachineRecipeCostScalar(float recipeCostMultiplier);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetVendingMachinePrintSpeed(float PrintSpeed);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetVendingMachineMaxIngredientTypes(int32 maxIngredientTypes);
+    
+    UFUNCTION(BlueprintCallable)
     void SetStartingUtilitySlotItem(EAstroStartingSlotItem Item, int32 SlotIndex);
     
     UFUNCTION(BlueprintCallable)
@@ -190,10 +200,43 @@ public:
     void SetOxygenSettings(const FAstroCustomOxygenSettings& newSettings);
     
     UFUNCTION(BlueprintCallable)
+    void SetOrbitalPlatformTFPMaxChainLength(int32 maxChainLength);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetOrbitalPlatformGravity(float Gravity);
+    
+    UFUNCTION(BlueprintCallable)
     void SetNoStartingShelter(bool NoStartingShelter);
     
     UFUNCTION(BlueprintCallable)
+    void SetMuseumSeedMilestoneGoal(int32 milestoneIndex, int64 Goal);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMuseumResourceMilestoneGoal(int32 milestoneIndex, int64 Goal);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMuseumPowerMilestoneGoal(int32 milestoneIndex, int64 Goal);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMuseumByteMilestoneGoal(int32 milestoneIndex, int64 Goal);
+    
+    UFUNCTION(BlueprintCallable)
     void SetMultiToolSettings(const FAstroCustomMultiToolSettings& newSettings);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMegastrucutureSettings(const FAstroCustomMegastructureSettings& newSettings);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMegaPrinterRecipeCostScalar(float recipeCostMultiplier);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMegaPrinterPrintSpeed(float PrintSpeed);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetMegaPrinterMaxIngredientTypes(int32 maxIngredientTypes);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetLogisticsComplexInfiniteFuel(bool bInfiniteFuel);
     
     UFUNCTION(BlueprintCallable)
     void SetIsCustomGame(bool customGameState);
@@ -203,6 +246,15 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetCustomGameName(const FString& newCustomGameName);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetBiodomeTimeToWilt(int32 timeToWilt);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetBiodomeTimeToDie(int32 timeToDie);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetBiodomeGrowthRate(float growthRate);
     
 //    UFUNCTION(BlueprintCallable)
 //    FAstroCGMLibraryConfigEntryMetaData SaveConfigLocallyFromGameState();

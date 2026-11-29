@@ -17,12 +17,12 @@ ASolarControlRoom::ASolarControlRoom(const FObjectInitializer& ObjectInitializer
     this->ClickableComponent = CreateDefaultSubobject<UClickableComponent>(TEXT("clickable"));
     this->TooltipComponent = CreateDefaultSubobject<UTooltipComponent>(TEXT("ToolTip"));
     this->ClickCollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("ClickCollisionSphere"));
-    this->ProxyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ProxyMesh"));
+    this->proxyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("proxyMesh"));
     this->ProxyRoot = CreateDefaultSubobject<USceneComponent>(TEXT("ProxyRoot"));
     this->ProxyMeshScale = 10.00f;
-    this->ClickCollisionSphere->SetupAttachment(ProxyMesh);
-    this->ProxyMesh->SetupAttachment(ProxyRoot);
+    this->ClickCollisionSphere->SetupAttachment(proxyMesh);
     this->ProxyRoot->SetupAttachment(RootComponent);
+    this->proxyMesh->SetupAttachment(ProxyRoot);
 }
 
 void ASolarControlRoom::UnlockSolarControlRoom() {

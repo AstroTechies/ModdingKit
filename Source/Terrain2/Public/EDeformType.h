@@ -16,6 +16,7 @@ enum class EDeformType : uint8 {
     TrueFlatStamp,
     PlatformSurface,
     RevertModifications,
+    ClearDecorators,
     Count,
 };
 

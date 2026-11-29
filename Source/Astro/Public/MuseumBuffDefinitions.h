@@ -14,7 +14,7 @@ public:
     float BackpackOxygenCapacityMultiplier;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float BackpackPowerCapacityMultiplier;
+    float SnailTimeMultiplier;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float DrillSpeedMultiplier;

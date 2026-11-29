@@ -68,6 +68,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintCosmetic, BlueprintPure)
     static float GetAnimationDuration(const UWidgetAnimation* InAnimation);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 EnforceTextAsNumberClampAdjacent(const FText& currText, const TArray<int32>& prevValues, const int32 Index, const int32 MinValue, const int32 MaxValue, FText& OutText);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 EnforceTextAsNumber(const FText& currText, const int32 prevValue, const int32 MinValue, const int32 MaxValue, FText& OutText);
+    
     UFUNCTION(BlueprintCallable)
     static void DisplayPopupBadgeForItemPing(AActor* OwningActor, TSubclassOf<UItemType> ItemType);
     

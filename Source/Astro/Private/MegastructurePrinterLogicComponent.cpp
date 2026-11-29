@@ -6,7 +6,12 @@ UMegastructurePrinterLogicComponent::UMegastructurePrinterLogicComponent(const F
     this->REP_MegastructureItemType = NULL;
     this->REP_PrintedMegastructure = NULL;
     this->REP_bIsMegastructureProductionModeEnabled = false;
+    this->REP_bUseOldOrientation = false;
     this->MegastructureItemTypeCDO = NULL;
+    this->CustomGameManager = NULL;
+}
+
+void UMegastructurePrinterLogicComponent::SetResourceSlotsUnclickable(bool bUnclickable) {
 }
 
 void UMegastructurePrinterLogicComponent::OnSlotEvent(APhysicalItem* inItem) {
@@ -37,6 +42,10 @@ TArray<int32> UMegastructurePrinterLogicComponent::GetTotalItemAmounts() {
     return TArray<int32>();
 }
 
+FString UMegastructurePrinterLogicComponent::GetDebugString() const {
+    return TEXT("");
+}
+
 TArray<int32> UMegastructurePrinterLogicComponent::GetConsumedItemAmounts() {
     return TArray<int32>();
 }
@@ -63,6 +72,7 @@ void UMegastructurePrinterLogicComponent::GetLifetimeReplicatedProps(TArray<FLif
     DOREPLIFETIME(UMegastructurePrinterLogicComponent, REP_MegastructurePrinterState);
     DOREPLIFETIME(UMegastructurePrinterLogicComponent, REP_PrintedMegastructure);
     DOREPLIFETIME(UMegastructurePrinterLogicComponent, REP_bIsMegastructureProductionModeEnabled);
+    DOREPLIFETIME(UMegastructurePrinterLogicComponent, REP_bUseOldOrientation);
 }
 
 

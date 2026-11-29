@@ -4,6 +4,7 @@
 #include "PowerComponent.h"
 
 ABiodome::ABiodome(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->BiodomePlantSlotsCount = 0;
     this->SeedSectionSpline = CreateDefaultSubobject<USplineComponent>(TEXT("SplineComponent"));
     this->PowerComponent = CreateDefaultSubobject<UPowerComponent>(TEXT("PowerComponent"));
     this->LitThreshold = 0.20f;
@@ -42,6 +43,9 @@ void ABiodome::OnPlantSpawnedInBiodome(FSlotReference Slot, UBiodomePlantCompone
 void ABiodome::OnPlantHarvested(UBiodomePlantComponent* plant, TArray<APhysicalItem*> Resources) {
 }
 
+void ABiodome::OnPlantDied(const FSlotReference& SlotRef) {
+}
+
 void ABiodome::OnItemUnemplacedInSlot(APhysicalItem* Item) {
 }
 
@@ -61,7 +65,10 @@ void ABiodome::OnItemEmplacedInSlot(APhysicalItem* Item) {
 void ABiodome::AuthoritySetGrowBonusToBiodome(bool IsActive) {
 }
 
-void ABiodome::AddSlotToBiodomeSection(int32 SectionIndex, FSlotReference Slot, USceneComponent* SectionMidpoint, UPrimitiveComponent* canopyCollision) {
+void ABiodome::AssignCanopyToBiodomeSection(USceneComponent* SectionMidpoint, UPrimitiveComponent* canopyCollision) {
+}
+
+void ABiodome::AddSlotToBiodomeSection(int32 SectionIndex, FSlotReference Slot, USceneComponent* SectionMidpoint) {
 }
 
 void ABiodome::AddExtensionToBiodomeSections(FBiodomeSection& sectionToAdd) {
@@ -70,6 +77,7 @@ void ABiodome::AddExtensionToBiodomeSections(FBiodomeSection& sectionToAdd) {
 void ABiodome::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
+    DOREPLIFETIME(ABiodome, AlivePlants);
     DOREPLIFETIME(ABiodome, BiodomeSections);
     DOREPLIFETIME(ABiodome, bIsLit);
     DOREPLIFETIME(ABiodome, bIsGrowBonusActive);

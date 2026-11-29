@@ -49,8 +49,8 @@ APhysicalItem::APhysicalItem(const FObjectInitializer& ObjectInitializer) : Supe
     this->AlwaysMovePhysical = false;
     this->ItemWorldScale = 1.00f;
     this->SlotScale = 1.00f;
-    this->IndicatorScale = 1.00f;
     this->bDestroyWhenDrained = false;
+    this->bCanForceUnbury = true;
     this->PrintSpeedOverride = 0.00f;
     this->MostRecentNetOwner = NULL;
     this->IsUnslottable = false;
@@ -128,6 +128,9 @@ bool APhysicalItem::ServerMove_Validate(FVector_NetQuantize100 clientLoc, float 
     return true;
 }
 
+void APhysicalItem::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy) {
+}
+
 
 FTransform APhysicalItem::PlacementTransform_Implementation(const FHitResult& Hit) {
     return FTransform{};
@@ -175,6 +178,9 @@ bool APhysicalItem::IsFakeTerrainObject_Implementation() {
 void APhysicalItem::HandleIsBuriedChanged(UTerrainPhysicsComponent* terrainComp) {
 }
 
+void APhysicalItem::HandleForceUnburyItem() {
+}
+
 int32 APhysicalItem::GetSubSlotIndex() const {
     return 0;
 }
@@ -202,6 +208,10 @@ APhysicalItem* APhysicalItem::GetPickupItemDefault() {
 
 EPhysicalItemMotionState APhysicalItem::GetMotionState() const {
     return EPhysicalItemMotionState::Simulating;
+}
+
+UPrimitiveComponent* APhysicalItem::GetMeshComponent_Implementation() const {
+    return NULL;
 }
 
 TSubclassOf<UItemType> APhysicalItem::GetLiteralItemTypeClass() const {
@@ -232,6 +242,10 @@ UItemType* APhysicalItem::GetFunctionalItemTypeCDO() const {
     return NULL;
 }
 
+FString APhysicalItem::GetDebugString() const {
+    return TEXT("");
+}
+
 UChildSlotComponent* APhysicalItem::GetBodySlotLegacy_Implementation() const {
     return NULL;
 }
@@ -246,6 +260,10 @@ FTransform APhysicalItem::GetBaseLocation() {
 
 
 void APhysicalItem::DropInWorld(UPrimitiveComponent* Component, bool NewTerrainComponent, const FVector& Point, const FVector& Normal) {
+}
+
+FString APhysicalItem::DebugStringBlueprint_Implementation() const {
+    return TEXT("");
 }
 
 bool APhysicalItem::CanNeverBeSlotted() const {

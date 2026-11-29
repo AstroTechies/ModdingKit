@@ -37,7 +37,7 @@ private:
     
 public:
     UFUNCTION(BlueprintCallable)
-    void AddButton(UButtonComponent* Button, TEnumAsByte<EButtonInput> InputType);
+    void AddButton(UButtonComponent* Button, TEnumAsByte<EButtonInput> inputType);
     
 };
 

@@ -6,6 +6,7 @@
 #include "Templates/SubclassOf.h"
 #include "MegaStructureDeconstructor.generated.h"
 
+class AActor;
 class UItemList;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
@@ -53,10 +54,10 @@ private:
     TArray<UMaterialInstanceDynamic*> DeconstructionMaterials;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_DeconstructableItems, meta=(AllowPrivateAccess=true))
-    TArray<APhysicalItem*> DeconstructableItems;
+    TArray<AActor*> DeconstructableActors;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<APhysicalItem*> DeconstrucableSlottedItems;
+    TArray<APhysicalItem*> DeconstructableSlottedItems;
     
 public:
     AMegaStructureDeconstructor(const FObjectInitializer& ObjectInitializer);

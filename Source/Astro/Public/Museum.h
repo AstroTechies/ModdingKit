@@ -3,8 +3,10 @@
 #include "UObject/NoExportTypes.h"
 #include "ESinkType.h"
 #include "MegaStructure.h"
+#include "OnButtonPressDelegate.h"
 #include "OnMilestoneAchievedDelegate.h"
 #include "OnMilestoneRewardClaimedDelegate.h"
+#include "OnPowerSatisfactionChangedDelegate.h"
 #include "SignalDelegate.h"
 #include "SlotReference.h"
 #include "Templates/SubclassOf.h"
@@ -19,6 +21,9 @@ UCLASS(Blueprintable)
 class AMuseum : public AMegaStructure {
     GENERATED_BODY()
 public:
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPowerSatisfactionChanged OnPowerSatisfactionChanged;
+    
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_ClaimableResourceMilestones, meta=(AllowPrivateAccess=true))
     TArray<uint8> ClaimableResourceMilestones;
@@ -127,6 +132,9 @@ private:
     FSignal OnByteConsumptionChanged;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnButtonPress OnButtonPress;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSignal TotalPowerSunkChanged;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -169,6 +177,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SendEventToServerToClearButton();
+    
+    UFUNCTION(BlueprintCallable)
+    void PressButton(const ESinkType inSinkType, const bool bRelease);
     
     UFUNCTION(BlueprintCallable)
     void PresentToastNotificationForMilestone(const FText inTitle);
@@ -247,6 +258,9 @@ public:
     int64 GetTotalByteConsumption() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetPowerSatisfaction() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetPowerRequiredForBuffs() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -267,8 +281,8 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     uint8 GetNextByteMilestone() const;
     
-    UFUNCTION(BlueprintCallable)
-    UMuseumSinkMilestones* GetMilestoneData(const ESinkType inSinkType);
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UMuseumSinkMilestones* GetMilestoneData(const ESinkType inSinkType) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetByteConsumption() const;

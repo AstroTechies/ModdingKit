@@ -8,7 +8,6 @@ AWreck::AWreck(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitia
     this->bIsInPlanetSelection = false;
     this->bIsOPSpawned = false;
     this->bIsOPComplete = false;
-    this->OPPlanetId = EPlanetIdentifier::None;
 }
 
 void AWreck::SetPlanetSelection(const bool Enable) {
@@ -32,9 +31,6 @@ void AWreck::SetAnchorRestockableState(const FString& AnchorName, const bool isR
 void AWreck::OnSolarBodyClick(ASolarBody* SolarBody) {
 }
 
-void AWreck::OnRep_OPPlanetIdChanged() {
-}
-
 void AWreck::OnRep_DestinationLandingPadChanged() const {
 }
 
@@ -42,6 +38,9 @@ void AWreck::OnRep_ButtonNamePressed() const {
 }
 
 void AWreck::OnOPSpawned() {
+}
+
+void AWreck::MulticastHandleOrbitalPlatformSpawn_Internal_Implementation(EPlanetIdentifier planetID) {
 }
 
 void AWreck::LaunchAnchor(APhysicalItem* inDestinationLandingPad) {
@@ -81,7 +80,6 @@ void AWreck::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimePr
     DOREPLIFETIME(AWreck, bIsOPSpawned);
     DOREPLIFETIME(AWreck, bIsOPComplete);
     DOREPLIFETIME(AWreck, TargetOPSpawnPlanetActor);
-    DOREPLIFETIME(AWreck, OPPlanetId);
 }
 
 

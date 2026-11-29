@@ -24,5 +24,11 @@ enum class EAstroGameMenuTutorialSlideDeckKey : uint8 {
     GW_Tutorial,
     MegaTech_Upsell,
     MegaTech_Tutorial,
+    DLS,
+    IMT,
+    Biodome,
+    Museum,
+    OrbitalPlatform,
+    MegastructuresOverview,
 };
 

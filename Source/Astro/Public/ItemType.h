@@ -13,6 +13,7 @@ class AActor;
 class UItemCatalogData;
 class UItemType;
 class UMegastructureRecipe;
+class UObject;
 class UResearchSubjectDefinition;
 class UStaticMesh;
 class UTexture;
@@ -145,6 +146,9 @@ public:
     
     UItemType();
 
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    FRecipe GetVendingMachineRecipe(UObject* WorldContextObject) const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UMegastructureRecipe* GetMegastructureRecipe() const;
     

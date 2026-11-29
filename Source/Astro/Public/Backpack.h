@@ -5,6 +5,7 @@
 #include "BackpackOxygenTankOverride.h"
 #include "BackpackOxygenTankProperties.h"
 #include "EDonationReward.h"
+#include "EMegastructureType.h"
 #include "SlotReference.h"
 #include "Templates/SubclassOf.h"
 #include "Backpack.generated.h"
@@ -120,6 +121,9 @@ protected:
     void OnMuseumPowerSatisfactionChanged(const float inPowerSatisfaction);
     
 private:
+    UFUNCTION(BlueprintCallable)
+    void OnMegastructureNumChanged(int32 inMegastructureNumber, EMegastructureType inMegastructureType);
+    
     UFUNCTION(BlueprintCallable)
     void OnLeftAuxReleased();
     

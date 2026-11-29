@@ -12,6 +12,7 @@ AAstroPlayerController::AAstroPlayerController(const FObjectInitializer& ObjectI
     this->ControlledVehicle = NULL;
     this->PersistentLocalData = NULL;
     this->HasGlitchwalkersEntitlement = false;
+    this->HasMegatechEntitlement = false;
     this->MotionBlurQuality = 4;
     this->CurrentDebugMenu = NULL;
 }
@@ -163,6 +164,9 @@ bool AAstroPlayerController::ServerRequestTerrainCorrection_Validate(UVoxelVolum
     return true;
 }
 
+void AAstroPlayerController::ServerRequestSyncRailConnections_Implementation() {
+}
+
 void AAstroPlayerController::ServerRequestOrbitalPlatformSeed_Implementation() {
 }
 
@@ -181,10 +185,16 @@ bool AAstroPlayerController::ServerRemote_Validate(const FString& consoleCommand
     return true;
 }
 
+void AAstroPlayerController::ServerRelease_Implementation(UPrimitiveComponent* Primitive) {
+}
+
 void AAstroPlayerController::ServerRedeemPlayerTicket_Implementation(const FString& Ticket) {
 }
 bool AAstroPlayerController::ServerRedeemPlayerTicket_Validate(const FString& Ticket) {
     return true;
+}
+
+void AAstroPlayerController::ServerReclaimActors_Implementation(const TArray<TSubclassOf<AActor>>& ActorClasses, const USlotsComponent* SlotsComponent, const FVector& fallbackSpawnPoint) {
 }
 
 void AAstroPlayerController::ServerPointItem_Implementation(TSubclassOf<UItemType> ItemType, TSubclassOf<UControlSymbol> PingSymbol, const FVector& Location, const FVector_NetQuantizeNormal& Normal) {
@@ -257,6 +267,9 @@ void AAstroPlayerController::ServerDoControlSystemInput_Implementation(FVector_N
 }
 bool AAstroPlayerController::ServerDoControlSystemInput_Validate(FVector_NetQuantize10 Input, FVector_NetQuantizeNormal cameraForward) {
     return true;
+}
+
+void AAstroPlayerController::ServerCustomOnInputAction_Implementation(AActor* Actor, FName Action, EInputEvent KeyEvent, EUseType useType) {
 }
 
 void AAstroPlayerController::ServerCreateProxySessionResult_Implementation(FGuid sessionGUID, bool success) {
@@ -861,6 +874,7 @@ void AAstroPlayerController::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
     DOREPLIFETIME(AAstroPlayerController, AchievementReplicationData);
     DOREPLIFETIME(AAstroPlayerController, ControlledVehicle);
     DOREPLIFETIME(AAstroPlayerController, HasGlitchwalkersEntitlement);
+    DOREPLIFETIME(AAstroPlayerController, HasMegatechEntitlement);
     DOREPLIFETIME(AAstroPlayerController, PendingSelectionActor);
 }
 

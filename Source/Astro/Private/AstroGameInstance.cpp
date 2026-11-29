@@ -6,6 +6,7 @@ UAstroGameInstance::UAstroGameInstance() {
     this->SanitizeNonPersistentPlacements = false;
     this->SanitizeInactiveLTEPlacements = false;
     this->SanitizeCompletedMissionPlacements = false;
+    this->SanitizePartialNuggets = false;
     this->LoadingMenuAfterKickedFromSession = false;
 //    this->PlayFabTxnManager = NULL;
     this->ActiveLoadingScreen = NULL;
@@ -13,6 +14,9 @@ UAstroGameInstance::UAstroGameInstance() {
     this->ActiveConfirmChangeUsersPopup = NULL;
     this->ActiveReconnectControllerPopup = NULL;
 //    this->DlcManager = NULL;
+}
+
+void UAstroGameInstance::SetSanitizePartialNuggets(bool Sanitize) {
 }
 
 void UAstroGameInstance::SetSanitizeNonPersistentPlacements(bool Sanitize) {
@@ -148,6 +152,10 @@ void UAstroGameInstance::HandleCultureChanged() {
 //FAstroPlayFabTitleData UAstroGameInstance::GetTitleData() {
 //    return FAstroPlayFabTitleData{};
 //}
+
+bool UAstroGameInstance::GetSanitizePartialNuggets() const {
+    return false;
+}
 
 bool UAstroGameInstance::GetSanitizeNonPersistentPlacements() const {
     return false;

@@ -4,7 +4,9 @@
 #include "Engine/EngineTypes.h"
 #include "InputCoreTypes.h"
 #include "ECrackableActorNetworkingPolicy.h"
+#include "EDonationReward.h"
 #include "EEmoteType.h"
+#include "EMegastructureType.h"
 #include "ESnailBehaviorTriggerType.h"
 #include "ESnailFoodType.h"
 #include "OnSnailFedChangedDelegate.h"
@@ -130,6 +132,14 @@ private:
     void OnPlayerEmotePlayed(EEmoteType EmoteType, APlayController* Player);
     
 protected:
+    UFUNCTION(BlueprintCallable)
+    void OnMuseumPowerSatisfactionChanged(const float inPowerSatisfaction);
+    
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnMegastructureNumChanged(int32 inMegastructureNumber, EMegastructureType inMegastructureType);
+    
+protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void OnItemPlacedInFoodSlot(APhysicalItem* Item);
     
@@ -137,6 +147,11 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnEffectRelevanceChanged(bool IsInRelevancy);
     
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDonationRewardsChanged(const EDonationReward rewardTypeChanged);
+    
+private:
     UFUNCTION(BlueprintCallable)
     void OnChildActorInputActionUse();
     

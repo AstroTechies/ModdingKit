@@ -22,6 +22,12 @@ ABiodomePlanter::ABiodomePlanter(const FObjectInitializer& ObjectInitializer) : 
     this->ClientSeedMesh->SetupAttachment(RootComponent);
 }
 
+void ABiodomePlanter::SetOutputSlotRef(const FSlotReference& SlotRef) {
+}
+
+void ABiodomePlanter::SetInputSlotRef(const FSlotReference& SlotRef) {
+}
+
 
 void ABiodomePlanter::OnSeedSetInTargetSeedSlot(APhysicalItem* Item) {
 }

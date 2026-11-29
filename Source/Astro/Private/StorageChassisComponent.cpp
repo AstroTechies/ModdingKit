@@ -69,6 +69,12 @@ int32 UStorageChassisComponent::ChangeDeformationDeltaInConnectedSlotNetwork(int
 void UStorageChassisComponent::CalculateItemReservesInConnectedSlotNetwork(TSubclassOf<UItemType> ItemType, int32& outCurrentStoredItemAmount, int32& outMaxStorageSize) {
 }
 
+void UStorageChassisComponent::AuthoritySetOverrideParent(UStorageChassisComponent* NewOverrideParentStorage) {
+}
+
+void UStorageChassisComponent::AuthoritySetCanNest(bool canNest) {
+}
+
 bool UStorageChassisComponent::AuthorityPlaceItemInLocalStorage(APhysicalItem* Item) {
     return false;
 }

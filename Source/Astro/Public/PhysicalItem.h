@@ -26,6 +26,7 @@
 class APawn;
 class APhysicalItem;
 class UActorEntityLinkComponent;
+class UAstroSaveCustomArchiveProxy;
 class UChildSlotComponent;
 class UClickableComponent;
 class UItemComponent;
@@ -101,9 +102,6 @@ public:
     
     UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnReplicationDataChanged OnReplicationDataChanged;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnIsAttachedToTerrainChanged;
     
     UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     // ItemComponent
@@ -220,10 +218,10 @@ public:
     float SlotScale;
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float IndicatorScale;
+    uint8 bDestroyWhenDrained: 1;
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bDestroyWhenDrained: 1;
+    uint8 bCanForceUnbury: 1;
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float PrintSpeedOverride;
@@ -324,6 +322,9 @@ private:
     void ServerMove(FVector_NetQuantize100 clientLoc, float Scale, uint32 clientRot, uint8 clientRoll);
     
 public:
+    UFUNCTION(BlueprintCallable)
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
+    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void ReleasedFromSlot(bool FromTool, bool NewOwner);
     
@@ -379,6 +380,9 @@ private:
     void HandleIsBuriedChanged(UTerrainPhysicsComponent* terrainComp);
     
 public:
+    UFUNCTION(BlueprintCallable)
+    void HandleForceUnburyItem();
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetSubSlotIndex() const;
     
@@ -401,6 +405,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     EPhysicalItemMotionState GetMotionState() const;
     
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
+    UPrimitiveComponent* GetMeshComponent() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TSubclassOf<UItemType> GetLiteralItemTypeClass() const;
     
@@ -422,6 +429,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UItemType* GetFunctionalItemTypeCDO() const;
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FString GetDebugString() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     UChildSlotComponent* GetBodySlotLegacy() const;
     
@@ -436,6 +446,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void DropInWorld(UPrimitiveComponent* Component, bool NewTerrainComponent, const FVector& Point, const FVector& Normal);
+    
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+    FString DebugStringBlueprint() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanNeverBeSlotted() const;
