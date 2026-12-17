@@ -2,24 +2,17 @@
 #include "Net/UnrealNetwork.h"
 
 UActorAttachmentsComponent::UActorAttachmentsComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->bReplicates = true;
     this->MaxAttachedPlayerCount = 0;
     this->UsePlanetCameraUp = false;
     this->AllowFreeCam = false;
-    this->DisableViewTargetChangeOnExit = false;
-    this->EntryInterpolationTime = 1.25f;
-    this->EntryInterpolationEaseOutExponent = 3.00f;
-    this->ExitInterpolationTime = 0.75f;
-    this->ExitInterpolationEaseOutExponent = 3.00f;
+    this->LerpRate = 3.00f;
+    this->ExitLerpRate = 8.00f;
     this->DetachGroundedTrace = 0.00f;
     this->CanEnter = true;
-    this->ExitSuppressionCount = 0;
 }
 
-AAstroPlayerController* UActorAttachmentsComponent::TryGetFirstAttachedPlayer(bool bIgnoreExiting) {
-    return NULL;
-}
-
-bool UActorAttachmentsComponent::TogglePlayerAttachedStorage(APlayerController* Controller, UStorageChassisComponent* storage, bool& Toggled, bool bImmediate, bool bForce) {
+bool UActorAttachmentsComponent::TogglePlayerAttachedStorage(APlayerController* Controller, UStorageChassisComponent* storage, bool& Toggled) {
     return false;
 }
 
@@ -27,26 +20,14 @@ bool UActorAttachmentsComponent::ToggleClickPlayerAttached(bool& Toggled) {
     return false;
 }
 
-bool UActorAttachmentsComponent::ToggleAttached(AActor* Actor, bool& Toggled, bool setViewTarget, bool bImmediate) {
+bool UActorAttachmentsComponent::ToggleAttached(AActor* Actor, bool& Toggled, bool setViewTarget) {
     return false;
 }
 
-void UActorAttachmentsComponent::SetupAttachedViewTargetsDelayed() {
-}
-
-void UActorAttachmentsComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy) {
-}
-
-void UActorAttachmentsComponent::PushExitSuppression() {
-}
-
-void UActorAttachmentsComponent::PopExitSuppression() {
+void UActorAttachmentsComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy) {
 }
 
 void UActorAttachmentsComponent::OnRep_Attachments() {
-}
-
-void UActorAttachmentsComponent::OnAttachedActorDestroyed(AActor* DestroyedActor) {
 }
 
 bool UActorAttachmentsComponent::HasPlayer() {
@@ -65,10 +46,6 @@ bool UActorAttachmentsComponent::HasActor(AActor* Actor, int32& outIndex) {
     return false;
 }
 
-AActor* UActorAttachmentsComponent::GetFirstAttachedActor(bool bIgnoreExiting) {
-    return NULL;
-}
-
 FTransform UActorAttachmentsComponent::GetDetachTransform(int32 I) const {
     return FTransform{};
 }
@@ -80,11 +57,7 @@ FTransform UActorAttachmentsComponent::GetAttachTransform(int32 I) const {
 void UActorAttachmentsComponent::FinishExiting(int32 I) {
 }
 
-void UActorAttachmentsComponent::DetachAll(bool bImmediate) {
-}
-
-bool UActorAttachmentsComponent::CanExit() const {
-    return false;
+void UActorAttachmentsComponent::DetachAll() {
 }
 
 TArray<APlayController*> UActorAttachmentsComponent::AttachedArrayPlayers(const TArray<UActorAttachmentsComponent*>& Attachments) {

@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "Chaos/ChaosEngineInterface.h"
 #include "ReplicatedAugmentState.generated.h"
 
 USTRUCT(BlueprintType)
@@ -24,19 +23,7 @@ public:
     bool AugmentedFixedAlignment;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    float AugmentedHardnessTier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FLinearColor AugmentedTerrainColor;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    float AugmentedTerrainHardness;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    TEnumAsByte<EPhysicalSurface> AugmentedTerrainSurfaceType;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    bool RevertModifications;
     
     ASTRO_API FReplicatedAugmentState();
 };

@@ -2,8 +2,8 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
+#include "UObject/NoExportTypes.h"
 #include "GameFramework/Actor.h"
-#include "SolarBodyRelativeTransforms.h"
 #include "DayNight.generated.h"
 
 class ASolarBody;
@@ -14,11 +14,26 @@ UCLASS(Blueprintable)
 class ASTRO_API ADayNight : public AActor {
     GENERATED_BODY()
 public:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor SpaceAmbientColor;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    USkyLightComponent* SkyLight;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float SpaceAmbientIntensity;
+    FLinearColor SkyColor;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SkyIntensity;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FLinearColor AmbientColor;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float AmbientIntensity;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FColor SunColor;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SunIntensity;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float SolarSystemSpeed;
@@ -29,25 +44,12 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float ServerCorrectionTime;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor SpaceFakeBounce;
-    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    ASolarBody* LockLocalBody;
-    
-protected:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    TArray<ASolarBody*> solarBodies;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    TMap<ASolarBody*, FSolarBodyRelativeTransforms> SolarBodyReleativeTransforms;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    USkyLightComponent* SkyLight;
+    TArray<ASolarBody*> SolarBodies;
     
 private:
-    UPROPERTY(EditAnywhere, Replicated, SaveGame, Transient, meta=(AllowPrivateAccess=true))
-    double ServerTimeStamp;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, SaveGame, Transient, meta=(AllowPrivateAccess=true))
+    float ServerTimeStamp;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, Transient, meta=(AllowPrivateAccess=true))
     FTransform InitialTransform;
@@ -62,7 +64,7 @@ public:
 
 protected:
     UFUNCTION(BlueprintCallable)
-    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy);
     
 };
 

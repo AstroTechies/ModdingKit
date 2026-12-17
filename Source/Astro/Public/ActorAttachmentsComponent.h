@@ -3,16 +3,13 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
-#include "AttachEnterExitSignalDelegate.h"
-#include "AttachedActorSignalDelegate.h"
+//#include "AttachEnterExitSignalDelegate.h"
 #include "AttachmentDefinition.h"
 #include "AttachmentState.h"
-#include "PerformAuxActionSignalDelegate.h"
 #include "SetLandedDelegateDelegate.h"
 #include "ActorAttachmentsComponent.generated.h"
 
 class AActor;
-class AAstroPlayerController;
 class APlayController;
 class APlayerController;
 class UActorAttachmentsComponent;
@@ -34,19 +31,10 @@ public:
     bool AllowFreeCam;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool DisableViewTargetChangeOnExit;
+    float LerpRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float EntryInterpolationTime;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float EntryInterpolationEaseOutExponent;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float ExitInterpolationTime;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float ExitInterpolationEaseOutExponent;
+    float ExitLerpRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float DetachGroundedTrace;
@@ -57,14 +45,8 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSetLandedDelegate OnSetLanded;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FAttachEnterExitSignal OnEnterExit;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FAttachedActorSignal OnActorCompletedEntry;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FAttachedActorSignal OnActorCompletedExit;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FAttachEnterExitSignal OnEnterExit;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FAttachmentDefinition> AttachmentDefinitions;
@@ -75,52 +57,26 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FAttachmentState> OldAttachments;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FPerformAuxActionSignal OnPerformAux1Action;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FPerformAuxActionSignal OnPerformAux2Action;
-    
-protected:
-    UPROPERTY(EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    uint32 ExitSuppressionCount;
-    
-public:
     UActorAttachmentsComponent(const FObjectInitializer& ObjectInitializer);
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
     UFUNCTION(BlueprintCallable)
-    AAstroPlayerController* TryGetFirstAttachedPlayer(bool bIgnoreExiting);
-    
-    UFUNCTION(BlueprintCallable)
-    static bool TogglePlayerAttachedStorage(APlayerController* Controller, UStorageChassisComponent* storage, bool& Toggled, bool bImmediate, bool bForce);
+    static bool TogglePlayerAttachedStorage(APlayerController* Controller, UStorageChassisComponent* storage, bool& Toggled);
     
     UFUNCTION(BlueprintCallable)
     bool ToggleClickPlayerAttached(bool& Toggled);
     
     UFUNCTION(BlueprintCallable)
-    bool ToggleAttached(AActor* Actor, bool& Toggled, bool setViewTarget, bool bImmediate);
+    bool ToggleAttached(AActor* Actor, bool& Toggled, bool setViewTarget);
     
 private:
     UFUNCTION(BlueprintCallable)
-    void SetupAttachedViewTargetsDelayed();
-    
-    UFUNCTION(BlueprintCallable)
-    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy);
     
 public:
     UFUNCTION(BlueprintCallable)
-    void PushExitSuppression();
-    
-    UFUNCTION(BlueprintCallable)
-    void PopExitSuppression();
-    
-    UFUNCTION(BlueprintCallable)
     void OnRep_Attachments();
-    
-    UFUNCTION(BlueprintCallable)
-    void OnAttachedActorDestroyed(AActor* DestroyedActor);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool HasPlayer();
@@ -135,9 +91,6 @@ public:
     bool HasActor(AActor* Actor, int32& outIndex);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    AActor* GetFirstAttachedActor(bool bIgnoreExiting);
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
     FTransform GetDetachTransform(int32 I) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -147,10 +100,7 @@ public:
     void FinishExiting(int32 I);
     
     UFUNCTION(BlueprintCallable)
-    void DetachAll(bool bImmediate);
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool CanExit() const;
+    void DetachAll();
     
     UFUNCTION(BlueprintCallable)
     static TArray<APlayController*> AttachedArrayPlayers(const TArray<UActorAttachmentsComponent*>& Attachments);

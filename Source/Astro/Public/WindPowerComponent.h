@@ -3,6 +3,7 @@
 #include "Components/ActorComponent.h"
 #include "WindPowerComponent.generated.h"
 
+class UBiomeSamplerComponent;
 class UPowerComponent;
 class USceneComponent;
 
@@ -31,6 +32,9 @@ public:
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UPowerComponent* PowerComponent;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UBiomeSamplerComponent* BiomeSamplerComponent;
     
 public:
     UWindPowerComponent(const FObjectInitializer& ObjectInitializer);

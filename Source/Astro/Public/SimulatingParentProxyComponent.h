@@ -10,7 +10,7 @@ class ASTRO_API USimulatingParentProxyComponent : public UActorComponent {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    AActor* proxy;
+    AActor* Proxy;
     
     USimulatingParentProxyComponent(const FObjectInitializer& ObjectInitializer);
 

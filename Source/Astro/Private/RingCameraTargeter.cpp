@@ -18,10 +18,10 @@ void URingCameraTargeter::SnapToTarget(APlayController* Controller) {
 void URingCameraTargeter::SetTarget(USceneComponent* TargetComponent, USceneComponent* RingCenter, FSlotReference TargetingSlot) {
 }
 
-void URingCameraTargeter::OnSlotDisconnected(FSlotReference ConnectedSlot, ASlotConnection* Connection) {
+void URingCameraTargeter::OnSlotDisconnected(FSlotReference connectedSlot, ASlotConnection* Connection) {
 }
 
-void URingCameraTargeter::OnSlotConnected(FSlotReference ConnectedSlot, ASlotConnection* Connection) {
+void URingCameraTargeter::OnSlotConnected(FSlotReference connectedSlot, ASlotConnection* Connection) {
 }
 
 URingCameraTargeter* URingCameraTargeter::ActorRingCameraTargeter(AActor* Actor) {

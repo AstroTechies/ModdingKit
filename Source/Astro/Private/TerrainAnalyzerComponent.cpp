@@ -2,7 +2,7 @@
 #include "Net/UnrealNetwork.h"
 
 UTerrainAnalyzerComponent::UTerrainAnalyzerComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
-    this->AnalyzedTerrainRetainsHardness = false;
+    this->bReplicates = true;
     this->BaseFillRate = 0.40f;
     this->bAnalysisHasStarted = false;
     this->bAnalysisIsComplete = false;
@@ -16,7 +16,7 @@ void UTerrainAnalyzerComponent::TryGetTerrainFromColor(bool completeIfSuccessful
 void UTerrainAnalyzerComponent::SampledTerrainChanged() {
 }
 
-void UTerrainAnalyzerComponent::OnReplicated_AnalyzedTerrainMaterialSample() {
+void UTerrainAnalyzerComponent::OnReplicated_TerrainColor() {
 }
 
 void UTerrainAnalyzerComponent::OnReplicated_AnalysisIsComplete() {
@@ -26,10 +26,6 @@ void UTerrainAnalyzerComponent::OnAugmentUnequipped() {
 }
 
 void UTerrainAnalyzerComponent::OnAugmentEquipped() {
-}
-
-TEnumAsByte<EPhysicalSurface> UTerrainAnalyzerComponent::GetAnalyzedMaterialSurfaceType() const {
-    return SurfaceType_Default;
 }
 
 FLinearColor UTerrainAnalyzerComponent::GetAnalyzedMaterialColor() const {
@@ -49,7 +45,7 @@ void UTerrainAnalyzerComponent::GetLifetimeReplicatedProps(TArray<FLifetimePrope
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(UTerrainAnalyzerComponent, bAnalysisIsComplete);
-    DOREPLIFETIME(UTerrainAnalyzerComponent, AnalyzedTerrainMaterialSample);
+    DOREPLIFETIME(UTerrainAnalyzerComponent, AnalyzedTerrainMaterialColor);
 }
 
 

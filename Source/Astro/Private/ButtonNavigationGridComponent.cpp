@@ -39,6 +39,9 @@ void UButtonNavigationGridComponent::NavigateDown() {
 void UButtonNavigationGridComponent::Confirm() {
 }
 
+void UButtonNavigationGridComponent::Cancel() {
+}
+
 void UButtonNavigationGridComponent::AnalogVertical(float Y) {
 }
 

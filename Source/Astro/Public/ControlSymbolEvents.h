@@ -6,7 +6,7 @@
 #include "ControlSymbolEvents.generated.h"
 
 class AActor;
-class UActivation;
+//class UActivation;
 class UControlComponent;
 class UControlSymbol;
 class UPrimitiveComponent;
@@ -18,8 +18,8 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSymbolFireEvent Fired;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    UActivation* Activation;
+//    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    UActivation* Activation;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UControlSymbol* Symbol;

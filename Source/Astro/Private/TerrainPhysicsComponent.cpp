@@ -2,10 +2,8 @@
 #include "Net/UnrealNetwork.h"
 
 UTerrainPhysicsComponent::UTerrainPhysicsComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
-    this->AutoBlockCamera = false;
     this->CanUnbury = true;
     this->Buried = false;
-    this->bIsAttachedToTerrain = false;
 }
 
 void UTerrainPhysicsComponent::SetWorldPhysics() {
@@ -14,29 +12,16 @@ void UTerrainPhysicsComponent::SetWorldPhysics() {
 void UTerrainPhysicsComponent::SetPickupPhysics() {
 }
 
-void UTerrainPhysicsComponent::SetIsBuried(bool NewIsBuried) {
-}
-
-void UTerrainPhysicsComponent::SetIsAttachedToTerrain(const bool NewBIsAttachedToTerrain) {
-}
-
 void UTerrainPhysicsComponent::SetBuryPhysics() {
 }
 
-void UTerrainPhysicsComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy) {
+void UTerrainPhysicsComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy) {
 }
 
-void UTerrainPhysicsComponent::OnRep_Buried(bool previousIsBuried) {
-}
-
-void UTerrainPhysicsComponent::OnDeformationComplete(const FDeformationParamsT2& deformationParams) {
+void UTerrainPhysicsComponent::OnRep_Buried() {
 }
 
 bool UTerrainPhysicsComponent::IsTerrainBuried() {
-    return false;
-}
-
-bool UTerrainPhysicsComponent::GetIsBuried() const {
     return false;
 }
 

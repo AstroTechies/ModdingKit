@@ -65,6 +65,9 @@ private:
     void Confirm();
     
     UFUNCTION(BlueprintCallable)
+    void Cancel();
+    
+    UFUNCTION(BlueprintCallable)
     void AnalogVertical(float Y);
     
     UFUNCTION(BlueprintCallable)

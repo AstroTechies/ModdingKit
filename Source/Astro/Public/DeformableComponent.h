@@ -1,12 +1,12 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "DeformableInterfaceT2.h"
+#include "DeformableInterface.h"
 #include "OnDeformedDelegate.h"
 #include "DeformableComponent.generated.h"
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
-class ASTRO_API UDeformableComponent : public UActorComponent, public IDeformableInterfaceT2 {
+class ASTRO_API UDeformableComponent : public UActorComponent, public IDeformableInterface {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))

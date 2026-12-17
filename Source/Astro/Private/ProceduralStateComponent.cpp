@@ -2,15 +2,10 @@
 #include "Net/UnrealNetwork.h"
 
 UProceduralStateComponent::UProceduralStateComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
-    this->ProceduralPlacementSaveID = 4294967295;
+    this->bReplicates = true;
+    this->bStateDirty = false;
+    this->bUsefulLifeEnded = false;
     this->bRuntimeGenerated = true;
-    this->bApplyTintFromAttachParent = false;
-}
-
-void UProceduralStateComponent::OnTerrainPhysicsBuriedChanged(UTerrainPhysicsComponent* TerrainPhysics) {
-}
-
-void UProceduralStateComponent::OnOwnerSpawnedInSlot() {
 }
 
 void UProceduralStateComponent::ApplyStateToOwner() {

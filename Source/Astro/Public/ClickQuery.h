@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
-#include "UObject/NoExportTypes.h"
 #include "ClickParams.h"
 #include "ClickResult.h"
 #include "EClickBehavior.h"
@@ -19,7 +18,7 @@ class ASTRO_API UClickQuery : public UObject {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FClickParams params;
+    FClickParams Params;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FClickResult Result;
@@ -54,52 +53,37 @@ public:
     void ResetClickResultExceptForSecondary(AActor* Actor);
     
     UFUNCTION(BlueprintCallable)
-    void ResetClickResultExceptForHoverComponent();
-    
-    UFUNCTION(BlueprintCallable)
-    void ResetClickResultAndOverrideClickCaptured(const bool bClickCaptured);
-    
-    UFUNCTION(BlueprintCallable)
     void ResetClickResult();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FSlotReference QueryCameraFacingSlotFromArray(AActor* Actor, const TArray<FSlotReference> Slots);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool HavePrimaryResult() const;
+    bool HavePrimaryResult();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    AActor* GetSecondaryActor() const;
+    AActor* GetSecondaryActor();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    FSlotReference GetPrimarySlot() const;
+    FSlotReference GetPrimarySlot();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    UPrimitiveComponent* GetPrimaryComponent() const;
+    UPrimitiveComponent* GetPrimaryComponent();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    EClickBehavior GetPrimaryClickBehavior() const;
+    AActor* GetPrimaryActor();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    AActor* GetPrimaryActor() const;
+    AActor* GetInteractingActor();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    AActor* GetInteractingActor() const;
+    UPrimitiveComponent* GetHitComponent();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    FVector GetHitLocation() const;
+    AActor* GetHitActor();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    UPrimitiveComponent* GetHitComponent() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    AActor* GetHitActor() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    APlayController* GetController() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    AActor* GetClickActor() const;
+    APlayController* GetController();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UClickQuery* ClickQuery();

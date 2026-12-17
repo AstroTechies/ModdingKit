@@ -1,8 +1,14 @@
 #include "VehicleSlotComponent.h"
 
 UVehicleSlotComponent::UVehicleSlotComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->IndicatorConnectionType = NULL;
     this->AutoSlotDistance = 2500.00f;
-    this->MaxConnectedVehicles = 6;
+    this->AutoUpdateSlots = false;
+    this->TetherUpdateDistance = 500.00f;
+    this->TetherAttach = NULL;
+}
+
+void UVehicleSlotComponent::UpdateSlots() {
 }
 
 TArray<UVehicleSlotComponent*> UVehicleSlotComponent::GetConnectedVehicles() {

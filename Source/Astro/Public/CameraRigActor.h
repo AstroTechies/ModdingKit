@@ -8,7 +8,6 @@
 class APlayController;
 class UCameraComponent;
 class UCameraModifierComponent;
-class USceneComponent;
 
 UCLASS(Blueprintable)
 class ACameraRigActor : public AActor {
@@ -25,30 +24,6 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float CollisionRecoveryInterpSpeed;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float CollisionRecoveryRampUpDuration;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float CollisionRecoveryDelay;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float CollisionImmediateRecoveryRetractThrehsold;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bForceManualZoomInwardWhenColliding: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float MinimumForcedZoom;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float CollisionZoomRetractInterpSpeed;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float CollisionZoomRetractRampUpDuration;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float CollisionZoomRetractDelay;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool UsePlanetUp;
@@ -81,26 +56,20 @@ public:
     uint8 AutoTickDisable: 1;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bShouldAvoidCollisionWhenSwappingRigActor: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     APlayController* OwningController;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    TArray<UCameraModifierComponent*> Modifiers;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     AActor* ViewTarget;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    USceneComponent* ViewSubTarget;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UCameraComponent* ControlledCamera;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    TArray<UCameraModifierComponent*> Modifiers;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    AActor* LastNearestSolarBody;
+    AActor* LastNearestPlanet;
     
 public:
     ACameraRigActor(const FObjectInitializer& ObjectInitializer);
@@ -122,9 +91,6 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     AActor* GetTarget();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    UCameraComponent* GetControlledCamera();
     
 };
 

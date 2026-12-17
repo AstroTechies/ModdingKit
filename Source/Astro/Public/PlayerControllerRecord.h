@@ -12,9 +12,6 @@ public:
     UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     uint32 LastControlledPawn;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint64 NetworkUuid;
-    
     ASTRO_API FPlayerControllerRecord();
 };
 

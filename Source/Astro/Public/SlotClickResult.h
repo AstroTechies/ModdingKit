@@ -14,9 +14,6 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EClickSlotBehavior Behavior;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 SubslotIndex;
-    
     ASTRO_API FSlotClickResult();
 };
 

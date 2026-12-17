@@ -8,6 +8,7 @@ UWindPowerComponent::UWindPowerComponent(const FObjectInitializer& ObjectInitial
     this->WindExposure = 0.00f;
     this->CastDistance = 5000.00f;
     this->PowerComponent = NULL;
+    this->BiomeSamplerComponent = NULL;
 }
 
 

@@ -2,9 +2,9 @@
 #include "Net/UnrealNetwork.h"
 
 UControlActivatorComponent::UControlActivatorComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->bReplicates = true;
     this->ActiveControl = NULL;
     this->ControlledToolActor = NULL;
-    this->PassengerToolActor = NULL;
     this->ChangedControlActor = false;
 }
 
@@ -15,7 +15,6 @@ void UControlActivatorComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProp
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(UControlActivatorComponent, ControlledToolActor);
-    DOREPLIFETIME(UControlActivatorComponent, PassengerToolActor);
 }
 
 

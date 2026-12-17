@@ -1,3 +1,3 @@
 #include "Modules/ModuleManager.h"
 
-IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Astro, Astro);
+IMPLEMENT_MODULE(FDefaultGameModuleImpl, Astro);

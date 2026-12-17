@@ -53,10 +53,10 @@ public:
     void SetTarget(USceneComponent* TargetComponent, USceneComponent* RingCenter, FSlotReference TargetingSlot);
     
     UFUNCTION(BlueprintCallable)
-    void OnSlotDisconnected(FSlotReference ConnectedSlot, ASlotConnection* Connection);
+    void OnSlotDisconnected(FSlotReference connectedSlot, ASlotConnection* Connection);
     
     UFUNCTION(BlueprintCallable)
-    void OnSlotConnected(FSlotReference ConnectedSlot, ASlotConnection* Connection);
+    void OnSlotConnected(FSlotReference connectedSlot, ASlotConnection* Connection);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static URingCameraTargeter* ActorRingCameraTargeter(AActor* Actor);

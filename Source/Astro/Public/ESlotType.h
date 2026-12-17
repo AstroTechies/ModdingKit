@@ -14,11 +14,5 @@ enum class ESlotType : uint8 {
     ChassisBlock,
     IDCard,
     Schematic,
-    Actuator,
-    Unpowered,
-    RailConnection,
-    RailCar,
-    SplineConnection,
-    MegaModule,
 };
 

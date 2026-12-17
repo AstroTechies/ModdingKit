@@ -8,7 +8,7 @@ struct FPhysicsMovementReplicatedInput {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FVector_NetQuantizeNormal SteeredWheelsDirection;
+    FVector_NetQuantizeNormal SteeringDirection;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float Boost;

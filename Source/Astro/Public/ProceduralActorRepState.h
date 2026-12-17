@@ -17,10 +17,7 @@ public:
     FLinearColor TintColor;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    float CullingDistance;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    uint8 bIsBuried: 1;
+    float LODFactor;
     
     ASTRO_API FProceduralActorRepState();
 };

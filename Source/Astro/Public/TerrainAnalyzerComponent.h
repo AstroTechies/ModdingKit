@@ -2,17 +2,12 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
-#include "Chaos/ChaosEngineInterface.h"
-#include "VoxelMaterialProperties.h"
 #include "TerrainAnalyzerComponent.generated.h"
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UTerrainAnalyzerComponent : public UActorComponent {
     GENERATED_BODY()
 public:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool AnalyzedTerrainRetainsHardness;
-    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float BaseFillRate;
     
@@ -26,8 +21,8 @@ public:
     uint8 bAnalysisInProgress: 1;
     
 private:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnReplicated_AnalyzedTerrainMaterialSample, meta=(AllowPrivateAccess=true))
-    FVoxelMaterialProperties AnalyzedTerrainMaterialSample;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnReplicated_TerrainColor, meta=(AllowPrivateAccess=true))
+    FLinearColor AnalyzedTerrainMaterialColor;
     
 public:
     UTerrainAnalyzerComponent(const FObjectInitializer& ObjectInitializer);
@@ -47,7 +42,7 @@ private:
     void SampledTerrainChanged();
     
     UFUNCTION(BlueprintCallable)
-    void OnReplicated_AnalyzedTerrainMaterialSample();
+    void OnReplicated_TerrainColor();
     
     UFUNCTION(BlueprintCallable)
     void OnReplicated_AnalysisIsComplete();
@@ -59,9 +54,6 @@ private:
     void OnAugmentEquipped();
     
 public:
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    TEnumAsByte<EPhysicalSurface> GetAnalyzedMaterialSurfaceType() const;
-    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FLinearColor GetAnalyzedMaterialColor() const;
     

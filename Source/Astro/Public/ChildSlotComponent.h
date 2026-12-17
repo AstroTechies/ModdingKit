@@ -1,17 +1,14 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "CustomChildActorComponent.h"
-#include "EAuxSlotType.h"
 #include "ESlotConfiguration.h"
 #include "ESlotConnectorType.h"
-#include "ESlottableItemsFiltrationListBehavior.h"
 #include "SlotReference.h"
 #include "Templates/SubclassOf.h"
 #include "ChildSlotComponent.generated.h"
 
 class AItemSlot;
 class APhysicalItem;
-class UItemList;
 class UItemListWeighted;
 class UItemType;
 class UPhysicalItemSpawnList;
@@ -25,52 +22,43 @@ public:
     TSubclassOf<AItemSlot> ChildSlotClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UItemList> SlottableItemsFiltrationList;
+    bool LockSlot;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    ESlottableItemsFiltrationListBehavior SlottableItemsFiltrationListBehavior;
+    bool SlotVisible;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 AcceptInputItems: 1;
+    bool Unclickable;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bIgnoreDuringSlotOrgRules: 1;
+    bool Breakable;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 SlotVisible: 1;
+    bool ConnectionPullAllowed;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 Unclickable: 1;
+    bool HideConnectorOnPull;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 Breakable: 1;
+    bool GeneratesNoCollision;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 ConnectionPullAllowed: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 HideConnectorOnPull: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 GeneratesNoCollision: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 AllowBodySlotAttach: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 WeldItems: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bSpawnStartingPhysicalItemPackaged: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    EAuxSlotType AuxSlotType;
+    bool WeldItems;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     ESlotConnectorType ConnectorType;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     ESlotConfiguration Configuration;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IsStorage;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IsTruck;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool AllowBodySlotAttach;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UItemType> StartingItemType;

@@ -8,17 +8,18 @@ ADayNight::ADayNight(const FObjectInitializer& ObjectInitializer) : Super(Object
     this->bReplicates = true;
 //    const FProperty* p_RemoteRole = GetClass()->FindPropertyByName("RemoteRole");
 //    (*p_RemoteRole->ContainerPtrToValuePtr<TEnumAsByte<ENetRole>>(this)) = ROLE_SimulatedProxy;
-    this->SpaceAmbientIntensity = 0.50f;
+    this->SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("Sky Light"));
+    this->SkyIntensity = 1.00f;
+    this->AmbientIntensity = 0.50f;
+    this->SunIntensity = 4.00f;
     this->SolarSystemSpeed = 1.00f;
     this->SkyVisibility = 1.00f;
     this->ServerCorrectionTime = 1.00f;
-    this->LockLocalBody = NULL;
-    this->SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("Sky Light"));
     this->ServerTimeStamp = 0.00f;
     this->TargetSkyVisibility = 1.00f;
 }
 
-void ADayNight::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy) {
+void ADayNight::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy) {
 }
 
 void ADayNight::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {

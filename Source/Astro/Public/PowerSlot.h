@@ -4,11 +4,15 @@
 #include "PowerSlot.generated.h"
 
 class APhysicalItem;
+class UPowerConnection;
 
 UCLASS(Abstract, Blueprintable)
 class ASTRO_API APowerSlot : public AItemSlot {
     GENERATED_BODY()
 public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<UPowerConnection*> PowerConnections;
+    
     APowerSlot(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintCallable)

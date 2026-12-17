@@ -10,6 +10,5 @@ FOrbitalReplicatedData::FOrbitalReplicatedData() {
     this->Launched = false;
     this->TravelDistance = 0.00f;
     this->LaunchLength = 0.00f;
-    this->InterplanetaryTravelRangeMultiplier = 0.00f;
 }
 

@@ -26,8 +26,5 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsUnlocked(TSubclassOf<UItemType> ItemType) const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool IsKnown(TSubclassOf<UItemType> ItemType) const;
-    
 };
 

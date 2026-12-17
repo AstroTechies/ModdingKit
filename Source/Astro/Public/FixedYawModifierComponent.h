@@ -14,13 +14,7 @@ public:
     float LowerLimit;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float TargetSpeed;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 RelativeToTarget: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bScaleSpeedWithSpeed: 1;
+    bool RelativeToTarget;
     
     UFixedYawModifierComponent(const FObjectInitializer& ObjectInitializer);
 

@@ -1,6 +1,7 @@
 #include "MeshDistributionBaseComponent.h"
 
 UMeshDistributionBaseComponent::UMeshDistributionBaseComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->AllowDecoratorOverlaps = true;
     this->Radius = 1000.00f;
     this->ScaleFromCenterDistance = true;
     this->Mesh = NULL;
@@ -10,6 +11,7 @@ UMeshDistributionBaseComponent::UMeshDistributionBaseComponent(const FObjectInit
     this->MeshScaleMin = 1.00f;
     this->MeshScaleMax = 1.00f;
     this->UseParentMaterial = true;
+    this->ActorOverride = NULL;
     this->DestroySpawnActor = NULL;
     this->OverrideTerrainCollisionRadius = 0.00f;
     this->Collision = false;

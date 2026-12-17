@@ -6,15 +6,7 @@ UCustomCameraRigComponent::UCustomCameraRigComponent(const FObjectInitializer& O
     this->ContextInstance = NULL;
 }
 
-void UCustomCameraRigComponent::SetMode(FName Mode, const FViewTargetTransitionParams& params) {
-}
-
-FName UCustomCameraRigComponent::GetModeName() const {
-    return NAME_None;
-}
-
-ACameraRigActor* UCustomCameraRigComponent::GetCameraRigForMode(const FName Mode) const {
-    return NULL;
+void UCustomCameraRigComponent::SetMode(FName Mode, const FViewTargetTransitionParams& Params) {
 }
 
 UCustomCameraRigComponent* UCustomCameraRigComponent::ActorCustomCameraRig(AActor* Actor) {

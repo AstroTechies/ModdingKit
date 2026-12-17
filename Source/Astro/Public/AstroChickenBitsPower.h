@@ -10,13 +10,7 @@ public:
     UAstroChickenBitsPower();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Power_VisualizeWindPowerGenerators();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Power_UseStreamingPowerDebugVisualization();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Power_UseStreamingPower();
+    static int32 GetCvar_Power_UseLiquidPowerGrid();
     
 };
 

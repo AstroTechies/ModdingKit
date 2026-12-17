@@ -6,7 +6,7 @@ FReplicatedBrushState::FReplicatedBrushState() {
     this->CurrentBrushIndicatorUsing = 0.00f;
     this->CurrentBrushIndicatorIntensity = 0.00f;
     this->CurrentBrushIndicatorScale = 0.00f;
-    this->CurrentOperation = EDeformType::Subtract;
+    this->CurrentOperation = DeformType::Subtract;
     this->SedimentGaugePercent = 0.00f;
     this->TotalSedimentCapacity = 0.00f;
 }

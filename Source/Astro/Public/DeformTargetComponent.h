@@ -3,7 +3,7 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
-#include "DeformTargetSignalDelegate.h"
+//#include "DeformTargetSignalDelegate.h"
 #include "SlotReference.h"
 #include "DeformTargetComponent.generated.h"
 
@@ -14,8 +14,8 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FSlotReference> TargetSlots;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FDeformTargetSignal OnDeform;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FDeformTargetSignal OnDeform;
     
     UDeformTargetComponent(const FObjectInitializer& ObjectInitializer);
 

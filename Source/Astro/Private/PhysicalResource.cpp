@@ -5,9 +5,6 @@ APhysicalResource::APhysicalResource(const FObjectInitializer& ObjectInitializer
 }
 
 
-void APhysicalResource::PostDrained() {
-}
-
 
 bool APhysicalResource::IsFull() {
     return false;
@@ -19,6 +16,9 @@ bool APhysicalResource::IsEmpty() {
 
 float APhysicalResource::GetFullness() {
     return 0.0f;
+}
+
+void APhysicalResource::DoDrained() {
 }
 
 

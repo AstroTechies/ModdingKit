@@ -7,6 +7,8 @@
 
 class AActor;
 class APhysicalItem;
+class ASlotConnection;
+class UTetherAttachComponent;
 class UVehicleSlotComponent;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
@@ -23,19 +25,31 @@ public:
     TArray<FSlotReference> SlotAutoConnections;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<ASlotConnection> IndicatorConnectionType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<TSubclassOf<APhysicalItem>> VehicleParts;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float AutoSlotDistance;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 MaxConnectedVehicles;
+    bool AutoUpdateSlots;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float TetherUpdateDistance;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSlotReference PowerSlot;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UTetherAttachComponent* TetherAttach;
+    
     UVehicleSlotComponent(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable)
+    void UpdateSlots();
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<UVehicleSlotComponent*> GetConnectedVehicles();
     

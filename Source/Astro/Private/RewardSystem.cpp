@@ -6,7 +6,7 @@ URewardSystem::URewardSystem() {
     this->RewardTable = NULL;
 }
 
-FRewardResult URewardSystem::SelectReward(const FRewardSelectionParameters& params) {
+FRewardResult URewardSystem::SelectReward(const FRewardSelectionParameters& Params) {
     return FRewardResult{};
 }
 

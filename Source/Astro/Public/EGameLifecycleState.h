@@ -5,17 +5,11 @@
 UENUM(BlueprintType)
 enum class EGameLifecycleState : uint8 {
     Initializing,
-    TerrainLoading,
+    Loading,
     WaitingForLoadScreen,
     WaitingForSignIn,
     ReadyToStart,
-    IntroCinematicTerrainLoading,
-    IntroCinematic,
-    TerrainFlushAndReload,
-    TitleMenu,
     GameStarted,
-    OutroCinematic,
-    SkipIntroCinematic,
     COUNT,
 };
 

@@ -1,10 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "DestroySequenceParticlesStartedDelegate.h"
 #include "DestroyAfterComponent.generated.h"
-
-class UParticleSystemComponent;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UDestroyAfterComponent : public UActorComponent {
@@ -22,19 +19,15 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float MaxLife;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    UParticleSystemComponent* DestroyParticles;
+private:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
+    float m_life;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FDestroySequenceParticlesStarted OnParticlesStarted;
-    
+public:
     UDestroyAfterComponent(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintCallable)
     void StartTimer();
-    
-    UFUNCTION(BlueprintCallable)
-    void PlayDestroyParticlesAndDelete(UParticleSystemComponent* Particles, float playParticlesAfter, float destroyAfter);
     
 };
 

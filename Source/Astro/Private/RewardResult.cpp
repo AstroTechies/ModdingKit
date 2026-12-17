@@ -1,7 +1,7 @@
 #include "RewardResult.h"
 
 FRewardResult::FRewardResult() {
-    this->rewardType = NULL;
+    this->RewardType = NULL;
     this->bIsDurableUnlock = false;
 }
 

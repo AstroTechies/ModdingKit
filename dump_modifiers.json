@@ -1,10 +1,10 @@
 {
     "STATICS": {
-        "MODULES_TO_INCLUDE": ["Astro", "MessageOfTheDay", "Terrain2"],
+        "MODULES_TO_INCLUDE": ["Astro", "GameAnalytics", "HTML5Networking", "Terrain2"],
         "BANNED_MODULES": ["AstroOnline", "AstroPlayFab", "AstroPlayFabBPL", "AnalyticsBlueprintLibrary", "HockeySDK"],
         "FORCE_BAN_NAMES_WHEN_IMPORTED": [],
         "FORCE_BAN_NAMES": ["StoreWidgetClass", "StoreWidgetInstance", "SpecificCustomizationContent", "MicroTxnStoreGlobals", "AnalyticsEventAttr", "RawDistributionFloat", "PlanetEffectRelevancyChanged", "OnConfigPlayfabCacheUpdateFailedMulticastDelegate", "OnConfigMetaDataCachePlayfabUpdateFailedMulticastDelegate", "OnConfigCacheUpdatedDelegate", "OnCGMConfigPublishedDelegate", "OnConfigImportFailedMulticastDelegate", "OnConfigImportSucceededMulticastDelegate", "OnConfigLocalCacheUpdateFailedMulticastDelegate", "OnRespawnTokenCountUpdated", "OnIsCustomGameChanged", "OnCustomGameSettingsChanged", "OnCustomGameSettingModified"],
-        "DELETE_ALL_FILES_CONTAINING_IN_TITLE": ["AstroStore", "AstroVirtualCurrency", "AstroMicroTxn", "AstroPlatformSpecificCustomizationContent", "AstroAnalytics", "DlcManager", "PlayFabTxnManager", "SegmentedInt", "SegmentedString"],
+        "DELETE_ALL_FILES_CONTAINING_IN_TITLE": ["Activation", "EnableSignalDelegate", "SignalDelegate", "Signal", "EnableSignal", "SignalActivationBinding", "AstroStore", "AstroVirtualCurrency", "AstroMicroTxn", "AstroPlatformSpecificCustomizationContent", "AstroAnalytics", "DlcManager", "PlayFabTxnManager", "SegmentedInt", "SegmentedString"],
         "REMOVE_BP_ACCESS": ["ComponentReference", "RepMovement"] 
     },
     "GLOBAL_MODIFIER": {
@@ -163,7 +163,16 @@
 		"float StorageCapacity": "The amount of energy that this battery can hold in units",
 		"float DischargeRate": "The number of U/s that this battery can discharge",
 		"float ChargeRate": "The number of U/s that this battery can charge",
-		"float DiscreteDelta": "Unsure, needs testing"
+		"float DiscreteDelta": "Unsure, needs testing",
+        "WhilePowered": { "DELETE": [0, 0] },
+        "WhileCharging": { "DELETE": [0, 0] },
+        "WhileDischarging": { "DELETE": [0, 0] },
+        "WhileFullCharge": { "DELETE": [0, 0] },
+        "WhileEmptyCharge": { "DELETE": [0, 0] },
+        "WhileSupplied": { "DELETE": [0, 0] }
+    },
+    "DeformTool": {
+        "usingTool": { "DELETE": [0, 0] }
     },
     "AstroPlayerState": {
         "FString BackendPlayerId": "The PlayFab ID of a player. Seemingly only accessible on dedicated servers. !ADVANCED!"

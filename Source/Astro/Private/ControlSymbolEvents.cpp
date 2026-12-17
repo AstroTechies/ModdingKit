@@ -1,7 +1,7 @@
 #include "ControlSymbolEvents.h"
 
 UControlSymbolEvents::UControlSymbolEvents() {
-    this->Activation = NULL;
+//    this->Activation = NULL;
     this->Symbol = NULL;
     this->Control = NULL;
     this->Widget = NULL;

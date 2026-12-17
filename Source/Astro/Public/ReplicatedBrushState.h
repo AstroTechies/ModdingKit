@@ -1,7 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "EDeformType.h"
+#include "DeformType.h"
 #include "ReplicatedBrushState.generated.h"
 
 USTRUCT(BlueprintType)
@@ -30,7 +30,7 @@ public:
     FVector CurrentDeformLocation;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    EDeformType CurrentOperation;
+    DeformType CurrentOperation;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     float SedimentGaugePercent;

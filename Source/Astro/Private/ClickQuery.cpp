@@ -33,12 +33,6 @@ void UClickQuery::ResetPrimaryClickResult() {
 void UClickQuery::ResetClickResultExceptForSecondary(AActor* Actor) {
 }
 
-void UClickQuery::ResetClickResultExceptForHoverComponent() {
-}
-
-void UClickQuery::ResetClickResultAndOverrideClickCaptured(const bool bClickCaptured) {
-}
-
 void UClickQuery::ResetClickResult() {
 }
 
@@ -46,51 +40,39 @@ FSlotReference UClickQuery::QueryCameraFacingSlotFromArray(AActor* Actor, const 
     return FSlotReference{};
 }
 
-bool UClickQuery::HavePrimaryResult() const {
+bool UClickQuery::HavePrimaryResult() {
     return false;
 }
 
-AActor* UClickQuery::GetSecondaryActor() const {
+AActor* UClickQuery::GetSecondaryActor() {
     return NULL;
 }
 
-FSlotReference UClickQuery::GetPrimarySlot() const {
+FSlotReference UClickQuery::GetPrimarySlot() {
     return FSlotReference{};
 }
 
-UPrimitiveComponent* UClickQuery::GetPrimaryComponent() const {
+UPrimitiveComponent* UClickQuery::GetPrimaryComponent() {
     return NULL;
 }
 
-EClickBehavior UClickQuery::GetPrimaryClickBehavior() const {
-    return EClickBehavior::None;
-}
-
-AActor* UClickQuery::GetPrimaryActor() const {
+AActor* UClickQuery::GetPrimaryActor() {
     return NULL;
 }
 
-AActor* UClickQuery::GetInteractingActor() const {
+AActor* UClickQuery::GetInteractingActor() {
     return NULL;
 }
 
-FVector UClickQuery::GetHitLocation() const {
-    return FVector{};
-}
-
-UPrimitiveComponent* UClickQuery::GetHitComponent() const {
+UPrimitiveComponent* UClickQuery::GetHitComponent() {
     return NULL;
 }
 
-AActor* UClickQuery::GetHitActor() const {
+AActor* UClickQuery::GetHitActor() {
     return NULL;
 }
 
-APlayController* UClickQuery::GetController() const {
-    return NULL;
-}
-
-AActor* UClickQuery::GetClickActor() const {
+APlayController* UClickQuery::GetController() {
     return NULL;
 }
 

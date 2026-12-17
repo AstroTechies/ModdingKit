@@ -8,7 +8,6 @@
 
 class UAnimationAsset;
 class UMaterialInstanceDynamic;
-class UMaterialInterface;
 class USceneComponent;
 class USkeletalMesh;
 class UStaticMesh;
@@ -80,9 +79,6 @@ public:
     void SetCollisionComponent(UPrimitiveComponent* NewCollisionComponent);
     
     UFUNCTION(BlueprintCallable)
-    void SetAllShellMaterials(UMaterialInterface* Material);
-    
-    UFUNCTION(BlueprintCallable)
     void OnShellReleased(UPrimitiveComponent* Component, FKey ButtonPressed);
     
     UFUNCTION(BlueprintCallable)
@@ -102,9 +98,6 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void Enable(bool Enabled);
-    
-    UFUNCTION(BlueprintCallable)
-    UMaterialInstanceDynamic* CreateShellDynamicMaterialInstance(int32 MaterialIndex, UMaterialInterface* Material);
     
 };
 

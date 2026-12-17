@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "DeformationParamsT2.h"
+#include "DeformationParams.h"
 #include "SlotBehavior.h"
 #include "SlotBehaviorTerrain.generated.h"
 
@@ -16,15 +16,6 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float HoverHeight;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool PlaceUpright;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bDisableCollisionAfterPlace: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bHighlightChildrenOfTarget: 1;
-    
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     APhysicalItem* Parent;
@@ -34,7 +25,7 @@ public:
 
 private:
     UFUNCTION(BlueprintCallable)
-    void OnParentDeformed(const FDeformationParamsT2& params);
+    void OnParentDeformed(const FDeformationParams& Params);
     
 };
 

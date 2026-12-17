@@ -5,13 +5,10 @@ UDestroyAfterComponent::UDestroyAfterComponent(const FObjectInitializer& ObjectI
     this->bTimerStarted = false;
     this->MinLife = 1.00f;
     this->MaxLife = 2.00f;
-    this->DestroyParticles = NULL;
+    this->m_life = 1.00f;
 }
 
 void UDestroyAfterComponent::StartTimer() {
-}
-
-void UDestroyAfterComponent::PlayDestroyParticlesAndDelete(UParticleSystemComponent* Particles, float playParticlesAfter, float destroyAfter) {
 }
 
 

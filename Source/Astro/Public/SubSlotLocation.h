@@ -13,15 +13,6 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     uint8 Tier;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
-    int8 ParentSubslotIndex;
-    
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
-    int8 LeftChildSubslotIndex;
-    
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
-    int8 RightChildSubslotIndex;
-    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     uint8 NumChildren;
     

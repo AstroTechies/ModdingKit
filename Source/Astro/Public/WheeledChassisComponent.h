@@ -3,23 +3,20 @@
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "Engine/EngineTypes.h"
-#include "RepWheeledChassisMovement.h"
-#include "SignalDelegate.h"
-#include "VehicleFacingSetDelegate.h"
+#include "Engine/EngineTypes.h"
+//#include "SignalDelegate.h"
 #include "WheelInfo.h"
 #include "WheeledChassisComponent.generated.h"
 
 class AActor;
 class APhysicalItem;
-class UActivation;
+//class UActivation;
 class UAstroSaveCustomArchiveProxy;
 class UComponentDelegateWrapper;
-class UControlledVehicleMovement;
-class UParticleSystemComponent;
 class UPhysicsConstraintComponent;
-class UPhysicsMovementComponent;
 class USceneComponent;
 class UStaticMeshComponent;
+class UWheeledChassisComponent;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UWheeledChassisComponent : public UActorComponent {
@@ -29,31 +26,28 @@ public:
     float MaxNetworkPositionErrorSquared;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float UprightFlipSpeed;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float SpringStiffness;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float SpringDamping;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float PhysicsSleepSpeedThreshold;
+    float SpringLimit;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float PhysicsSleepDelay;
+    bool Steerable;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    UActivation* MyActivation;
+    uint8 SuspensionAxis;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnImpact;
+//    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    UActivation* MyActivation;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnLand;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnImpact;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FVehicleFacingSet OnVehicleFacingSet;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnLand;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float Groundedness;
@@ -66,9 +60,6 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FVector> ContactByWheel;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FVector> ImpactNormalByWheel;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float ImpactThreshold;
@@ -101,32 +92,44 @@ public:
     TArray<UComponentDelegateWrapper*> WheelHitDelegates;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<bool> WheelIsSkidding;
+    TArray<float> WheelSuspendedHeights;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SuspensionMin;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SuspensionMax;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SuspensionZero;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SuspensionSpringConstant;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SuspensionDampingConstant;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    TArray<UWheeledChassisComponent*> LinkedChassis;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    TArray<UWheeledChassisComponent*> SubordinateChassis;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UWheeledChassisComponent* LeadChassis;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 LinkedChassisCount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 LinkedWheelCount;
     
 private:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_Movement, meta=(AllowPrivateAccess=true))
-    FRepWheeledChassisMovement ReplicatedChassisMovement;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    APhysicalItem* ItemOwner;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    UControlledVehicleMovement* ControlledMovementCompt;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    UPhysicsMovementComponent* PhysicsMovementComp;
+    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_Movement, meta=(AllowPrivateAccess=true))
+    FRepMovement ReplicatedMovement;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector Throttle;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_IsFlippingUpright, meta=(AllowPrivateAccess=true))
-    uint8 REP_bIsFlippingUpright: 1;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_UprightFlipComplete, meta=(AllowPrivateAccess=true))
-    uint8 REP_bUprightFlipComplete: 1;
     
 public:
     UWheeledChassisComponent(const FObjectInitializer& ObjectInitializer);
@@ -134,57 +137,42 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
     UFUNCTION(BlueprintCallable)
-    void WakePhysics();
-    
-    UFUNCTION(BlueprintCallable)
-    void UpdateVehicleEffects(TArray<UParticleSystemComponent*> wheelBlows, TArray<FName> AudioSurfaceTypes);
-    
-    UFUNCTION(BlueprintCallable)
-    void SleepPhysics(bool sleepAllConnectedVehicles);
-    
-    UFUNCTION(BlueprintCallable)
     void SetThrottle(const FVector& Direction);
     
+    UFUNCTION(BlueprintCallable)
+    void SetAsLeadChassis();
+    
 private:
-    UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void ServerUpdateUprightFlipComplete(bool bReceivedUprightFlipComplete);
-    
-    UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void ServerUpdateIsFlippingUpright(bool bReceivedIsFlippingUpright);
-    
-    UFUNCTION(BlueprintCallable, Server, Unreliable, WithValidation)
-    void ServerUpdateClientMotionState(FRepWheeledChassisMovement Movement);
+    UFUNCTION(Server, Unreliable, WithValidation)
+    void ServerUpdateClientMotionState(FRepMovement Movement);
     
 protected:
     UFUNCTION(BlueprintCallable)
-    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy);
     
 public:
     UFUNCTION(BlueprintCallable)
     void Reset();
     
     UFUNCTION(BlueprintCallable)
-    void OnWheelHit(USceneComponent* Component, const FVector& Normal, const FHitResult& Hit);
+    void RemoveWheelCollider(APhysicalItem* WheelItem);
     
     UFUNCTION(BlueprintCallable)
-    void OnWakePhysics();
+    void OnWheelHit(USceneComponent* Component, const FVector& Normal, const FHitResult& Hit);
     
 private:
     UFUNCTION(BlueprintCallable)
-    void OnRep_UprightFlipComplete();
-    
-    UFUNCTION(BlueprintCallable)
     void OnRep_Movement();
-    
-    UFUNCTION(BlueprintCallable)
-    void OnRep_IsFlippingUpright();
     
 public:
     UFUNCTION(BlueprintCallable)
     void OnActorHit(AActor* SelfActor, AActor* OtherActor, FVector NormalImpulse, const FHitResult& Hit);
     
-    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void AuthorityInitiateUprightFlip(bool initiateFlipOnAllConnectedVehicles);
+    UFUNCTION(BlueprintCallable)
+    void DetachLinkedChassis(UWheeledChassisComponent* subordinate);
+    
+    UFUNCTION(BlueprintCallable)
+    void AttachLinkedChassis(UWheeledChassisComponent* subordinate);
     
     UFUNCTION(BlueprintCallable)
     void AddWheelCollider(APhysicalItem* WheelItem, UStaticMeshComponent* WheelCollider, const FWheelInfo& WheelInfo, bool bUseLinearMotors);

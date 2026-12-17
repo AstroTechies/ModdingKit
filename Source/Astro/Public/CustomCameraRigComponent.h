@@ -25,20 +25,14 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     ACameraRigActor* ActiveRig;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UCameraContext* ContextInstance;
     
 public:
     UCustomCameraRigComponent(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintCallable)
-    void SetMode(FName Mode, const FViewTargetTransitionParams& params);
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    FName GetModeName() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    ACameraRigActor* GetCameraRigForMode(const FName Mode) const;
+    void SetMode(FName Mode, const FViewTargetTransitionParams& Params);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UCustomCameraRigComponent* ActorCustomCameraRig(AActor* Actor);

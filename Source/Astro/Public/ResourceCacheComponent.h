@@ -35,10 +35,10 @@ public:
     UFUNCTION(BlueprintCallable)
     void StoreResource(TSubclassOf<UItemType> MineralType, int32 Amount);
     
+protected:
     UFUNCTION(BlueprintCallable)
     void OnAcceptResource(TSubclassOf<UItemType> Type, int32 Amount);
     
-protected:
     UFUNCTION(BlueprintCallable)
     AAstroCharacter* GetCharacter();
     

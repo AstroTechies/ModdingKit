@@ -2,47 +2,30 @@
 
 UTetherAttachComponent::UTetherAttachComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->CanAttach = true;
+    this->IsTetherPost = false;
+    this->IsChassis = false;
+    this->IsCharacter = false;
     this->AttachToConnections = false;
-    this->HaveConnectedOxygen = false;
-    this->HaveDirectOrConnectedOxygen = false;
+    this->HaveOxygen = false;
+    this->HaveConnectedOxygen = true;
     this->TetherAttachDistance = 2500.00f;
-    this->TetherAttachedExtraDistance = 0.00f;
     this->Network = NULL;
-    this->BuiltInOxygenator = NULL;
-    this->TetherAttachmentType = ETetherAttachmentType::Chassis;
-    this->bConnectToCharactersOnlyWithoutExternalOxygenator = false;
+    this->OwnerAttach = NULL;
 }
 
 void UTetherAttachComponent::UpdateExplicitNetwork() {
 }
 
-void UTetherAttachComponent::TeardownLinkToOxygenator(UOxygenatorComponent* oxygenator) {
+void UTetherAttachComponent::SetHaveOxygen(bool Have) {
 }
 
-void UTetherAttachComponent::SetCanAttach(bool NewCanAttach, bool ForceUpdate, bool fromSave) {
-}
-
-void UTetherAttachComponent::OnOwnerMotionStateChanged() {
+void UTetherAttachComponent::SetCanAttach(bool NewCanAttach, bool forceUpdate, bool fromSave) {
 }
 
 void UTetherAttachComponent::OnOwnerDestroy(AActor* Actor) {
 }
 
-void UTetherAttachComponent::OnBuiltInOxygenatorOxygenChanged(UOxygenatorComponent* oxygenator) {
-}
-
-void UTetherAttachComponent::OnBuiltInOxygenatorDestroyed(UOxygenatorComponent* oxygenator) {
-}
-
-ETetherAttachmentType UTetherAttachComponent::GetTetherAttachmentType() {
-    return ETetherAttachmentType::Chassis;
-}
-
-float UTetherAttachComponent::GetPowerFlowOnVampireConnections() {
-    return 0.0f;
-}
-
-FVector UTetherAttachComponent::GetAttachPoint(FSlotReference SlotRef, const FVector& InLocation, bool allowConnections) {
+FVector UTetherAttachComponent::GetAttachPoint(FSlotReference SlotRef, const FVector& inLocation, bool allowConnections) {
     return FVector{};
 }
 
@@ -52,6 +35,12 @@ UTetherAttachComponent* UTetherAttachComponent::GetActorTetherAttachComponent(AA
 
 UTetherAttachComponent* UTetherAttachComponent::GetActorHierarchyTetherAttachComponent(AActor* Actor) {
     return NULL;
+}
+
+void UTetherAttachComponent::DisconnectExplicitNetwork(UTetherAttachComponent* Other) {
+}
+
+void UTetherAttachComponent::ConnectToExplicitNetwork(UTetherAttachComponent* Other) {
 }
 
 

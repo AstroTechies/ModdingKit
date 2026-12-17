@@ -2,9 +2,7 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "Components/SceneComponent.h"
-#include "DeformableInterfaceT2.h"
-#include "DeformationParamsT2.h"
-#include "SignalDelegate.h"
+//#include "SignalDelegate.h"
 #include "Templates/SubclassOf.h"
 #include "ItemPad.generated.h"
 
@@ -12,33 +10,33 @@ class AActor;
 class AItemPadActor;
 class UAstroSaveCustomArchiveProxy;
 class UItemPad;
+class UPowerConnection;
 class UPrimitiveComponent;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
-class ASTRO_API UItemPad : public USceneComponent, public IDeformableInterfaceT2 {
+class ASTRO_API UItemPad : public USceneComponent {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool AutoSpawn;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool HandleItemPadDugUp;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool ManuallyReplicatePadTransform;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<AItemPadActor> PadClass;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnSpawnPad;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnSpawnPad;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnDestroyPad;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnDestroyPad;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_Pad, meta=(AllowPrivateAccess=true))
     AItemPadActor* Pad;
     
+private:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<UPowerConnection*> PowerConnections;
+    
+public:
     UItemPad(const FObjectInitializer& ObjectInitializer);
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -53,7 +51,7 @@ public:
     
 private:
     UFUNCTION(BlueprintCallable)
-    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy);
     
     UFUNCTION(BlueprintCallable)
     void ReleaseFromSlot(bool NewOwner);
@@ -67,14 +65,6 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnRep_Pad();
     
-public:
-    UFUNCTION(BlueprintCallable)
-    void OnDeformationComplete(const FDeformationParamsT2& deformationParams);
-    
-private:
-    UFUNCTION(BlueprintCallable)
-    void MotionStateChanged();
-    
     UFUNCTION(BlueprintCallable)
     void EmplaceInSlot();
     
@@ -85,7 +75,5 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UItemPad* ActorItemPad(AActor* Actor);
     
-
-    // Fix for true pure virtual functions not being implemented
 };
 

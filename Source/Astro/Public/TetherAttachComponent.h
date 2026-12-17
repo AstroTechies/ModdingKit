@@ -3,16 +3,12 @@
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "CircularAttachPoint.h"
-#include "ETetherAttachmentType.h"
-#include "ExplicitOxygenConnections.h"
 #include "LinearAttachPoint.h"
 #include "OxygenChangeDelegateDelegate.h"
 #include "SlotReference.h"
-#include "VampireAttachmentEntry.h"
 #include "TetherAttachComponent.generated.h"
 
 class AActor;
-class UOxygenatorComponent;
 class USceneComponent;
 class UTetherAttachComponent;
 class UTetherNetwork;
@@ -21,28 +17,29 @@ UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UTetherAttachComponent : public UActorComponent {
     GENERATED_BODY()
 public:
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateTetherAttachPowerFlow, float, PowerFlow);
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FUpdateTetherAttachPowerFlow OnUpdateTetherAttachPowerFlow;
-    
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOxygenChangeDelegate OnOxygenChange;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOxygenChangeDelegate OnDirectOrConnectedOxygenChange;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     bool CanAttach;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IsTetherPost;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IsChassis;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IsCharacter;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool AttachToConnections;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool HaveConnectedOxygen;
+    bool HaveOxygen;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool HaveDirectOrConnectedOxygen;
+    bool HaveConnectedOxygen;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSlotReference Slot;
@@ -60,32 +57,14 @@ public:
     float TetherAttachDistance;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float TetherAttachedExtraDistance;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UTetherNetwork* Network;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, SaveGame, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UTetherAttachComponent*> ConnectedTetherPosts;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, SaveGame, meta=(AllowPrivateAccess=true))
+    TArray<UTetherAttachComponent*> AttachedComponents;
     
 private:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    TArray<FVampireAttachmentEntry> VampireAttachments;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UOxygenatorComponent*> LinkedOxygenators;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    UOxygenatorComponent* BuiltInOxygenator;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    TMap<UTetherAttachComponent*, FExplicitOxygenConnections> ExplicitOxygenConnections;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    ETetherAttachmentType TetherAttachmentType;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool bConnectToCharactersOnlyWithoutExternalOxygenator;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UTetherAttachComponent* OwnerAttach;
     
 public:
     UTetherAttachComponent(const FObjectInitializer& ObjectInitializer);
@@ -94,41 +73,28 @@ public:
     void UpdateExplicitNetwork();
     
     UFUNCTION(BlueprintCallable)
-    void TeardownLinkToOxygenator(UOxygenatorComponent* oxygenator);
+    void SetHaveOxygen(bool Have);
     
     UFUNCTION(BlueprintCallable)
-    void SetCanAttach(bool NewCanAttach, bool ForceUpdate, bool fromSave);
+    void SetCanAttach(bool NewCanAttach, bool forceUpdate, bool fromSave);
     
-private:
-    UFUNCTION(BlueprintCallable)
-    void OnOwnerMotionStateChanged();
-    
-public:
     UFUNCTION(BlueprintCallable)
     void OnOwnerDestroy(AActor* Actor);
     
-private:
     UFUNCTION(BlueprintCallable)
-    void OnBuiltInOxygenatorOxygenChanged(UOxygenatorComponent* oxygenator);
-    
-    UFUNCTION(BlueprintCallable)
-    void OnBuiltInOxygenatorDestroyed(UOxygenatorComponent* oxygenator);
-    
-public:
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    ETetherAttachmentType GetTetherAttachmentType();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    float GetPowerFlowOnVampireConnections();
-    
-    UFUNCTION(BlueprintCallable)
-    FVector GetAttachPoint(FSlotReference SlotRef, const FVector& InLocation, bool allowConnections);
+    FVector GetAttachPoint(FSlotReference SlotRef, const FVector& inLocation, bool allowConnections);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UTetherAttachComponent* GetActorTetherAttachComponent(AActor* Actor);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UTetherAttachComponent* GetActorHierarchyTetherAttachComponent(AActor* Actor);
+    
+    UFUNCTION(BlueprintCallable)
+    void DisconnectExplicitNetwork(UTetherAttachComponent* Other);
+    
+    UFUNCTION(BlueprintCallable)
+    void ConnectToExplicitNetwork(UTetherAttachComponent* Other);
     
 };
 

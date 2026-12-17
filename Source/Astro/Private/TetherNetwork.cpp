@@ -1,21 +1,12 @@
 #include "TetherNetwork.h"
 
 UTetherNetwork::UTetherNetwork() {
-    this->hasOxygen = false;
+    this->HasOxygen = false;
     this->HaveConnectedOxygen = false;
-}
-
-void UTetherNetwork::RemoveOxygenator(UOxygenatorComponent* oxygenator) {
+    this->IsTetherNetwork = true;
 }
 
 void UTetherNetwork::OnTetherConnectionDestroyed(const ASlotConnection* Connection) {
-}
-
-void UTetherNetwork::OnOxygenatorSupplyingOxygenChanged(UOxygenatorComponent* oxygenator) {
-}
-
-bool UTetherNetwork::IsSupplyingOxygenToConsumers() {
-    return false;
 }
 
 

@@ -7,6 +7,5 @@ enum class EItemStorageBehavior : uint8 {
     None,
     IsContainedOnly,
     Container,
-    DeployablePackage,
 };
 

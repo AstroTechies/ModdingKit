@@ -3,6 +3,7 @@
 #include "Templates/SubclassOf.h"
 
 USlotsComponent::USlotsComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->bReplicates = true;
     this->bPreserveLegacyVisuals = true;
 }
 
@@ -38,7 +39,11 @@ bool USlotsComponent::SlotsEqual(FSlotReference A, FSlotReference B) {
     return false;
 }
 
-int32 USlotsComponent::SlotPushIndicatorItemTypes(FSlotReference Slot, int32 Count, TArray<int32>& OutSubslotIndices, const FSlotIndicatorDefinition& IndicatorDefinition) {
+int32 USlotsComponent::SlotPushIndicatorItemTypesWithSubtype(FSlotReference Slot, TSubclassOf<UItemType> ContainerType, TSubclassOf<UItemType> containedType, int32 Count, bool ResourceInfo, bool shortcutButton) {
+    return 0;
+}
+
+int32 USlotsComponent::SlotPushIndicatorItemTypes(FSlotReference Slot, TSubclassOf<UItemType> Type, int32 Count, bool ResourceInfo, bool shortcutButton) {
     return 0;
 }
 
@@ -64,23 +69,7 @@ void USlotsComponent::SlotEnable(FSlotReference Slot, bool Enable) {
 void USlotsComponent::SlotDestroyIndicators(FSlotReference Slot) {
 }
 
-int32 USlotsComponent::SlotAttemptToPushIndicatorIntoSpecificSubslot(const FSlotReference& Slot, int32 SubslotIndex, const FSlotIndicatorDefinition& IndicatorDefinition) {
-    return 0;
-}
-
-bool USlotsComponent::SlotAttemptToChangeItemAmountNormalized(FSlotReference Slot, TSubclassOf<UItemType> ItemType, float normalizedAmount) {
-    return false;
-}
-
-bool USlotsComponent::SlotAddIndicatorItemTypeAttemptPackage(FSlotReference Slot, TSubclassOf<UItemType> ItemType) {
-    return false;
-}
-
-bool USlotsComponent::SlotAddIndicatorItemType(FSlotReference Slot, TSubclassOf<UItemType> ItemType) {
-    return false;
-}
-
-bool USlotsComponent::SlotAddIndicatorItemAttemptPackage(FSlotReference Slot, TSubclassOf<APhysicalItem> Type) {
+bool USlotsComponent::SlotAttemptToChangeOrStoreSubItemAmountNormalized(FSlotReference Slot, TSubclassOf<UItemType> Type, float normalizedAmount) {
     return false;
 }
 
@@ -88,7 +77,7 @@ bool USlotsComponent::SlotAddIndicatorItem(FSlotReference Slot, TSubclassOf<APhy
     return false;
 }
 
-bool USlotsComponent::SlotAcceptsItemTypeWithChangeInAmount(FSlotReference Slot, TSubclassOf<UItemType> ItemType, bool isChangePositive) {
+bool USlotsComponent::SlotAcceptsStoredSubItemTypeWithChangeInAmount(FSlotReference Slot, TSubclassOf<UItemType> Type, bool isChangePositive) {
     return false;
 }
 
@@ -96,40 +85,25 @@ bool USlotsComponent::SlotAcceptsItem(FSlotReference Slot, APhysicalItem* Item) 
     return false;
 }
 
-void USlotsComponent::SetTracePrimitivesAsleep(bool bAreAsleep) {
-}
-
-void USlotsComponent::SetStreamingPowerConnectionsMergePowerNodes(FSlotReference Slot, bool MergeNodes) {
-}
-
 void USlotsComponent::SetSlotRelativeTransform(FSlotReference Slot, FTransform Transform) {
 }
 
-void USlotsComponent::SetSlotHidden(FSlotReference SlotRef, bool bIsHidden) {
-}
-
-void USlotsComponent::SetSlotClickable(FSlotReference A, bool clickable) {
+void USlotsComponent::SetSlotClickable(FSlotReference A, bool Clickable) {
 }
 
 void USlotsComponent::SetSlotBreakable(FSlotReference Slot, bool Breakable) {
 }
 
-void USlotsComponent::SetSlotAcceptsUnslottableItems(FSlotReference SlotRef, bool bAcceptsUnslottableItems) {
-}
-
 void USlotsComponent::SetSlotAcceptsItems(FSlotReference A, bool bAcceptsItems) {
 }
 
-void USlotsComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy) {
+void USlotsComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy) {
 }
 
 void USlotsComponent::ReleaseSlotItemForce(FSlotReference Slot, float RandomForce) {
 }
 
-void USlotsComponent::ReleaseItemWithEjectionImpulse(FSlotReference Slot, APhysicalItem* Item, bool NewOwner, bool FromTool, FVector ejectionImpulse, FVector ejectionImpulseOffset, bool bUpdatePhysicsState) {
-}
-
-void USlotsComponent::ReleaseItem(FSlotReference Slot, APhysicalItem* Item, bool NewOwner, bool FromTool, float RandomForce, bool bUpdatePhysicsState) {
+void USlotsComponent::ReleaseItem(FSlotReference Slot, APhysicalItem* Item, bool NewOwner, bool FromTool, float RandomForce) {
 }
 
 void USlotsComponent::OnSlotItemDestroyed(AActor* Actor) {
@@ -141,25 +115,6 @@ void USlotsComponent::OnSlotIndicatorClicked(FSlotReference Slot, TSubclassOf<UI
 void USlotsComponent::OnRep_SlotTransitions() {
 }
 
-void USlotsComponent::OnRep_SlotsAcceptItems() {
-}
-
-void USlotsComponent::OnRep_SlotRuleStatus() {
-}
-
-void USlotsComponent::OnRep_SlotClickability() {
-}
-
-void USlotsComponent::OnRep_SetSlotReserved() {
-}
-
-void USlotsComponent::MulticastCancelSlotBehaviorTerrainInterpolation_Implementation() {
-}
-
-FSlotReference USlotsComponent::MakeSlotFromExisting(const FSlotReference existingSlot, const FName& newSlotName, const FName sceneComponentName, const FName SocketName) {
-    return FSlotReference{};
-}
-
 FSlotReference USlotsComponent::MakeReference(FName SlotName) const {
     return FSlotReference{};
 }
@@ -168,16 +123,8 @@ ASlotConnection* USlotsComponent::MakeExclusiveConnection(FSlotReference A, FSlo
     return NULL;
 }
 
-ASlotConnection* USlotsComponent::MakeConnection(FSlotReference A, FSlotReference B, TSubclassOf<ASlotConnection> OverrideType, bool Visible, bool PlaySounds) {
+ASlotConnection* USlotsComponent::MakeConnection(FSlotReference A, FSlotReference B, TSubclassOf<ASlotConnection> OverrideType, bool Visible) {
     return NULL;
-}
-
-bool USlotsComponent::GetStreamingPowerConnectionsMergePowerNodes(FSlotReference Slot) {
-    return false;
-}
-
-bool USlotsComponent::GetStreamingPowerConnectionsCanChangeMergePowerNodes(FSlotReference Slot) {
-    return false;
 }
 
 ESlotType USlotsComponent::GetSlotType(FSlotReference Slot) {
@@ -212,7 +159,7 @@ TArray<APhysicalItem*> USlotsComponent::GetSlotItems(FSlotReference Slot) {
     return TArray<APhysicalItem*>();
 }
 
-APhysicalItem* USlotsComponent::GetSlotItem(FSlotReference Slot, int32 SubslotIndex) {
+APhysicalItem* USlotsComponent::GetSlotItem(FSlotReference Slot, int32 SubSlotIndex) {
     return NULL;
 }
 
@@ -232,45 +179,19 @@ FSlotReference USlotsComponent::GetSlotConnectedSlot(FSlotReference Slot) {
     return FSlotReference{};
 }
 
-TArray<USlotBehavior*> USlotsComponent::GetSlotBehaviors(FSlotReference Slot) {
-    return TArray<USlotBehavior*>();
-}
-
 void USlotsComponent::EmplaceSlotItem(FSlotReference Slot, APhysicalItem* Item, bool SnapTo, bool weld) {
 }
 
 void USlotsComponent::DestroySlotItem(FSlotReference Slot) {
 }
 
-void USlotsComponent::ConnectPowerToItem(FSlotReference SlotRef, APhysicalItem* Item) {
-}
-
 void USlotsComponent::BreakAllSlotConnections(FSlotReference Slot) {
-}
-
-void USlotsComponent::AuxUseRight(AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent) {
-}
-
-void USlotsComponent::AuxUseLeft(AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent) {
-}
-
-void USlotsComponent::AuxUseAll(AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent) {
-}
-
-void USlotsComponent::AuxUse(FSlotReference AuxSlot, AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent) {
-}
-
-void USlotsComponent::AuthoritySetSlotReserved(const FSlotReference& inSlotRef, const bool bInIsReserved) {
 }
 
 void USlotsComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(USlotsComponent, SlotTransitions);
-    DOREPLIFETIME(USlotsComponent, ReplicatedSlotClickability);
-    DOREPLIFETIME(USlotsComponent, ReplicatedSlotsAcceptItems);
-    DOREPLIFETIME(USlotsComponent, ReplicatedSlotRuleStatus);
-    DOREPLIFETIME(USlotsComponent, ReplicatedSlotReserveStatus);
 }
 
 

@@ -1,14 +1,14 @@
 #include "ControlComponent.h"
+//#include "Activation.h"
 #include "Templates/SubclassOf.h"
 
 UControlComponent::UControlComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
-    this->PlayerActivation = NULL;
-    this->UsingActivation = NULL;
+//    this->PlayerActivation = CreateDefaultSubobject<UActivation>(TEXT("PlayerActivation"));
+//    this->UsingActivation = CreateDefaultSubobject<UActivation>(TEXT("UsingActivation"));
     this->IsTool = false;
     this->PassToolToParent = false;
     this->ToolMaxDistance = 1000.00f;
-    this->bAppliesToolTierOverride = false;
-    this->ToolTierOverride = 0;
+    this->MultiToolTier = 2;
     this->MultiToolMode = EMultitoolMode::Multitool;
     this->OnlyTraceTerrain = false;
     this->AttachPing = true;
@@ -27,7 +27,7 @@ void UControlComponent::SetControlOwner(UControlComponent* NewControlOwner) {
 void UControlComponent::PingSymbol(TSubclassOf<UControlSymbol> Symbol) {
 }
 
-void UControlComponent::PingObjectSymbolAtLocation(UObject* WorldContextObject, UControlSymbol* Symbol, const FTransform& symbolTransform, UStaticMesh* MeshUsedAsIcon) {
+void UControlComponent::PingObjectSymbolAtLocation(UObject* WorldContextObject, UControlSymbol* Symbol, const FTransform& symbolTransform) {
 }
 
 void UControlComponent::PingObjectSymbol(UControlSymbol* Symbol) {

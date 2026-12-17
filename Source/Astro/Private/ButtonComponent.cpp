@@ -26,9 +26,6 @@ void UButtonComponent::SetFlashing(bool Flashing) {
 void UButtonComponent::SetCollisionComponent(UPrimitiveComponent* NewCollisionComponent) {
 }
 
-void UButtonComponent::SetAllShellMaterials(UMaterialInterface* Material) {
-}
-
 void UButtonComponent::OnShellReleased(UPrimitiveComponent* Component, FKey ButtonPressed) {
 }
 
@@ -49,10 +46,6 @@ bool UButtonComponent::IsEnabled() {
 }
 
 void UButtonComponent::Enable(bool Enabled) {
-}
-
-UMaterialInstanceDynamic* UButtonComponent::CreateShellDynamicMaterialInstance(int32 MaterialIndex, UMaterialInterface* Material) {
-    return NULL;
 }
 
 

@@ -16,5 +16,4 @@ public:
     
     ASTRO_API FSlotReference();
 };
-FORCEINLINE uint32 GetTypeHash(const FSlotReference) { return 0; }
 

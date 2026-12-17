@@ -3,17 +3,14 @@
 #include "Templates/SubclassOf.h"
 
 UItemComponent::UItemComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->bReplicates = true;
+    this->ItemType = NULL;
     this->StartingAmount = 0.00f;
     this->Discrete = false;
     // If this is a canister, how much can it hold? 
     this->Capacity = 1.00f;
-    this->ItemType = NULL;
     this->storedSubItemType = NULL;
     this->Amount = 0;
-}
-
-int32 UItemComponent::TakeItemRateDelta(float Rate, float DeltaTime) {
-    return 0;
 }
 
 int32 UItemComponent::TakeItemRate(float Rate) {
@@ -24,24 +21,20 @@ int32 UItemComponent::TakeItem(int32 TakeAmount) {
     return 0;
 }
 
-void UItemComponent::SetItemUsingFullness(TSubclassOf<UItemType> NewItemType, float Fullness, bool suppressItemDrainedFillChangeEventBroadcast) {
+bool UItemComponent::SetStoredItemSubTypeByFullness(TSubclassOf<UItemType> NewStoredSubItemType, float fullness) {
+    return false;
 }
 
-void UItemComponent::SetItem(TSubclassOf<UItemType> NewItemType, int32 NewAmount, bool suppressItemDrainedFillChangeEventBroadcast) {
+void UItemComponent::SetItemContainerTypeAndStoredSubItemType(TSubclassOf<UItemType> ItemContainerType, TSubclassOf<UItemType> NewStoredSubItemType, int32 NewAmount) {
 }
 
-float UItemComponent::SetAmountUsingFullness(float newFullness, bool suppressItemDrainedFillChangeEventBroadcast) {
-    return 0.0f;
+void UItemComponent::SetItem(TSubclassOf<UItemType> Type, int32 NewAmount) {
 }
 
-int32 UItemComponent::SetAmount(int32 NewAmount, bool suppressItemDrainedFillChangeEventBroadcast) {
-    return 0;
+void UItemComponent::SetAmount(int32 NewAmount) {
 }
 
-void UItemComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy) {
-}
-
-void UItemComponent::OnRepAmount(int32 previousAmount) {
+void UItemComponent::SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy) {
 }
 
 void UItemComponent::OnRep() {
@@ -67,11 +60,15 @@ bool UItemComponent::HaveItem(TSubclassOf<UItemType> Type) const {
     return false;
 }
 
-TSubclassOf<UItemType> UItemComponent::GetStoredSubItemTypeClass() const {
+bool UItemComponent::HasStoredItem() const {
+    return false;
+}
+
+UItemType* UItemComponent::GetStoredSubItemTypeDefaultObjectPointer() const {
     return NULL;
 }
 
-UItemType* UItemComponent::GetStoredSubItemTypeCDO() const {
+TSubclassOf<UItemType> UItemComponent::GetStoredSubItemType() const {
     return NULL;
 }
 
@@ -79,23 +76,7 @@ float UItemComponent::GetRecipeAmount() const {
     return 0.0f;
 }
 
-TSubclassOf<UItemType> UItemComponent::GetLiteralItemTypeClass() const {
-    return NULL;
-}
-
-UItemType* UItemComponent::GetLiteralItemTypeCDO() const {
-    return NULL;
-}
-
-int32 UItemComponent::GetInstanceCount(int32 maxNumInstances) const {
-    return 0;
-}
-
-TSubclassOf<UItemType> UItemComponent::GetFunctionalItemTypeClass() const {
-    return NULL;
-}
-
-UItemType* UItemComponent::GetFunctionalItemTypeCDO() const {
+UItemType* UItemComponent::GetItemType() const {
     return NULL;
 }
 
@@ -111,16 +92,6 @@ UItemComponent* UItemComponent::GetActorItemComponent(AActor* Actor) {
     return NULL;
 }
 
-void UItemComponent::ForceChangePrimaryItemTypeAndStoredSubItemTypeWithAmount(TSubclassOf<UItemType> primaryItemType, TSubclassOf<UItemType> NewStoredSubItemType, int32 NewAmount, bool suppressItemDrainedFillChangeEventBroadcast) {
-}
-
-void UItemComponent::ClearContainer() {
-}
-
-int32 UItemComponent::AddItemRateDelta(TSubclassOf<UItemType> Type, float Rate, float DeltaTime) {
-    return 0;
-}
-
 int32 UItemComponent::AddItemRate(TSubclassOf<UItemType> Type, float Rate) {
     return 0;
 }
@@ -129,7 +100,7 @@ int32 UItemComponent::AddItem(TSubclassOf<UItemType> Type, int32 AddAmount, bool
     return 0;
 }
 
-bool UItemComponent::AcceptsChangeInAmountForItemType(TSubclassOf<UItemType> itemTypeForChange, bool changeIsPositive) const {
+bool UItemComponent::AcceptsStoredSubItemTypeWithChangeInAmount(TSubclassOf<UItemType> NewStoredSubItemType, bool changeIsPositive) const {
     return false;
 }
 

@@ -7,109 +7,58 @@
 #include "Engine/NetSerialization.h"
 #include "Engine/NetSerialization.h"
 #include "EPhysicalItemMotionState.h"
-#include "EmplacementData.h"
 #include "ItemDropInWorldDelegateDelegate.h"
-#include "ItemDropInWorldTerrainDelegateDelegate.h"
-#include "OnMotionStateChangedExtendedInfoDelegate.h"
 #include "OnMovedDelegate.h"
-#include "OnPerformAuxUseOverrideDelegate.h"
 #include "OnPickedUpDelegate.h"
-#include "OnReplicationDataChangedDelegate.h"
-#include "OnSelectionRotationStartOrStopDelegate.h"
 #include "OnSlotReleasedDelegate.h"
 #include "PhysicalItemReplicatedState.h"
-#include "SignalDelegate.h"
+//#include "SignalDelegate.h"
 #include "SlotReference.h"
 #include "Templates/SubclassOf.h"
 #include "PhysicalItem.generated.h"
 
 class APawn;
 class APhysicalItem;
-class UActorEntityLinkComponent;
-class UAstroSaveCustomArchiveProxy;
 class UChildSlotComponent;
 class UClickableComponent;
 class UItemComponent;
 class UItemType;
 class UPhysicalMaterial;
 class UPrimitiveComponent;
-class UProceduralStateComponent;
 class USceneComponent;
 class USlotsComponent;
-class UStaticMesh;
 class UStaticMeshComponent;
 class UTerrainPhysicsComponent;
-class UTooltipComponent;
 class UWorldGravity;
 
 UCLASS(Blueprintable)
 class ASTRO_API APhysicalItem : public AActor {
     GENERATED_BODY()
 public:
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnOwnerChanged;
+//    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnPlacedInSlot;
     
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnItemUnpacked;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnPlacedInSlot;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnSpawnedInSlot;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnEmplacedInSlot;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnUnemplacedFromSlot;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnFullyEmplaced;
+//    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnEmplacedInSlot;
     
     UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnSlotReleased OnReleasedFromSlot;
     
     UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnReleasedFromSlotClientSafe;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FItemDropInWorldDelegate OnDroppedInWorld;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FItemDropInWorldTerrainDelegate OnDroppedInWorldTerrain;
     
     UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnPickedUp OnPickedUpFromWorld;
     
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnFailedToPickUpFromWorld;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnStartInWorld;
+//    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnStartInWorld;
     
     UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnMoved OnMoved;
     
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnMotionStateChanged;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnMotionStateChangedExtendedInfo OnMotionStateChangedExtendedInfo;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnSetCardinalDirection;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnReplicationDataChanged OnReplicationDataChanged;
-    
     UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     // ItemComponent
     UItemComponent* ItemComponent;
-    
-    UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, SaveGame, meta=(AllowPrivateAccess=true))
-    // EntityLinkComponent
-    UActorEntityLinkComponent* EntityLinkComponent;
     
     UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     // terrainComponent
@@ -117,9 +66,6 @@ public:
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UPrimitiveComponent* PlaceholderPrimitive;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    UStaticMesh* PlaceholderMesh;
     
     UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     // StaticMeshComponent
@@ -137,22 +83,11 @@ public:
     // SlotsComponent
     USlotsComponent* SlotsComponent;
     
-    UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    // TooltipComponent
-    UTooltipComponent* TooltipComponent;
-    
-    UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    // ProceduralState
-    UProceduralStateComponent* ProceduralState;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_EmplacementData, meta=(AllowPrivateAccess=true))
-    FEmplacementData EmplacementData;
+    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    FSlotReference EmplacementSlot;
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSlotReference CurrentSlot;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSlotReference PreviousSlot;
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FText ItemName;
@@ -198,12 +133,6 @@ public:
     // The tier of the object. 1 = T1, 2 = T2, etc. Controls fallback slot size, default package size, as well as walking speed
     int32 ToolMoveTier;
     
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 SlotTierSpawnOverride;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float PlacementSnapToGroundHeight;
-    
     UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     // Can this item be picked up and moved around with the cursor?
     bool IsMovable;
@@ -217,50 +146,12 @@ public:
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float SlotScale;
     
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bDestroyWhenDrained: 1;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    uint8 bCanForceUnbury: 1;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float PrintSpeedOverride;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnPerformAuxUseOverride AuxUseOverride;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnPerformAuxUseOverride ActuatorUseOverride;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnSelectionRotationStartOrStop OnPickedUpRotationStartOrStop;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FString> AutoWeldAllowedOverrideList;
-    
-protected:
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    APawn* MostRecentNetOwner;
-    
-    UPROPERTY(SimpleDisplay, BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
-    // Can this item be slotted?
-    bool IsUnslottable;
-    
+private:
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_ItemState, meta=(AllowPrivateAccess=true))
     FPhysicalItemReplicatedState ReplicatedState;
     
-private:
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    FEmplacementData PreviousEmplacementData;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    FPhysicalItemReplicatedState PreviousReplicatedState;
-    
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UPhysicalMaterial* DefaultPhysicalMaterial;
-    
-    UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    uint8 bIsAttachedToTerrain: 1;
     
 public:
     APhysicalItem(const FObjectInitializer& ObjectInitializer);
@@ -286,45 +177,33 @@ public:
     void SetPhysicsState(EPhysicalItemMotionState State, USceneComponent* AttachParent, const FName& SocketName, bool weld);
     
     UFUNCTION(BlueprintCallable)
-    void SetNonSimulatingPhysics();
-    
-    UFUNCTION(BlueprintCallable)
-    void SetIsAttachedToTerrain(bool isAttachedToTerrain);
-    
-    UFUNCTION(BlueprintCallable)
     void SetIndicatorPhysics();
     
     UFUNCTION(BlueprintCallable)
     void SetAttachPhysics(USceneComponent* Component, const FName& SocketName, bool DeWeld);
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void ServerTakePossession(APawn* controllingPawn, bool PhysicalMovement, bool PartOfSwap);
+    void ServerTakePossession(APawn* controllingPawn, bool PhysicalMovement);
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void ServerSlotSetItem(FSlotReference ItemSlot, int32 SubslotIndex, FSlotReference sourceTransitionSlot, bool useSourceTransform, bool FromTool, bool SlottedDuringInitialization, bool PartOfSwap, bool skipBundling, bool skipTransformUpdate);
+    void ServerSlotSetItem(FSlotReference ItemSlot, FSlotReference sourceTransitionSlot, bool useSourceTransform, bool FromTool);
     
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void ServerSlotReleaseItem(bool NewOwner, bool FromTool, float RandomForce, bool PartOfSwap);
+    void ServerSlotReleaseItem(bool NewOwner, bool FromTool, float RandomForce);
     
 private:
     UFUNCTION(BlueprintCallable, Server, Unreliable, WithValidation)
-    void ServerSlotEmplaceItem(FSlotReference Slot, int32 SubslotIndex, bool SnapTo, bool weld);
-    
-    UFUNCTION(BlueprintCallable, Server, Unreliable, WithValidation)
-    void ServerSetSlotCardinalDirection(uint8 Direction);
+    void ServerSlotEmplaceItem(FSlotReference Slot, bool SnapTo, bool weld);
     
 public:
     UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void ServerReleasePossession(UPrimitiveComponent* HitComponent, bool NewTerrainComponent, FVector HitLocation, FVector_NetQuantizeNormal HitNormal);
+    void ServerReleasePossession(UPrimitiveComponent* HitComponent, bool NewTerrainComponent, FVector_NetQuantize HitLocation, FVector_NetQuantize HitNormal);
     
 private:
     UFUNCTION(Server, Unreliable, WithValidation)
-    void ServerMove(FVector_NetQuantize100 clientLoc, float Scale, uint32 clientRot, uint8 clientRoll);
+    void ServerMove(FVector_NetQuantize100 ClientLoc, float Scale, uint32 clientRot, uint8 ClientRoll);
     
 public:
-    UFUNCTION(BlueprintCallable)
-    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
-    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void ReleasedFromSlot(bool FromTool, bool NewOwner);
     
@@ -332,7 +211,7 @@ public:
     FTransform PlacementTransform(const FHitResult& Hit);
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void PlacedInSlot(FSlotReference Slot, bool FromTool, bool SlottedDuringInitialization);
+    void PlacedInSlot(FSlotReference Slot, bool FromTool);
     
     UFUNCTION(BlueprintCallable)
     void PickUpFromWorld(bool PhysicalMovement);
@@ -340,25 +219,19 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void PickedUpFromWorld();
     
-    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void OnServerQuickClick();
-    
 private:
     UFUNCTION(BlueprintCallable)
-    void OnRep_ItemState();
-    
-    UFUNCTION(BlueprintCallable)
-    void OnRep_EmplacementData();
+    void OnRep_ItemState(FPhysicalItemReplicatedState OldState);
     
 public:
-    UFUNCTION(BlueprintCallable)
-    void OnPostDrained();
-    
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
-    void MulticastSetFullyEmplaced(FSlotReference Slot, int32 SubslotIndex);
+    void MulticastSetFullyEmplaced(FSlotReference Slot, int32 SubSlotIndex);
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void MulticastReleasedFromSlot(bool FromTool, bool NewOwner);
+    
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void MulticastPlacedInSlot(FSlotReference Slot, bool FromTool);
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void MulticastPickedUpFromWorld(bool PhysicalMovement);
@@ -372,26 +245,6 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     bool IsLarge();
     
-    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
-    bool IsFakeTerrainObject();
-    
-private:
-    UFUNCTION(BlueprintCallable)
-    void HandleIsBuriedChanged(UTerrainPhysicsComponent* terrainComp);
-    
-public:
-    UFUNCTION(BlueprintCallable)
-    void HandleForceUnburyItem();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    int32 GetSubSlotIndex() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    TSubclassOf<UItemType> GetStoredSubItemTypeClass() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    UItemType* GetStoredSubItemTypeCDO() const;
-    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     // The height of the printer, overrides the default determined height value if defined
     float GetPrinterHeight() const;
@@ -403,19 +256,13 @@ public:
     APhysicalItem* GetPickupItemDefault();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    EPhysicalItemMotionState GetMotionState() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
-    UPrimitiveComponent* GetMeshComponent() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    TSubclassOf<UItemType> GetLiteralItemTypeClass() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    UItemType* GetLiteralItemTypeCDO() const;
+    EPhysicalItemMotionState GetMotionState();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static float GetItemTypeDefaultScale(TSubclassOf<APhysicalItem> Type);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TSubclassOf<UItemType> GetItemType() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FText GetItemName() const;
@@ -424,13 +271,7 @@ public:
     UWorldGravity* GetGravity();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    TSubclassOf<UItemType> GetFunctionalItemTypeClass() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    UItemType* GetFunctionalItemTypeCDO() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    FString GetDebugString() const;
+    TSubclassOf<UItemType> GetContainedSubItemType() const;
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     UChildSlotComponent* GetBodySlotLegacy() const;
@@ -446,18 +287,6 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void DropInWorld(UPrimitiveComponent* Component, bool NewTerrainComponent, const FVector& Point, const FVector& Normal);
-    
-    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
-    FString DebugStringBlueprint() const;
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool CanNeverBeSlotted() const;
-    
-    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void AuthoritySetIsUnslottable(bool bIsUnslottable);
-    
-    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
-    bool AcceptsFakeTerrainObjectsAsTerrain();
     
 };
 

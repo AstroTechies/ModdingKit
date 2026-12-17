@@ -4,18 +4,15 @@
 
 AItemSlot::AItemSlot(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
-    this->slotType = ESlotType::Inert;
+    this->SlotType = ESlotType::Inert;
     this->BaseClassType = NULL;
     this->Subslot = NULL;
     this->ConnectionClass = NULL;
     this->SingleConnection = true;
     this->ItemBlocksConnection = true;
-    this->ConnectionBlocksItem = false;
+    this->AcceptsBundles = false;
     this->ConnectionTense = false;
     this->PowerIncomingOnly = false;
-    this->StreamingPowerConnectionsMergePowerNodes = false;
-    this->StreamingPowerConnectionsCanChangeMergeNodes = false;
-    this->CanAcceptUnslottableItems = false;
     this->IsTrailerHitch = false;
     this->SlotTier = 1;
     this->SlotTierCount = 1;

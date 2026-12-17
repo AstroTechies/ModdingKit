@@ -5,8 +5,6 @@
 #include "ControlledVehicleMovement.generated.h"
 
 class APlayerController;
-class UPowerComponent;
-class UWheeledChassisComponent;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UControlledVehicleMovement : public UActorComponent {
@@ -19,7 +17,7 @@ public:
     float TargetMovingValue;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool DoNotBindInputToControlComponent;
+    bool Controlled;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float RawThrottleValue;
@@ -31,31 +29,12 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bEnabled;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    bool bPhysicsEnabledCached;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    UWheeledChassisComponent* WheeledChassis;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UPowerComponent*> PowerComponents;
-    
 public:
     UControlledVehicleMovement(const FObjectInitializer& ObjectInitializer);
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-    UFUNCTION(BlueprintCallable)
-    void SetControlled(bool IsControlled);
-    
 private:
-    UFUNCTION(BlueprintCallable, Reliable, Server, WithValidation)
-    void SetAuthorityControlled(bool IsControlled);
-    
-public:
-    UFUNCTION(BlueprintCallable)
-    void OnUnmanned();
-    
     UFUNCTION(BlueprintCallable)
     void OnMove(APlayerController* Controller, const FVector& Direction);
     

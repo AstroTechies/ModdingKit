@@ -11,7 +11,7 @@ UCrackable::UCrackable(const FObjectInitializer& ObjectInitializer) : Super(Obje
     this->AddCameraTargetOffset = true;
     this->HideThreshold = 0.03f;
     this->PivotAngle = 3.14f;
-    this->cracked = false;
+    this->Cracked = false;
     this->TargetCrackedValue = 0.00f;
     this->CrackedValue = 0.00f;
     this->CameraCollisionOffset = 0.00f;

@@ -1,9 +1,13 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
+#include "Templates/SubclassOf.h"
 #include "ControlSymbol.generated.h"
 
 class AActor;
+class AResourceInfo;
+class UControlSymbol;
+class UStaticMesh;
 
 UCLASS(Blueprintable)
 class ASTRO_API UControlSymbol : public UObject {
@@ -13,10 +17,13 @@ public:
     FText Name;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FText TooltipSubtitle;
+    FText Description;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FText Description;
+    UStaticMesh* IconMesh;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<AResourceInfo> ResourceInfoType;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FString SoundEvent;
@@ -24,7 +31,7 @@ public:
     UControlSymbol();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    FText GetNameAllCaps() const;
+    static UStaticMesh* GetControlSymbolClassIconMesh(TSubclassOf<UControlSymbol> Symbol);
     
     UFUNCTION(BlueprintCallable)
     void ApplyToIconActor(AActor* Actor);

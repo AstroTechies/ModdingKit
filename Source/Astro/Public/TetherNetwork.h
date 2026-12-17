@@ -4,7 +4,6 @@
 #include "TetherNetwork.generated.h"
 
 class ASlotConnection;
-class UOxygenatorComponent;
 class UTetherAttachComponent;
 class UTetherNetwork;
 
@@ -13,38 +12,27 @@ class ASTRO_API UTetherNetwork : public UObject {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool hasOxygen;
+    bool HasOxygen;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool HaveConnectedOxygen;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IsTetherNetwork;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     TArray<UTetherAttachComponent*> AttachNodes;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<UTetherNetwork*> ConnectedOxygenProviderNetworks;
+    TArray<UTetherNetwork*> AttachedToNetworks;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<UTetherNetwork*> ConnectedTetherPostNetworks;
+    TArray<UTetherNetwork*> AttachedFromNetworks;
     
-private:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UOxygenatorComponent*> Oxygenators;
-    
-public:
     UTetherNetwork();
 
     UFUNCTION(BlueprintCallable)
-    void RemoveOxygenator(UOxygenatorComponent* oxygenator);
-    
-    UFUNCTION(BlueprintCallable)
     static void OnTetherConnectionDestroyed(const ASlotConnection* Connection);
-    
-    UFUNCTION(BlueprintCallable)
-    void OnOxygenatorSupplyingOxygenChanged(UOxygenatorComponent* oxygenator);
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool IsSupplyingOxygenToConsumers();
     
 };
 

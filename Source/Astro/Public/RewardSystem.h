@@ -26,7 +26,7 @@ public:
     URewardSystem();
 
     UFUNCTION(BlueprintCallable)
-    FRewardResult SelectReward(const FRewardSelectionParameters& params);
+    FRewardResult SelectReward(const FRewardSelectionParameters& Params);
     
     UFUNCTION(BlueprintCallable)
     bool MarkActorTypeAsResearched(TSubclassOf<AActor> actorType);

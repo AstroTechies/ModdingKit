@@ -10,7 +10,4 @@ bool AItemPadActor::ShouldDestroyOnPickup_Implementation() {
 }
 
 
-void AItemPadActor::OnOwnerDestroyed(AActor* deletingOwner) {
-}
-
 

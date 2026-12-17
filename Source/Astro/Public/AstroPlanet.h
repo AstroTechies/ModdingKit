@@ -3,55 +3,43 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
 #include "UObject/NoExportTypes.h"
-#include "GameplayTagContainer.h"
-#include "CustomGameModifierCollection.h"
-#include "CustomGameModifierData.h"
-#include "DeformationParamsT2.h"
-#include "AtmosphericResource.h"
-#include "CustomGamePlanetTags.h"
-#include "EPlanetIdentifier.h"
-#include "GatewayObjectPlacementProperties.h"
+#include "CreatedOctreeNode.h"
+#include "DeformableInterface.h"
+#include "DeformationParams.h"
 #include "SolarBody.h"
-#include "StormSpawnConfigurationData.h"
 #include "Templates/SubclassOf.h"
+#include "TerrainMaterial.h"
 #include "AstroPlanet.generated.h"
 
 class AActor;
 class ADayNight;
-class ANavpointManagerActor;
 class APlanetProxyActor;
-class UBoundedVoxelVolumeModifier;
+class AScatteredMeshDecoratorStreamer;
+class UAstroSaveCustomArchiveProxy;
+class UBiomeHazards;
 class UChildActorComponent;
+class UGlobalContext;
 class UItemType;
 class UMaterial;
 class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
-class UObject;
+class UPhysicalMaterial;
 class USceneComponent;
+class USphereComponent;
 class UStaticMeshComponent;
-class UVoxelVolumeComponent;
+class UTerrainBiomeProperties;
+class UTerrainInterface;
+class UTerrainModifier;
 
 UCLASS(Blueprintable)
-class ASTRO_API AAstroPlanet : public ASolarBody {
+class ASTRO_API AAstroPlanet : public ASolarBody, public IDeformableInterface {
     GENERATED_BODY()
 public:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    EPlanetIdentifier PlanetIdentifier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UItemType> PlanetItemType;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    UVoxelVolumeComponent* PlanetaryVoxelVolume;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
-    UVoxelVolumeComponent* DefaultVoxelVolume;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UObject*> CachedT2Deformables;
-    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FCustomGamePlanetTags CustomGamePlanetTags;
+    int32 Seed;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<int32> ExplicitSeeds;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool VerticalZLandingZone;
@@ -66,55 +54,28 @@ public:
     int32 Difficulty;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FAtmosphericResource> AtmosphericResources;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool Cutaway;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     bool CenterOrigin;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 MinDepth;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool RandomizeSeedForBuild;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool RandomizeSeedForPIE;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FTerrainMaterial DefaultMaterial;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float LodMultiplier;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float VoxelSize;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float WindIntensityModifier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FGameplayTagContainer AppliedCustomGamePlanetModifiers;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FCustomGameModifierData CustomGameGravityModifier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FCustomGameModifierData CustomGameSeedModifier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FCustomGameModifierData CustomGameAmbientWindRateModifier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FCustomGameModifierData CustomGameRandomWindRateModifier;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor AmbientColor;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float AmbientIntensity;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor DaytimeSkyColor;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float DaytimeSkyIntensity;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor NightSkyColor;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float NightSkyIntensity;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float FogFalloff;
@@ -135,16 +96,7 @@ public:
     FLinearColor FogColorFloor;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float DaytimeEnvironmentFogContribution;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor FogColorNightCeiling;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FLinearColor FogColorNightFloor;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float NighttimeEnvironmentFogContribution;
+    FLinearColor FogColorNight;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FLinearColor FogColorUnderground;
@@ -165,49 +117,31 @@ public:
     float FogSunHaloPower;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float WindScale;
+    float FogColorOffset;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float WindNoiseScale;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float WindNoiseMovement;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float WindDirectionChangeRate;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float WindIntensityChangeRate;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float AmbientWind;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float MaxFlightHeightAdjustment;
+    UPhysicalMaterial* DefaultPhysicalMaterial;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool UseWindIntensityDebugScalar;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    TArray<UTerrainModifier*> Modifiers;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float WindIntensityDebugScalar;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    TArray<UTerrainBiomeProperties*> BiomeProperties;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float AmbientWindDebugOverride;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    TArray<UBiomeHazards*> BiomeHazards;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool isStartingPlanet;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FStormSpawnConfigurationData StormConfiguration;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FGatewayObjectPlacementProperties GatewayObjectPlacementProperties;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<AActor> CrustFirewallClass;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<AActor> MantleFirewallClass;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<AActor> CoreFirewallClass;
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TMap<uint64, FCreatedOctreeNode> ExistingBlocks;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UMaterial* FogMaterial;
@@ -219,12 +153,27 @@ public:
     UMaterialParameterCollection* FogMaterialParameterCollection;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UGlobalContext* GlobalContext;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool IsLocallyVisible;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FGameplayTagContainer CustomGameTags;
+    AScatteredMeshDecoratorStreamer* DecoratorStreamer;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    USphereComponent* CenterComponent;
     
 protected:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    USceneComponent* OffsetComponent;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FTransform OffsetTransform;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UTerrainInterface* TerrainInterface;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UStaticMeshComponent* FogMesh;
     
@@ -234,17 +183,8 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     USceneComponent* ProxyMeshComponent;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UBoundedVoxelVolumeModifier*> GatewayObjectPlacementVoxelVolumeModifiers;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    AActor* LowRezClouds;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    AActor* LowRezProxyClouds;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    AActor* AtmostphericFeatures;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<FTerrainMaterial> TerrainMaterials;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -253,53 +193,63 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     ADayNight* DayNightActor;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
-    ANavpointManagerActor* NavpointManagerOwner;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, ReplicatedUsing=OnRep_CustomColors, meta=(AllowPrivateAccess=true))
+    TArray<FLinearColor> CustomColors;
     
 public:
     AAstroPlanet(const FObjectInitializer& ObjectInitializer);
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-private:
     UFUNCTION(BlueprintCallable)
-    void UpdateHasPlayersOnPlanet(ASolarBody* SolarBody);
-    
-public:
-    UFUNCTION(BlueprintCallable)
-    void SetIsStartingPlanet(bool NewIsStartingPlanet);
+    static void SetStaticItemType(TSubclassOf<UItemType> Type);
     
     UFUNCTION(BlueprintCallable)
-    void SetCustomGamePlanetModifierData(FCustomGameModifierData& modifierData);
+    static void SetStaticDeformation(const FDeformationParams& Params);
     
     UFUNCTION(BlueprintCallable)
-    void SetCustomGameModifiersFromGameState();
-    
-    UFUNCTION(BlueprintCallable)
-    void SetCustomGameModifiers(FCustomGameModifierCollection& ModifierCollection);
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    FLinearColor SampleFog(const FVector& Origin, const FVector& Ray) const;
+    FLinearColor SampleFog(const FVector& Origin, const FVector& Ray);
     
 private:
     UFUNCTION(BlueprintCallable)
-    void OnDeformationComplete(const FDeformationParamsT2& params);
+    void OnRep_CustomColors();
     
 public:
-    UFUNCTION(BlueprintCallable)
-    void LogCustomGameBiomeModifiersData();
-    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool LocationInAtmosphere(const FVector& Location);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    FVector GetWindDirectionAt(const FVector& Location, float& Intensity, float& stormIntensity);
+    FVector GetWindDirectionAt(const FVector& Location, float& Intensity) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FVector GetTerrainNormal(const FVector& Location);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    float GetRadius() const;
+    FTerrainMaterial GetTerrainMaterial(const FVector& Location);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetTerrainDensity(const FVector& Location);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    USceneComponent* GetTerrainBlock(const FVector& Location);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FTerrainMaterial GetStaticTerrainMaterial();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static TSubclassOf<UItemType> GetStaticItemType();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static float GetStaticItemMultiplier();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FDeformationParams GetStaticDeformation();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetRadius();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     APlanetProxyActor* GetProxy();
@@ -314,17 +264,16 @@ public:
     // Returns a vector that points North 
     FVector GetNorthVector();
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool GetHasPrimaryBiomeAtLocation(const FString& BiomeName, const FVector& Location, float MinBiomeWeight);
+    UFUNCTION(BlueprintCallable)
+    void GetHazardArray(const FVector& Location, TArray<UBiomeHazards*>& Biomes, TArray<float>& Weights);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     ADayNight* GetDayNightActor() const;
     
     UFUNCTION(BlueprintCallable)
-    void GetCustomGamePlanetModifierData(FCustomGameModifierCollection& outData);
+    void GetBiomeArray(const FVector& Location, TArray<UTerrainBiomeProperties*>& Biomes, TArray<float>& Weights);
     
-    UFUNCTION(BlueprintCallable)
-    void ClearCustomGameState();
-    
+
+    // Fix for true pure virtual functions not being implemented
 };
 

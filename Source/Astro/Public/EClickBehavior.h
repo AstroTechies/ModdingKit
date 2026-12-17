@@ -6,14 +6,9 @@ UENUM(BlueprintType)
 enum class EClickBehavior : uint8 {
     None,
     ClickDelegate,
-    CrackableActor,
-    Use,
     PhysicalItem,
-    ImmovablePhysicalItem,
     InteractionActor,
     Tool,
     Slot,
-    Actuator,
-    RailSpline,
 };
 

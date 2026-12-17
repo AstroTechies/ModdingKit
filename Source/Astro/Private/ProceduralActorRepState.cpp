@@ -2,7 +2,6 @@
 
 FProceduralActorRepState::FProceduralActorRepState() {
     this->ItemType = NULL;
-    this->CullingDistance = 0.00f;
-    this->bIsBuried = false;
+    this->LODFactor = 0.00f;
 }
 

@@ -3,22 +3,19 @@
 
 UChildSlotComponent::UChildSlotComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->ChildSlotClass = NULL;
-    this->SlottableItemsFiltrationList = NULL;
-    this->SlottableItemsFiltrationListBehavior = ESlottableItemsFiltrationListBehavior::Ignore;
-    this->AcceptInputItems = true;
-    this->bIgnoreDuringSlotOrgRules = false;
+    this->LockSlot = false;
     this->SlotVisible = true;
     this->Unclickable = false;
     this->Breakable = false;
     this->ConnectionPullAllowed = true;
     this->HideConnectorOnPull = true;
     this->GeneratesNoCollision = false;
-    this->AllowBodySlotAttach = false;
     this->WeldItems = true;
-    this->bSpawnStartingPhysicalItemPackaged = false;
-    this->AuxSlotType = EAuxSlotType::None;
     this->ConnectorType = ESlotConnectorType::Plug;
     this->Configuration = ESlotConfiguration::Vertical;
+    this->IsStorage = false;
+    this->IsTruck = false;
+    this->AllowBodySlotAttach = false;
     this->StartingItemType = NULL;
     this->StartingPhysicalItemType = NULL;
     this->StartingItemList = NULL;

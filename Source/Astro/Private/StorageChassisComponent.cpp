@@ -3,19 +3,14 @@
 #include "Templates/SubclassOf.h"
 
 UStorageChassisComponent::UStorageChassisComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->bReplicates = true;
     this->CanExit = true;
     this->IndicateExit = true;
     this->OwnerFacingBack = false;
+    this->CanEnter = true;
     this->TertiaryUsable = false;
     this->SaveOnEnter = false;
     this->CanTransferItemsAcrossConnections = false;
-    this->bPrioritizeNestedStorage = true;
-    this->bPassActuateEventsToSlottedItems = true;
-    this->bCanNest = true;
-    this->IsSpawnPoint = false;
-    this->IsNewPlayerSpawnPoint = false;
-    this->IsDefaultSpawnPoint = false;
-    this->SpawnPointPriority = 0;
 }
 
 void UStorageChassisComponent::TertiaryUse(APlayerController* Controller) {
@@ -28,26 +23,28 @@ bool UStorageChassisComponent::QueryTertiary(APlayerController* Controller, FTra
     return false;
 }
 
-void UStorageChassisComponent::OnRep_SlotIndicatorLocations() {
+bool UStorageChassisComponent::PlaceItemInConnectedSlotNetwork(APhysicalItem* Item, AActor* SourceOwner) {
+    return false;
 }
 
-void UStorageChassisComponent::OnRep_ActorAttachments() {
+int32 UStorageChassisComponent::PlaceDeformationDeltaInConnectedSlotNetwork(int32 sedimentAmount, TSubclassOf<UItemType> deformedItemType) {
+    return 0;
 }
 
-void UStorageChassisComponent::OnPlayerEnterExitAttachment(bool Entered) {
+bool UStorageChassisComponent::HasSlotThatCanContainItemStorageSubTypeWithChangeInAmount(TSubclassOf<UItemType> ItemType, bool isPositiveChange) {
+    return false;
 }
 
-void UStorageChassisComponent::OnOwnerDestroyed(AActor* Owner) {
+int32 UStorageChassisComponent::GiveStoredSubItemAmount(TSubclassOf<UItemType> SubItemType, int32 itemAmount) {
+    return 0;
 }
 
-void UStorageChassisComponent::ItemAmountChangeEventDrained(TSubclassOf<UItemType> ItemType) {
+bool UStorageChassisComponent::GiveItemInternal(APhysicalItem* Item) {
+    return false;
 }
 
-void UStorageChassisComponent::ItemAmountChangeEvent() {
-}
-
-TArray<FSlotReference> UStorageChassisComponent::GetUnmanagedSlots(bool bCheckingFullness) const {
-    return TArray<FSlotReference>();
+bool UStorageChassisComponent::GiveItemExternal(APhysicalItem* Item, AActor* SourceOwner) {
+    return false;
 }
 
 UStorageChassisComponent* UStorageChassisComponent::GetOutermostStorage(AActor* Actor, bool Inclusive) {
@@ -58,36 +55,16 @@ UStorageChassisComponent* UStorageChassisComponent::GetActorStorageChassisCompon
     return NULL;
 }
 
-USlotOrganizationRule* UStorageChassisComponent::FindRuleByName(FName RuleName) {
+FSlotReference UStorageChassisComponent::FindSlotThatCanContainItemStorageSubTypeWithChangeInAmount(TSubclassOf<UItemType> ItemType, bool isPositiveChange) {
+    return FSlotReference{};
+}
+
+APhysicalItem* UStorageChassisComponent::FindItemThatCanContainItemStorageSubTypeWithChangeInAmount(TSubclassOf<UItemType> ItemType, bool isPositiveChange) {
     return NULL;
 }
 
-int32 UStorageChassisComponent::ChangeDeformationDeltaInConnectedSlotNetwork(int32 sedimentAmount, TSubclassOf<UItemType> deformedItemType) {
-    return 0;
-}
-
-void UStorageChassisComponent::CalculateItemReservesInConnectedSlotNetwork(TSubclassOf<UItemType> ItemType, int32& outCurrentStoredItemAmount, int32& outMaxStorageSize) {
-}
-
-void UStorageChassisComponent::AuthoritySetOverrideParent(UStorageChassisComponent* NewOverrideParentStorage) {
-}
-
-void UStorageChassisComponent::AuthoritySetCanNest(bool canNest) {
-}
-
-bool UStorageChassisComponent::AuthorityPlaceItemInLocalStorage(APhysicalItem* Item) {
-    return false;
-}
-
-bool UStorageChassisComponent::AuthorityPlaceItemInConnectedSlotNetwork(APhysicalItem* Item, AActor* SourceOwner) {
-    return false;
-}
-
-void UStorageChassisComponent::AuthorityApplyOrganizationRules() {
-}
-
-int32 UStorageChassisComponent::AddItem(TSubclassOf<UItemType> ItemType, int32 ItemAmount) {
-    return 0;
+FSlotReference UStorageChassisComponent::FindAvailableSlot(APhysicalItem* Item) {
+    return FSlotReference{};
 }
 
 void UStorageChassisComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
@@ -95,7 +72,6 @@ void UStorageChassisComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProper
     
     DOREPLIFETIME(UStorageChassisComponent, ActorAttachments);
     DOREPLIFETIME(UStorageChassisComponent, OwnerFacingBack);
-    DOREPLIFETIME(UStorageChassisComponent, SlotIndicatorLocations);
 }
 
 

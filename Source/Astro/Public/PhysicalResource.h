@@ -1,10 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "PhysicalItem.h"
-#include "Templates/SubclassOf.h"
 #include "PhysicalResource.generated.h"
-
-class UItemType;
 
 UCLASS(Blueprintable)
 class ASTRO_API APhysicalResource : public APhysicalItem {
@@ -18,11 +15,8 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void SetView();
     
-    UFUNCTION(BlueprintCallable)
-    void PostDrained();
-    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void OnDrained(TSubclassOf<UItemType> ItemType);
+    void OnDrained();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsFull();
@@ -32,6 +26,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetFullness();
+    
+    UFUNCTION(BlueprintCallable)
+    void DoDrained();
     
 };
 

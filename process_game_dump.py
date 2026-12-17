@@ -221,6 +221,12 @@ def process(dump_path, log = False):
                     del file_data[i]
                     i -= 1
                     break
+            
+            # for EA also replace these for 4.15
+            file_data[i] = file_data[i].replace("(TargetInfo Target) : base(Target) {", "(TargetInfo Target) {")
+            file_data[i] = file_data[i].replace("(ReadOnlyTargetRules Target) : base(Target) {", "(TargetInfo Target) {")
+            #file_data[i] = file_data[i].replace("PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;", "")
+
             i += 1
 
         with open(file_path, 'w') as file_handle:

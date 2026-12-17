@@ -31,25 +31,13 @@ private:
     TSubclassOf<UUserWidget> LoadingScreenWidget;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UUserWidget> WaitForPlayerInputWidget;
-    
-    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UUserWidget> ConfirmChangeProfilesWidget;
-    
-    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UUserWidget> ReconnectControllerWidget;
-    
-    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UUserWidget> PlayTogetherPromptWidget;
+    TSubclassOf<UVirtualCursorWidget> WidgetClass;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UAstroErrorWidget> ErrorWidgetClass;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UAstroErrorWidget> SessionOperationInProgressWidgetClass;
-    
-    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UVirtualCursorWidget> WidgetClass;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     float CursorSize;

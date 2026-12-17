@@ -4,7 +4,6 @@
 #include "PlanetProxyActor.generated.h"
 
 class AAstroPlanet;
-class ASolarBody;
 
 UCLASS(Blueprintable)
 class ASTRO_API APlanetProxyActor : public AActor {
@@ -17,12 +16,6 @@ public:
 
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void OnSpawn();
-    
-    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void OnLocalPlayerPlanetSelectionEnd();
-    
-    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void OnLocalPlayerPlanetSelectionBegin(ASolarBody* playerHomeBody);
     
 };
 

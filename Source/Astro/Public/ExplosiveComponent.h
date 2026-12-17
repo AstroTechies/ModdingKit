@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "Templates/SubclassOf.h"
 #include "ExplosiveComponent.generated.h"
@@ -9,7 +8,6 @@
 class AActor;
 class UDamageType;
 class UExplosiveEffectsConfig;
-class UObject;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UExplosiveComponent : public UActorComponent {
@@ -17,9 +15,6 @@ class ASTRO_API UExplosiveComponent : public UActorComponent {
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float Power;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    float AutoResourceGenerationPercentage;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float CombineExplosionsRadiusRatio;
@@ -41,6 +36,9 @@ public:
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    AActor* attachedActor;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float CombinedPower;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -53,17 +51,14 @@ public:
     UExplosiveComponent(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void SetDetonationTimerPaused(bool bIsPaused);
-    
-    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void SetDetonationTimer(float DeltaTime);
     
-protected:
-    UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
-    void MulticastWreckageDestroyAudio(FTransform xform, UObject* contextObject);
-    
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    bool ExplosiveDestroyActor(AActor* ToDestroy, bool GetOutermostActor);
+    void SetAttachedActor(AActor* NewAttachedActor);
+    
+protected:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    bool ExplosiveDestroyActor(AActor* ToDestroy);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void DoExplosionDeformation(const FVector Location, float Radius);
@@ -79,9 +74,8 @@ protected:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void DamageActor(AActor* Actor, const FVector Direction, float Intensity);
     
-public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void CancelDetonationTimer();
+    bool CombineExplosions();
     
 };
 

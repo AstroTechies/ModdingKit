@@ -10,25 +10,10 @@ public:
     UAstroChickenBitsControls();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Vehicles_ShowDrillDebugVis();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Vehicles_ApplyDrillDeformations();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Vehicles_AllowConstraintConnections();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Menu_AlwaysPlayIntroCutscene();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Menu_AllowSaveFileRenaming();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static int32 GetCvar_Menu_AllowSaveFileDuplication();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
     static int32 GetCvar_Controls_UseItemMoveTierRestrictions();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 GetCvar_Controls_UseExamine();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static int32 GetCvar_Controls_UseActiveGrab();

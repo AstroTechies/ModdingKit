@@ -9,8 +9,10 @@ UAstroEngine::UAstroEngine() {
     this->HLODColorationColors.AddDefaulted(7);
     this->StreamingAccuracyColors.AddDefaulted(5);
     this->StatColorMappings.AddDefaulted(3);
-    this->ActiveClassRedirects.AddDefaulted(6);
-    this->NetDriverDefinitions.AddDefaulted(2);
+    this->ActiveGameNameRedirects.AddDefaulted(5);
+    this->ActiveClassRedirects.AddDefaulted(384);
+    this->ActiveStructRedirects.AddDefaulted(20);
+    this->NetDriverDefinitions.AddDefaulted(1);
 }
 
 

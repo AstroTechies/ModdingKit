@@ -1,27 +1,25 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "SlotIndicatorDefinition.h"
+#include "Templates/SubclassOf.h"
 #include "SubslotIndicatorType.generated.h"
 
-class UMaterialInterface;
-class UPrimitiveComponent;
-class UTooltipComponent;
+class UItemType;
 
 USTRUCT(BlueprintType)
 struct FSubslotIndicatorType {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSlotIndicatorDefinition IndicatorDefinition;
+    TSubclassOf<UItemType> Type;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    UPrimitiveComponent* SlotIndicator;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UItemType> StoredItemType;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    TArray<UMaterialInterface*> SlotIndicatorOriginalMaterials;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool ResourceInfo;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
-    UTooltipComponent* IndicatorTooltipComponent;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool QuickButton;
     
     ASTRO_API FSubslotIndicatorType();
 };

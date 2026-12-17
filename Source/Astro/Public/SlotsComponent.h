@@ -1,26 +1,21 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
-#include "Engine/EngineBaseTypes.h"
 #include "ESlotConfiguration.h"
 #include "ESlotConnectorType.h"
 #include "ESlotType.h"
 #include "Slot.h"
-#include "SlotIndicatorDefinition.h"
 #include "SlotReference.h"
 #include "SlotTransition.h"
 #include "Templates/SubclassOf.h"
 #include "SlotsComponent.generated.h"
 
 class AActor;
-class AAstroPlayerController;
 class APhysicalItem;
 class ASlotConnection;
 class UAstroSaveCustomArchiveProxy;
 class UItemType;
-class USlotBehavior;
 class USlotDelegates;
 class USlotsComponent;
 class UStaticMeshComponent;
@@ -38,23 +33,6 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_SlotTransitions, meta=(AllowPrivateAccess=true))
     TArray<FSlotTransition> SlotTransitions;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TMap<TSubclassOf<APhysicalItem>, float> CustomIndicatorScale;
-    
-private:
-    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_SlotClickability, meta=(AllowPrivateAccess=true))
-    TArray<uint32> ReplicatedSlotClickability;
-    
-    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_SlotsAcceptItems, meta=(AllowPrivateAccess=true))
-    TArray<uint32> ReplicatedSlotsAcceptItems;
-    
-    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_SlotRuleStatus, meta=(AllowPrivateAccess=true))
-    TArray<uint32> ReplicatedSlotRuleStatus;
-    
-    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_SetSlotReserved, meta=(AllowPrivateAccess=true))
-    TArray<uint32> ReplicatedSlotReserveStatus;
-    
-public:
     USlotsComponent(const FObjectInitializer& ObjectInitializer);
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -84,7 +62,10 @@ public:
     static bool SlotsEqual(FSlotReference A, FSlotReference B);
     
     UFUNCTION(BlueprintCallable)
-    static int32 SlotPushIndicatorItemTypes(FSlotReference Slot, int32 Count, TArray<int32>& OutSubslotIndices, const FSlotIndicatorDefinition& IndicatorDefinition);
+    static int32 SlotPushIndicatorItemTypesWithSubtype(FSlotReference Slot, TSubclassOf<UItemType> ContainerType, TSubclassOf<UItemType> containedType, int32 Count, bool ResourceInfo, bool shortcutButton);
+    
+    UFUNCTION(BlueprintCallable)
+    static int32 SlotPushIndicatorItemTypes(FSlotReference Slot, TSubclassOf<UItemType> Type, int32 Count, bool ResourceInfo, bool shortcutButton);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool SlotPowerIncomingOnly(FSlotReference Slot);
@@ -105,66 +86,39 @@ public:
     static void SlotDestroyIndicators(FSlotReference Slot);
     
     UFUNCTION(BlueprintCallable)
-    static int32 SlotAttemptToPushIndicatorIntoSpecificSubslot(const FSlotReference& Slot, int32 SubslotIndex, const FSlotIndicatorDefinition& IndicatorDefinition);
-    
-    UFUNCTION(BlueprintCallable)
-    static bool SlotAttemptToChangeItemAmountNormalized(FSlotReference Slot, TSubclassOf<UItemType> ItemType, float normalizedAmount);
-    
-    UFUNCTION(BlueprintCallable)
-    static bool SlotAddIndicatorItemTypeAttemptPackage(FSlotReference Slot, TSubclassOf<UItemType> ItemType);
-    
-    UFUNCTION(BlueprintCallable)
-    static bool SlotAddIndicatorItemType(FSlotReference Slot, TSubclassOf<UItemType> ItemType);
-    
-    UFUNCTION(BlueprintCallable)
-    static bool SlotAddIndicatorItemAttemptPackage(FSlotReference Slot, TSubclassOf<APhysicalItem> Type);
+    static bool SlotAttemptToChangeOrStoreSubItemAmountNormalized(FSlotReference Slot, TSubclassOf<UItemType> Type, float normalizedAmount);
     
     UFUNCTION(BlueprintCallable)
     static bool SlotAddIndicatorItem(FSlotReference Slot, TSubclassOf<APhysicalItem> Type);
     
     UFUNCTION(BlueprintCallable)
-    static bool SlotAcceptsItemTypeWithChangeInAmount(FSlotReference Slot, TSubclassOf<UItemType> ItemType, bool isChangePositive);
+    static bool SlotAcceptsStoredSubItemTypeWithChangeInAmount(FSlotReference Slot, TSubclassOf<UItemType> Type, bool isChangePositive);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool SlotAcceptsItem(FSlotReference Slot, APhysicalItem* Item);
     
     UFUNCTION(BlueprintCallable)
-    void SetTracePrimitivesAsleep(bool bAreAsleep);
-    
-    UFUNCTION(BlueprintCallable)
-    void SetStreamingPowerConnectionsMergePowerNodes(FSlotReference Slot, bool MergeNodes);
-    
-    UFUNCTION(BlueprintCallable)
     static void SetSlotRelativeTransform(FSlotReference Slot, FTransform Transform);
     
     UFUNCTION(BlueprintCallable)
-    static void SetSlotHidden(FSlotReference SlotRef, bool bIsHidden);
-    
-    UFUNCTION(BlueprintCallable)
-    static void SetSlotClickable(FSlotReference A, bool clickable);
+    static void SetSlotClickable(FSlotReference A, bool Clickable);
     
     UFUNCTION(BlueprintCallable)
     static void SetSlotBreakable(FSlotReference Slot, bool Breakable);
-    
-    UFUNCTION(BlueprintCallable)
-    static void SetSlotAcceptsUnslottableItems(FSlotReference SlotRef, bool bAcceptsUnslottableItems);
     
     UFUNCTION(BlueprintCallable)
     static void SetSlotAcceptsItems(FSlotReference A, bool bAcceptsItems);
     
 private:
     UFUNCTION(BlueprintCallable)
-    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* proxy);
+    void SaveGameSerializeCustom(UAstroSaveCustomArchiveProxy* Proxy);
     
 public:
     UFUNCTION(BlueprintCallable)
     static void ReleaseSlotItemForce(FSlotReference Slot, float RandomForce);
     
     UFUNCTION(BlueprintCallable)
-    static void ReleaseItemWithEjectionImpulse(FSlotReference Slot, APhysicalItem* Item, bool NewOwner, bool FromTool, FVector ejectionImpulse, FVector ejectionImpulseOffset, bool bUpdatePhysicsState);
-    
-    UFUNCTION(BlueprintCallable)
-    static void ReleaseItem(FSlotReference Slot, APhysicalItem* Item, bool NewOwner, bool FromTool, float RandomForce, bool bUpdatePhysicsState);
+    static void ReleaseItem(FSlotReference Slot, APhysicalItem* Item, bool NewOwner, bool FromTool, float RandomForce);
     
     UFUNCTION(BlueprintCallable)
     void OnSlotItemDestroyed(AActor* Actor);
@@ -175,26 +129,6 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnRep_SlotTransitions();
     
-protected:
-    UFUNCTION(BlueprintCallable)
-    void OnRep_SlotsAcceptItems();
-    
-    UFUNCTION(BlueprintCallable)
-    void OnRep_SlotRuleStatus();
-    
-    UFUNCTION(BlueprintCallable)
-    void OnRep_SlotClickability();
-    
-    UFUNCTION(BlueprintCallable)
-    void OnRep_SetSlotReserved();
-    
-public:
-    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
-    void MulticastCancelSlotBehaviorTerrainInterpolation();
-    
-    UFUNCTION(BlueprintCallable)
-    FSlotReference MakeSlotFromExisting(const FSlotReference existingSlot, const FName& newSlotName, const FName sceneComponentName, const FName SocketName);
-    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FSlotReference MakeReference(FName SlotName) const;
     
@@ -202,13 +136,7 @@ public:
     static ASlotConnection* MakeExclusiveConnection(FSlotReference A, FSlotReference B, TSubclassOf<ASlotConnection> OverrideType);
     
     UFUNCTION(BlueprintCallable)
-    static ASlotConnection* MakeConnection(FSlotReference A, FSlotReference B, TSubclassOf<ASlotConnection> OverrideType, bool Visible, bool PlaySounds);
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool GetStreamingPowerConnectionsMergePowerNodes(FSlotReference Slot);
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool GetStreamingPowerConnectionsCanChangeMergePowerNodes(FSlotReference Slot);
+    static ASlotConnection* MakeConnection(FSlotReference A, FSlotReference B, TSubclassOf<ASlotConnection> OverrideType, bool Visible);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static ESlotType GetSlotType(FSlotReference Slot);
@@ -235,7 +163,7 @@ public:
     static TArray<APhysicalItem*> GetSlotItems(FSlotReference Slot);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    static APhysicalItem* GetSlotItem(FSlotReference Slot, int32 SubslotIndex);
+    static APhysicalItem* GetSlotItem(FSlotReference Slot, int32 SubSlotIndex);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static TArray<ASlotConnection*> GetSlotExternalConnections(FSlotReference Slot);
@@ -249,9 +177,6 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FSlotReference GetSlotConnectedSlot(FSlotReference Slot);
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static TArray<USlotBehavior*> GetSlotBehaviors(FSlotReference Slot);
-    
     UFUNCTION(BlueprintCallable)
     static void EmplaceSlotItem(FSlotReference Slot, APhysicalItem* Item, bool SnapTo, bool weld);
     
@@ -259,25 +184,7 @@ public:
     static void DestroySlotItem(FSlotReference Slot);
     
     UFUNCTION(BlueprintCallable)
-    static void ConnectPowerToItem(FSlotReference SlotRef, APhysicalItem* Item);
-    
-    UFUNCTION(BlueprintCallable)
     static void BreakAllSlotConnections(FSlotReference Slot);
-    
-    UFUNCTION(BlueprintCallable)
-    void AuxUseRight(AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent);
-    
-    UFUNCTION(BlueprintCallable)
-    void AuxUseLeft(AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent);
-    
-    UFUNCTION(BlueprintCallable)
-    void AuxUseAll(AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent);
-    
-    UFUNCTION(BlueprintCallable)
-    void AuxUse(FSlotReference AuxSlot, AAstroPlayerController* Controller, TEnumAsByte<EInputEvent> InputEvent);
-    
-    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void AuthoritySetSlotReserved(const FSlotReference& inSlotRef, const bool bInIsReserved);
     
 };
 

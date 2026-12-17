@@ -6,26 +6,25 @@
 #include "ClickQueryDelegateDelegate.h"
 #include "ControlSwitchDelegate.h"
 #include "EMultitoolMode.h"
-#include "HandleToolSignalDelegate.h"
-#include "MultitoolTargetSignalDelegate.h"
+//#include "HandleToolSignalDelegate.h"
+//#include "MultitoolTargetSignalDelegate.h"
 #include "OnMoveDelegate.h"
 #include "ReceiveToolLocationDelegate.h"
 #include "SlotReference.h"
 #include "SymbolEventDelegate.h"
 #include "Templates/SubclassOf.h"
-#include "ToolDoClickSignalDelegate.h"
+//#include "ToolDoClickSignalDelegate.h"
 #include "ControlComponent.generated.h"
 
 class AActor;
 class APhysicalItem;
 class APlayerController;
-class UActivation;
+//class UActivation;
 class UControlComponent;
 class UControlSymbol;
 class UControlSymbolEvents;
 class UObject;
 class USceneComponent;
-class UStaticMesh;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ASTRO_API UControlComponent : public UActorComponent {
@@ -34,11 +33,11 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnMove OnMove;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    UActivation* PlayerActivation;
+//    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    UActivation* PlayerActivation;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    UActivation* UsingActivation;
+//    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    UActivation* UsingActivation;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool IsTool;
@@ -50,10 +49,7 @@ public:
     float ToolMaxDistance;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool bAppliesToolTierOverride;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 ToolTierOverride;
+    int32 MultiToolTier;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EMultitoolMode MultiToolMode;
@@ -79,14 +75,14 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FReceiveToolLocation OnReceiveToolLocation;
     
-    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FHandleToolSignal ToolTick;
+//    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FHandleToolSignal ToolTick;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FMultitoolTargetSignal ToolMultitoolLocation;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FMultitoolTargetSignal ToolMultitoolLocation;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FToolDoClickSignal ToolDoInteraction;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FToolDoClickSignal ToolDoInteraction;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FSlotReference OutSlot;
@@ -129,7 +125,7 @@ public:
     void PingSymbol(TSubclassOf<UControlSymbol> Symbol);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-    static void PingObjectSymbolAtLocation(UObject* WorldContextObject, UControlSymbol* Symbol, const FTransform& symbolTransform, UStaticMesh* MeshUsedAsIcon);
+    static void PingObjectSymbolAtLocation(UObject* WorldContextObject, UControlSymbol* Symbol, const FTransform& symbolTransform);
     
     UFUNCTION(BlueprintCallable)
     void PingObjectSymbol(UControlSymbol* Symbol);

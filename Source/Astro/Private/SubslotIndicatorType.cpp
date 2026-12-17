@@ -1,7 +1,9 @@
 #include "SubslotIndicatorType.h"
 
 FSubslotIndicatorType::FSubslotIndicatorType() {
-    this->SlotIndicator = NULL;
-    this->IndicatorTooltipComponent = NULL;
+    this->Type = NULL;
+    this->StoredItemType = NULL;
+    this->ResourceInfo = false;
+    this->QuickButton = false;
 }
 

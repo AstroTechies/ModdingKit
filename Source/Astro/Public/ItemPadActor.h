@@ -26,9 +26,5 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void OnSpawn(bool withTool, UPrimitiveComponent* Component, const FVector& Point, const FVector& Normal);
     
-private:
-    UFUNCTION(BlueprintCallable)
-    void OnOwnerDestroyed(AActor* deletingOwner);
-    
 };
 

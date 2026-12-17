@@ -3,7 +3,6 @@
 #include "Components/ActorComponent.h"
 #include "OnUpdateRailCartDelegate.h"
 #include "RailItem.h"
-#include "SlotReference.h"
 #include "RailComponent.generated.h"
 
 class AActor;
@@ -24,9 +23,6 @@ public:
     TArray<FRailItem> RailItems;
     
 private:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    FSlotReference NotifySlot;
-    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     ASlotConnection* OwnerConnection;
     

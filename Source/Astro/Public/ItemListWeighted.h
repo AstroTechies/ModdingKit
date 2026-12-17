@@ -13,7 +13,7 @@ class ASTRO_API UItemListWeighted : public UObject {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FItemSpecifier> itemTypes;
+    TArray<FItemSpecifier> ItemTypes;
     
     UItemListWeighted();
 

@@ -2,7 +2,7 @@
 #include "ESlotType.h"
 
 APowerSlot::APowerSlot(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
-    this->slotType = ESlotType::Power;
+    this->SlotType = ESlotType::Power;
 }
 
 void APowerSlot::SetPoweredTrue() {

@@ -23,7 +23,7 @@ public:
     FSlotReference SourceSlot;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 SubslotIndex;
+    int32 SubSlotIndex;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 SourceSubSlotIndex;

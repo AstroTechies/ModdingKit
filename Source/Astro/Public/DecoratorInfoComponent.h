@@ -1,7 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "SignalDelegate.h"
+//#include "SignalDelegate.h"
 #include "DecoratorInfoComponent.generated.h"
 
 class AAstroPlanet;
@@ -13,8 +13,8 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     AAstroPlanet* Planet;
     
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FSignal OnDecoratorSpawn;
+//    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+//    FSignal OnDecoratorSpawn;
     
     UDecoratorInfoComponent(const FObjectInitializer& ObjectInitializer);
 

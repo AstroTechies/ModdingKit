@@ -3,6 +3,7 @@
 #include "UObject/NoExportTypes.h"
 #include "OrbitalReplicatedData.generated.h"
 
+class APlayController;
 class ASolarBody;
 class USceneComponent;
 
@@ -17,9 +18,6 @@ public:
     USceneComponent* SourceComponent;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FTransform SourceComponentTransform;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     ASolarBody* SourceOrbitingBody;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
@@ -27,9 +25,6 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, SaveGame, meta=(AllowPrivateAccess=true))
     USceneComponent* TargetComponent;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FTransform TargetComponentTransform;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     ASolarBody* TargetOrbitingBody;
@@ -41,9 +36,6 @@ public:
     USceneComponent* CurrentComponent;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    FTransform CurrentComponentTransform;
-    
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
     ASolarBody* CurrentOrbitingBody;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
@@ -53,10 +45,10 @@ public:
     float TravelDistance;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    float LaunchLength;
+    TArray<APlayController*> ControllingPlayers;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, SaveGame, meta=(AllowPrivateAccess=true))
-    float InterplanetaryTravelRangeMultiplier;
+    float LaunchLength;
     
     ASTRO_API FOrbitalReplicatedData();
 };
