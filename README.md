@@ -14,7 +14,7 @@ Pre-requisites:
 4. Open the custom engine by navigating to the `Engine\Binaries\Win64\UE4Editor.exe` file within the unzipped custom engine directory. You may wish to make a shortcut to this file.
 5. Under "Recent Projects", click "More" then "Browse," and navigate to the new ModdingKit's Astro.uproject. If prompted to build modules, press "Yes".
 
-You can update the ModdingKit by opening a terminal window and executing `git pull --recurse-submodules` within its directory. Within the editor, assets can be converted from cooked to uncooked by right-clicking on the asset and selecting "Make Uncooked Blueprint Copy". Your uncooked mods can be copied between kits by copy-and-pasting the uncooked .uasset files between the Content directories.
+To update, open a terminal window, execute `git pull --recurse-submodules` within the directory, execute "ForceRebuild.bat", and re-open the project. Assets can be converted to uncooked by right-clicking on the asset in-editor and selecting "Make Uncooked Blueprint Copy". Your uncooked mods can be copied between kits by copy-and-pasting the uncooked .uasset files between the Content directories.
 
 ## Contributions
 Please feel free to submit issues or pull requests to this project. It is requested that you modify the LICENSE.md file as part of your pull request to provide a license agreement for any files or directories that you contribute to the project.
