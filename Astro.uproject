@@ -28,6 +28,10 @@
 		{
 			"Name": "AndroidPermission",
 			"Enabled": false
+		},
+		{
+			"Name": "BPRoundTripAuthoring",
+			"Enabled": false
 		}
 	]
 }

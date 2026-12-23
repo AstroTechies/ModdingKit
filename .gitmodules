@@ -2,3 +2,6 @@
 	path = Plugins/Suzie
 	url = https://github.com/atenfyr/Suzie
 	branch = 4.27
+[submodule "Plugins/Meatload"]
+	path = Plugins/Meatload
+	url = https://github.com/Buckminsterfullerene02/Meatload.git
