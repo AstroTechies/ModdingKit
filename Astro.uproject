@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "4.27",
+	"EngineAssociation": "{59F7EAB9-4523-D740-922D-91BEFF03F8CA}",
 	"Category": "",
 	"Description": "",
 	"Modules": [
@@ -22,7 +22,7 @@
 	],
 	"Plugins": [
 		{
-			"Name": "ReplicationGraph",
+			"Name": "Suzie",
 			"Enabled": true
 		}
 	]

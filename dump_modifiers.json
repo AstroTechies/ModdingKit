@@ -1,10 +1,10 @@
 {
     "STATICS": {
         "MODULES_TO_INCLUDE": ["Astro", "MessageOfTheDay", "Terrain2"],
-        "BANNED_MODULES": ["AstroOnline", "AstroPlayFab", "AstroPlayFabBPL", "AnalyticsBlueprintLibrary", "HockeySDK"],
+        "BANNED_MODULES": ["AstroOnline", "AstroPlayFab", "AstroPlayFabBPL", "AnalyticsBlueprintLibrary", "HockeySDK", "ReplicationGraph"],
         "FORCE_BAN_NAMES_WHEN_IMPORTED": [],
         "FORCE_BAN_NAMES": ["StoreWidgetClass", "StoreWidgetInstance", "SpecificCustomizationContent", "MicroTxnStoreGlobals", "AnalyticsEventAttr", "RawDistributionFloat", "PlanetEffectRelevancyChanged", "OnConfigPlayfabCacheUpdateFailedMulticastDelegate", "OnConfigMetaDataCachePlayfabUpdateFailedMulticastDelegate", "OnConfigCacheUpdatedDelegate", "OnCGMConfigPublishedDelegate", "OnConfigImportFailedMulticastDelegate", "OnConfigImportSucceededMulticastDelegate", "OnConfigLocalCacheUpdateFailedMulticastDelegate", "OnRespawnTokenCountUpdated", "OnIsCustomGameChanged", "OnCustomGameSettingsChanged", "OnCustomGameSettingModified"],
-        "DELETE_ALL_FILES_CONTAINING_IN_TITLE": ["AstroStore", "AstroVirtualCurrency", "AstroMicroTxn", "AstroPlatformSpecificCustomizationContent", "AstroAnalytics", "DlcManager", "PlayFabTxnManager", "SegmentedInt", "SegmentedString"],
+        "DELETE_ALL_FILES_CONTAINING_IN_TITLE": ["ReplicationGraph", "AstroStore", "AstroVirtualCurrency", "AstroMicroTxn", "AstroPlatformSpecificCustomizationContent", "AstroAnalytics", "DlcManager", "PlayFabTxnManager", "SegmentedInt", "SegmentedString"],
         "REMOVE_BP_ACCESS": ["ComponentReference", "RepMovement"] 
     },
     "GLOBAL_MODIFIER": {

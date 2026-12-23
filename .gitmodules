@@ -1,0 +1,4 @@
+[submodule "Plugins/Suzie"]
+	path = Plugins/Suzie
+	url = https://github.com/atenfyr/Suzie
+	branch = 4.27

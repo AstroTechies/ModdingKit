@@ -18,7 +18,6 @@ public class Astro : ModuleRules {
             "LevelSequence",
             "MessageOfTheDay",
             "PhysicsCore",
-            "ReplicationGraph",
             "SlateCore",
             "Terrain2",
             "UMG",

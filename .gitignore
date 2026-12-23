@@ -12,6 +12,7 @@ Plugins/ModDeployer/integrator/ModIntegrator.log
 Plugins/ModDeployer/integrator/ModIntegrator
 Plugins/ModDeployer/integrator/*.dll
 Plugins/ModDeployer/integrator/*.so
+Plugins/Wwise
 *.sln
-
+*_WwiseProject
 
