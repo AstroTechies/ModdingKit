@@ -13,6 +13,7 @@ Plugins/ModDeployer/integrator/ModIntegrator
 Plugins/ModDeployer/integrator/*.dll
 Plugins/ModDeployer/integrator/*.so
 Plugins/Wwise
+Plugins/GameAssetExporter
 *.sln
 *_WwiseProject
 Content/Developers
