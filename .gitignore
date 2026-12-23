@@ -15,4 +15,6 @@ Plugins/ModDeployer/integrator/*.so
 Plugins/Wwise
 *.sln
 *_WwiseProject
+Content/Developers
+Content/Collections
 
