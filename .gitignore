@@ -3,6 +3,7 @@ Binaries/**
 Build/**
 Intermediate/**
 Saved/**
+Script/**
 .vs/**
 Plugins/*/Binaries
 Plugins/*/Build
@@ -18,4 +19,4 @@ Plugins/GameAssetExporter
 *_WwiseProject
 Content/Developers
 Content/Collections
-
+Content/Mods/atenfyr/TestMod/**
