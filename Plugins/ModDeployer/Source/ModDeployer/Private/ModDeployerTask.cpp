@@ -275,7 +275,7 @@ bool FModDeployerTask::RunIntegrate_Inner()
 		downloader.SyncEvent->Wait();
 	}
 
-	FString integratorOutput = ParentModDeployer->ExecuteIntegrator(TEXT("-v --extract_lua --enable_custom_routines -i ") + (ParentModDeployer->DescriptorData->PaksFolder).Replace(*localappdataConstStr, *localappdata, ESearchCase::IgnoreCase).Replace(*homeConstStr, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr2, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr3, *homeEnvVar, ESearchCase::IgnoreCase) + TEXT(" -g ") + ParentModDeployer->DescriptorData->InstallationPaksFolder.Replace(*localappdataConstStr, *localappdata, ESearchCase::IgnoreCase).Replace(*homeConstStr, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr2, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr3, *homeEnvVar, ESearchCase::IgnoreCase));
+	FString integratorOutput = ParentModDeployer->ExecuteIntegrator(TEXT("-v --extract_lua --enable_custom_routines -i \"") + (ParentModDeployer->DescriptorData->PaksFolder).Replace(*localappdataConstStr, *localappdata, ESearchCase::IgnoreCase).Replace(*homeConstStr, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr2, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr3, *homeEnvVar, ESearchCase::IgnoreCase) + TEXT("\" -g \"") + ParentModDeployer->DescriptorData->InstallationPaksFolder.Replace(*localappdataConstStr, *localappdata, ESearchCase::IgnoreCase).Replace(*homeConstStr, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr2, *homeEnvVar, ESearchCase::IgnoreCase).Replace(*homeConstStr3, *homeEnvVar, ESearchCase::IgnoreCase) + TEXT("\""));
 	if (integratorOutput.IsEmpty())
 	{
 		ParentModDeployer->LogText += TEXT("Integrator failed to execute! Aborting!");
