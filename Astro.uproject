@@ -32,6 +32,10 @@
 		{
 			"Name": "BPRoundTripAuthoring",
 			"Enabled": false
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true
 		}
 	]
 }
